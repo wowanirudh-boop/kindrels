@@ -117,7 +117,7 @@ describe('the game’s wild tables', () => {
   it('give every region rare stage-2 forms, and most regions a few stage-3 forms', () => {
     let withStage3 = 0;
     for (const p of packs) {
-      const slots = p.habitats.flatMap((h) => h.slots);
+      const slots = p.habitats.flatMap((h) => h.slots).filter((s) => s.chancePerMille === undefined);
       expect(slots.filter((s) => stageOf(s.formId) === 2).length, p.id).toBeGreaterThanOrEqual(10);
       const s3 = slots.filter((s) => stageOf(s.formId) === 3).length;
       if (s3 > 0) withStage3++;
@@ -139,8 +139,8 @@ describe('the game’s wild tables', () => {
         ),
       );
       for (const h of p.habitats) {
-        const authored = h.slots.filter((s) => stageOf(s.formId) === 1);
-        const evolved = h.slots.filter((s) => stageOf(s.formId) > 1);
+        const authored = h.slots.filter((s) => s.chancePerMille === undefined && stageOf(s.formId) === 1);
+        const evolved = h.slots.filter((s) => s.chancePerMille === undefined && stageOf(s.formId) > 1);
         const total = authored.reduce((n, s) => n + s.weight, 0);
         const extra = evolved.reduce((n, s) => n + s.weight, 0);
         if (extra > Math.floor(total * EVOLVED_SPAWN_RULES.weightShare))
@@ -171,7 +171,10 @@ describe('the game’s wild tables', () => {
       // The evolved slots only: the authored tables are their region tracks' to validate.
       const forms = checkHabitatForms(
         p.id,
-        p.habitats.map((h) => ({ ...h, slots: h.slots.filter((s) => stageOf(s.formId) > 1) })),
+        p.habitats.map((h) => ({
+          ...h,
+          slots: h.slots.filter((s) => s.chancePerMille === undefined && stageOf(s.formId) > 1),
+        })),
         { regionId: p.id, exclusive: [...catalog], shared: [] },
         facts,
         (id) => formClimates().get(id),
@@ -213,7 +216,9 @@ describe('the game’s wild tables', () => {
   it('list every evolved form they spawn as caught wild, and no other (integrator ruling 3)', () => {
     const spawned = new Set<string>();
     for (const p of packs)
-      for (const h of p.habitats) for (const s of h.slots) if (stageOf(s.formId) > 1) spawned.add(s.formId);
+      for (const h of p.habitats)
+        for (const s of h.slots)
+          if (s.chancePerMille === undefined && stageOf(s.formId) > 1) spawned.add(s.formId);
     expect([...WILD_EVOLVED_FORMS].sort()).toEqual([...spawned].sort());
     const wrong: string[] = [];
     for (const f of CONTENT.forms.values()) {

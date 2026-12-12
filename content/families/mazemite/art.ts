@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim, SizeClass } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -297,95 +298,98 @@ function worm(o: Worm) {
 
 export default {
   provenance: provenance('content/families/mazemite/brief.ts', 'ART2-C', 2),
-  arts: [
-    /* Stage 1: a long, low velvet worm with a round head, squirting two slime jets forward. */
-    worm({
-      id: 'mazemite',
-      cls: 's',
-      body: [
-        [-104, -28, 9],
-        [-88, -36, 16],
-        [-62, -42, 20],
-        [-34, -44, 22],
-        [-4, -45, 22],
-        [26, -46, 22],
-        [50, -50, 21],
-        [66, -58, 20],
-      ],
-      head: [78, -68, 24],
-      ant: [
-        [
-          [88, -86],
-          [104, -108],
-          [126, -116],
-          [140, -108],
+  arts: growingStages(
+    [
+      /* Stage 1: a long, low velvet worm with a round head, squirting two slime jets forward. */
+      worm({
+        id: 'mazemite',
+        cls: 's',
+        body: [
+          [-104, -28, 9],
+          [-88, -36, 16],
+          [-62, -42, 20],
+          [-34, -44, 22],
+          [-4, -45, 22],
+          [26, -46, 22],
+          [50, -50, 21],
+          [66, -58, 20],
         ],
-        [
-          [74, -90],
-          [80, -114],
-          [96, -132],
-          [114, -136],
+        head: [78, -68, 24],
+        ant: [
+          [
+            [88, -86],
+            [104, -108],
+            [126, -116],
+            [140, -108],
+          ],
+          [
+            [74, -90],
+            [80, -114],
+            [96, -132],
+            [114, -136],
+          ],
         ],
-      ],
-      legs: [0.16, 0.3, 0.44, 0.58, 0.72, 0.86],
-      far: [0.23, 0.37, 0.51, 0.65, 0.79],
-      jets: [
-        [
-          [92, -56],
-          [124, -70],
-          [148, -64],
+        legs: [0.16, 0.3, 0.44, 0.58, 0.72, 0.86],
+        far: [0.23, 0.37, 0.51, 0.65, 0.79],
+        jets: [
+          [
+            [92, -56],
+            [124, -70],
+            [148, -64],
+          ],
         ],
-      ],
-      k: 0.88,
-      dx: -10,
-      hook: 'a long, low velvet worm on stubby cone legs, squirting a pale slime jet forward from an amber papilla beside its head',
-    }),
-    /* Stage 2: longer, the front third reared high in an arc; a pale slime net cast wide ahead,
-     * a row of raised amber papillae ridges along the back, a maze pattern and a lace shawl. */
-    worm({
-      id: 'mazeweaver',
-      cls: 'm',
-      body: [
-        [-124, -18, 9],
-        [-106, -26, 17],
-        [-76, -32, 22],
-        [-44, -36, 25],
-        [-12, -40, 26],
-        [14, -50, 25],
-        [30, -68, 24],
-        [40, -90, 22],
-        [44, -112, 21],
-      ],
-      head: [56, -134, 25],
-      ant: [
-        [
-          [68, -152],
-          [88, -170],
-          [114, -174],
-          [132, -162],
+        k: 0.88,
+        dx: -10,
+        hook: 'a long, low velvet worm on stubby cone legs, squirting a pale slime jet forward from an amber papilla beside its head',
+      }),
+      /* Stage 2: longer, the front third reared high in an arc; a pale slime net cast wide ahead,
+       * a row of raised amber papillae ridges along the back, a maze pattern and a lace shawl. */
+      worm({
+        id: 'mazeweaver',
+        cls: 'm',
+        body: [
+          [-124, -18, 9],
+          [-106, -26, 17],
+          [-76, -32, 22],
+          [-44, -36, 25],
+          [-12, -40, 26],
+          [14, -50, 25],
+          [30, -68, 24],
+          [40, -90, 22],
+          [44, -112, 21],
         ],
-        [
-          [52, -158],
-          [58, -184],
-          [76, -202],
-          [98, -206],
+        head: [56, -134, 25],
+        ant: [
+          [
+            [68, -152],
+            [88, -170],
+            [114, -174],
+            [132, -162],
+          ],
+          [
+            [52, -158],
+            [58, -184],
+            [76, -202],
+            [98, -206],
+          ],
         ],
-      ],
-      legs: [0.14, 0.27, 0.4, 0.53, 0.66, 0.8],
-      far: [0.2, 0.33, 0.46, 0.6],
-      jets: [
-        [
-          [74, -114],
-          [102, -126],
-          [128, -118],
+        legs: [0.14, 0.27, 0.4, 0.53, 0.66, 0.8],
+        far: [0.2, 0.33, 0.46, 0.6],
+        jets: [
+          [
+            [74, -114],
+            [102, -126],
+            [128, -118],
+          ],
         ],
-      ],
-      net: [0.46, 0.97, -10, 100],
-      ridges: [0.12, 0.24, 0.36, 0.48, 0.6],
-      maze: [-96, -34, -52],
-      k: 0.84,
-      dx: -2,
-      hook: 'a velvet worm rearing its front high and casting a wide pale slime net ahead, amber papillae ridges along its maze-patterned back',
-    }),
-  ],
+        net: [0.46, 0.97, -10, 100],
+        ridges: [0.12, 0.24, 0.36, 0.48, 0.6],
+        maze: [-96, -34, -52],
+        k: 0.84,
+        dx: -2,
+        hook: 'a velvet worm rearing its front high and casting a wide pale slime net ahead, amber papillae ridges along its maze-patterned back',
+      }),
+    ],
+    ['mazerun', 0, 1, -10, -1, 'm'],
+  ),
 } satisfies FormArtModule;

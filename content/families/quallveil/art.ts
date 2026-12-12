@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'quallveil';
@@ -149,5 +150,5 @@ const quallveil = form({
 
 export default {
   provenance: provenance('content/families/quallveil/brief.ts', 'P07', 1),
-  arts: [quallveil],
+  arts: growingStages([quallveil], ['rainveil', 5, 0.844, 15, -1, 'm'], ['quallip', 2, 0.9577, 17, -1, 'xs']),
 } satisfies FormArtModule;

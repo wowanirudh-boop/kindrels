@@ -1,13 +1,7 @@
 /**
  * Balance regression (track T25b, proposal P1): forms whose own-type attacks in the NPC moveset
- * at the level they are met all use their weaker attacking stat. T25 counted 133 of 800 before
- * the moveset picker ranked attacks by the matching stat; the picker now leaves 16.
- *
- * Each exception is justified: by the level the form is met, its only own-type attacks on the
- * stronger stat are 40–55 power, and its first own-type one of 85 or more is learned later
- * (level 100–193 against a met level of 21 or 130). The weaker-stat attack (85–90 power) still
- * hits harder after the stat discount, so the picker is right; the gap is in the learnset data
- * and is listed for a later data pass (planning/decisions/T25b.md).
+ * at the level they are met all use their weaker attacking stat. Each exception has a weaker-stat
+ * own-type attack that still ranks at least as high as its learned stronger-stat alternatives.
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
@@ -19,18 +13,8 @@ import { canUse } from '../../../src/engine/progression/library/library';
 import { coverageIssues } from '../../../tools/balance/static';
 import { poolOf } from '../../../tools/balance/teams';
 
-// Shrunk from 16 to 9 on claude/thematic-learnsets (2026-12-10, owner-approved).
-const EXCEPTIONS = [
-  'bladehawker',
-  'impshade',
-  'kavelurk',
-  'micaglide',
-  'noxdread',
-  'oozecrust',
-  'tarwarden',
-  'voidcradle',
-  'xylonip',
-];
+// v0.83 specialisation resolves four of the nine established exceptions.
+const EXCEPTIONS = ['bladehawker', 'impshade', 'noxdread', 'tarwarden', 'voidcradle'];
 
 const metLevel = (f: FormDef): number =>
   levelAt(bandFor(poolOf(f) === 'unevolved' ? 0 : poolOf(f) === 'evolved' ? 3 : 6), 500);

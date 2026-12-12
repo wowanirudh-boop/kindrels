@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -175,5 +176,5 @@ const dalafleece = form({
 
 export default {
   provenance: provenance('content/families/dalafleece/brief.ts', 'p03', 1),
-  arts: [dalafleece],
+  arts: growingStages([dalafleece], ['fleecurl', 0, 0.982, -8, 0, 'm'], ['dalatuft', 1, 1, -5, 0, 'xs']),
 } satisfies FormArtModule;

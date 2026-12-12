@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'plodavan',
-      root: 'plodavan',
-      forms: ['plodavan'],
+      root: 'plodlet',
+      forms: ['plodlet', 'caravanter', 'plodavan'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
     forms: [
       {
-        id: 'plodavan',
-        index: 274,
+        id: 'plodlet',
+        index: 1031,
         familyId: 'plodavan',
         stage: 1,
-        final: true,
-        name: 'Plodavan',
+        final: false,
+        name: 'Plodmoss',
         types: ['normal'],
         base: {
-          hp: 153,
-          atk: 116,
-          def: 97,
-          spa: 89,
-          spd: 89,
-          spe: 74,
+          hp: 87,
+          atk: 64,
+          def: 54,
+          spa: 41,
+          spd: 50,
+          spe: 42,
         },
         anatomy: ['legs', 'tail', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['ironfist', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'plodavan-family-grit',
-            name: 'Plodavan Grit',
+            name: 'Plodmoss Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'plodavan-family-focus',
-            name: 'Plodavan Focus',
+            name: 'Plodmoss Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 5,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 18,
+            moveId: 'quick-step',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 175,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 275,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'stare-down',
+          'snap-jab',
+          'breeze-cut',
+          'spray-shot',
+          'quick-step',
+          'hold-fast',
+          'current-ram',
+          'sweep-kick',
+          'swoop',
+          'steady-breath',
+          'rolling-charge',
+          'gale-slice',
+          'breaker-slam',
+          'favouring-wind',
+          'crushing-hug',
+          'echo-burst',
+          'guard-breaker',
+          'deluge-beam',
+          'iron-stance',
+          'rising-knee',
+          'bracing-stance',
+          'all-in-rush',
+          'gale-call',
+          'mountain-breaker',
+          'riptide-rush',
+          'grand-clamour',
+          'titan-press',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'second-wind',
+          'vanguard-smash',
+          'zenith-plunge',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'caravanter',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'caravanter',
+        index: 1032,
+        familyId: 'plodavan',
+        stage: 2,
+        final: false,
+        name: 'Caravorn',
+        types: ['normal'],
+        base: {
+          hp: 116,
+          atk: 87,
+          def: 73,
+          spa: 55,
+          spd: 67,
+          spe: 56,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'plodavan-family-grit',
+            name: 'Plodmoss Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'plodavan-family-focus',
+            name: 'Plodmoss Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 5,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 18,
+            moveId: 'quick-step',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 175,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 275,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'stare-down',
+          'snap-jab',
+          'breeze-cut',
+          'spray-shot',
+          'quick-step',
+          'hold-fast',
+          'current-ram',
+          'sweep-kick',
+          'swoop',
+          'steady-breath',
+          'rolling-charge',
+          'gale-slice',
+          'breaker-slam',
+          'favouring-wind',
+          'crushing-hug',
+          'echo-burst',
+          'guard-breaker',
+          'deluge-beam',
+          'iron-stance',
+          'rising-knee',
+          'bracing-stance',
+          'all-in-rush',
+          'gale-call',
+          'mountain-breaker',
+          'riptide-rush',
+          'grand-clamour',
+          'titan-press',
+          'abyss-geyser',
+          'maelstrom-crush',
+          'second-wind',
+          'vanguard-smash',
+          'zenith-plunge',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'plodavan',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'plodavan',
+        index: 274,
+        familyId: 'plodavan',
+        stage: 3,
+        final: true,
+        name: 'Plodavan',
+        types: ['normal'],
+        base: {
+          hp: 159,
+          atk: 118,
+          def: 99,
+          spa: 75,
+          spd: 91,
+          spe: 76,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'plodavan-family-grit',
+            name: 'Plodmoss Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'plodavan-family-focus',
+            name: 'Plodmoss Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'plodlet',
+        habitats: ['the sea and shore beneath the Sky Shelf', 'low equatorial islands'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
+        formId: 'caravanter',
+        habitats: ['the sea and shore beneath the Sky Shelf', 'low equatorial islands'],
+        climates: ['coast'],
+        underground: false,
+      },
       {
         formId: 'plodavan',
         habitats: ['the sea and shore beneath the Sky Shelf', 'low equatorial islands'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  plodavan:
+  plodlet:
     'The wanderer legendary: a gentle giant grazer that walks the sea floor beneath the Sky Shelf with its head among the islands, cream-woolled and shaggy-maned, on long stilt legs, carrying three cumulus wool tufts on its back that islanders mistake for weather.',
+  caravanter: 'A developing crest and the emerging markings of Plodavan.',
+  plodavan:
+    'Single form: a woolly long-necked grazer in a slow stride on stilt legs with feathered split hooves, a shaggy front mane, and three billowy cumulus tufts trailing mist along its back. Weather-watchers on the low islands count three clouds in a row moving against the wind and say Plodavan is walking by, so the fishing boats stay home.',
 };

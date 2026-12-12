@@ -11,6 +11,7 @@
 import type {
   BattleAction,
   BattleData,
+  CallDef,
   ExpectedOutcome,
   Forecast,
   OwnKindrelView,
@@ -154,15 +155,17 @@ export interface OptionRules {
   statusMoves: boolean;
 }
 
-const callDef = (ctx: Ctx, id: CallId) => ctx.data.calls.get(id);
+const callCost = (ctx: Ctx, def: CallDef) =>
+  ctx.view.own.callCosts?.find((call) => call.callId === def.id)?.cp ?? def.cpCost;
 
 /** A Call in `callIds` whose effects include `kind`, affordable now and legal in this format. */
 export function findCall(ctx: Ctx, kind: string): { id: CallId; cost: number } | null {
   for (const id of ctx.view.own.callIds) {
-    const def = callDef(ctx, id);
+    const def = ctx.data.calls.get(id);
     if (def?.timing !== 'command' || !def.formats.includes(ctx.view.format)) continue;
-    if (def.cpCost > ctx.view.own.cp) continue;
-    if (def.effects.some((e) => e.kind === kind)) return { id, cost: def.cpCost };
+    const cost = callCost(ctx, def);
+    if (cost > ctx.view.own.cp) continue;
+    if (def.effects.some((e) => e.kind === kind)) return { id, cost };
   }
   return null;
 }
@@ -184,6 +187,7 @@ export function ownOptions(ctx: Ctx, slot: SlotIndex, r: OptionRules): Option[] 
   const { view, data } = ctx;
   const me = view.own.active[slot];
   if (!me || me.kindrel.hp <= 0) return [];
+  if (me.charging) return [{ slot, action: { ...me.charging, slot } }];
   const out: Option[] = [];
   for (const a of legalActionsFromView(view, { slot, data })) {
     if (a.kind === 'switch' && !(r.switches && switchAllowed(ctx, slot, a.rosterIndex))) continue;
@@ -193,8 +197,9 @@ export function ownOptions(ctx: Ctx, slot: SlotIndex, r: OptionRules): Option[] 
   if (r.combos)
     for (const a of legalCombosFromView(view, slot, data, ctx.memory.combos, ctx.registry))
       out.push({ slot, action: a });
-  if (r.items)
+  if (r.items && view.own.itemUsesLeft !== 0)
     for (const d of ctx.memory.usableItems()) {
+      if (view.own.itemsLeft && (view.own.itemsLeft[d.id] ?? 0) <= 0) continue;
       const heal = d.effects.find((e) => e.kind === 'heal');
       if (heal && me.kindrel.hp < me.kindrel.stats.hp)
         out.push({ slot, action: { kind: 'item', itemId: d.id, target: { side: ctx.me, slot } } });
@@ -711,7 +716,11 @@ export function callVariants(ctx: Ctx, cmd: TurnCommand): TurnCommand[] {
   });
   for (const id of ctx.view.own.callIds) {
     const def = ctx.data.calls.get(id);
-    if (def?.timing !== 'command' || def.cpCost > ctx.view.own.cp || !def.formats.includes(ctx.view.format))
+    if (
+      def?.timing !== 'command' ||
+      callCost(ctx, def) > ctx.view.own.cp ||
+      !def.formats.includes(ctx.view.format)
+    )
       continue;
     if (def.effects.some((e) => e.kind === WITHDRAW_KIND)) continue;
     if (def.effects.some((e) => e.kind === 'coordinate')) {

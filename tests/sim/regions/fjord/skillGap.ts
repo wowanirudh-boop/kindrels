@@ -34,11 +34,13 @@ export const FJORD_K = REGION_BY_K.indexOf('fjord' as RegionId);
 
 const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 const isLegendary = (f: FamilyDef) => f.forms.some((id) => CONTENT.forms.get(id)?.legendary);
-const catalogFamily = (f: FamilyDef) => f.forms.every((id) => (CONTENT.forms.get(id)?.index ?? 9999) <= 800);
+const cataloged = new Set([...CONTENT.catalogs.values()].flatMap((c) => [...c.exclusive, ...c.shared]));
 
 function playerPool(k: number): FamilyDef[] {
   const seen = new Set(REGION_BY_K.slice(0, k + 1));
-  return FAMILIES.filter((f) => !isLegendary(f) && catalogFamily(f) && seen.has(f.homeRegion));
+  return FAMILIES.filter(
+    (f) => !isLegendary(f) && f.forms.every((id) => cataloged.has(id)) && seen.has(f.homeRegion),
+  );
 }
 
 export interface GapOptions {

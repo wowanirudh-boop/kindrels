@@ -1,4 +1,5 @@
 import type { EyeStyle, FormArtModule, PaletteSlot as S } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -501,5 +502,8 @@ const taupillow = bird({
 
 export default {
   provenance: provenance('content/families/twillow/brief.ts', 'P14', 1),
-  arts: [twillow, tundrillow, trancillow, twyrmillow, typhillow, terrillow, taupillow],
+  arts: growingStages(
+    [twillow, tundrillow, trancillow, twyrmillow, typhillow, terrillow, taupillow],
+    ['twibough', 0, 1, 3, 0, 'm'],
+  ),
 } satisfies FormArtModule;

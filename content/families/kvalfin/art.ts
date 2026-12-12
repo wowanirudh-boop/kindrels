@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -370,5 +371,5 @@ const kvaldrake = form({
 
 export default {
   provenance: provenance('content/families/kvalfin/brief.ts', 'P07', 1),
-  arts: [kvalfin, kvaldrake],
+  arts: growingStages([kvalfin, kvaldrake], ['kvalwake', 1, 1, -2, -1, 'm']),
 } satisfies FormArtModule;

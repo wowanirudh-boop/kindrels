@@ -1,0 +1,128 @@
+{
+  "format": "kindrels-save",
+  "schema": 1,
+  "gameVersion": "0.0.1-slice",
+  "savedAt": "2026-12-10T09:00:00.000Z",
+  "seed": 83,
+  "slices": {
+    "world": {
+      "v": 3,
+      "data": {
+        "regions": {},
+        "activeRegion": null,
+        "position": {
+          "areaId": "campus",
+          "x": 17,
+          "y": 16,
+          "facing": "up"
+        },
+        "respawn": "campus",
+        "gameDay": 15,
+        "quests": {},
+        "stepsWalked": 0,
+        "digLedger": {},
+        "discoveries": {},
+        "playerLook": "player-a"
+      }
+    },
+    "flags": {
+      "v": 1,
+      "data": {
+        "slice-starter-chosen": true,
+        "terrace-elder-calmed": true
+      }
+    },
+    "wallet": {
+      "v": 1,
+      "data": {
+        "marks": 1000,
+        "paid": []
+      }
+    },
+    "party": {
+      "v": 1,
+      "data": {
+        "kindrels": [
+          "{\"u\":\"k1lhomc41pn3qtx\",\"f\":\"chimarrow\",\"l\":17,\"x\":0,\"e\":0,\"h\":52,\"o\":[[2,3,4,5],[null,null]],\"C\":[0,0,8,1796792400000,17,0,\"player\"],\"H\":[[],0,0,[],[],[],\"\",[],[]],\"L\":[[\"eerie-whisper\",0],[\"cinder-flick\",0],[\"spectral-tap\",0],[\"stare-down\",0],[\"venom-prick\",0],[\"kindle\",0]]}",
+          "{\"u\":\"k0xv4d6r1eebum8\",\"f\":\"aerofuzz\",\"l\":24,\"x\":99,\"e\":199.4,\"h\":52,\"o\":[[4,5,6,7],[null,null]],\"C\":[0,0,8,1796792400000,24,0,\"player\"],\"H\":[[],0,0,[],[],[],\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE=\",[],[]],\"L\":[[\"breeze-cut\",42],[\"gentle-glow\",0],[\"mandible-nip\",0],[\"stare-down\",0],[\"glimmer\",0],[\"buffeting-wind\",0],[\"chitter\",0],[\"whistling-wind\",0]]}"
+        ]
+      }
+    },
+    "inventory": {
+      "v": 1,
+      "data": {
+        "items": {
+          "field-orb": 5,
+          "mending-salve": 3,
+          "rekindle-spark": 1
+        },
+        "active": []
+      }
+    },
+    "storage": {
+      "v": 2,
+      "data": {
+        "kindrels": [
+          "{\"u\":\"k1s6e951122uqjd\",\"f\":\"aerolumen\",\"l\":28,\"x\":0,\"e\":58,\"h\":71,\"o\":[[4,5,6,7],[null,null]],\"C\":[0,0,8,1796792400000,28,\"aerofuzz\",\"player\"],\"H\":[[],0,0,[],[],[[\"aerofuzz\",\"aerolumen\",28,0,12]],\"\",[],[]],\"L\":[[\"breeze-cut\",0],[\"gentle-glow\",0],[\"mandible-nip\",0],[\"stare-down\",0],[\"glimmer\",0],[\"buffeting-wind\",0],[\"chitter\",0],[\"whistling-wind\",0]],\"r\":[\"shoulder-bump\",\"stardust-flick\",\"gravity-tug\",\"quick-step\"]}",
+          "{\"u\":\"k0foanvz1q8etna\",\"f\":\"bathyseer\",\"l\":400,\"x\":0,\"e\":0,\"h\":630,\"o\":[[28,29,30,31],[null,null]],\"C\":[4,0,8,1796792400000,400,0,\"player\"],\"H\":[[],0,0,[],[],[],\"\",[],[]],\"L\":[[\"mind-prod\",0],[\"orbit-shift\",0],[\"shoulder-bump\",0],[\"dim-thoughts\",0],[\"spray-shot\",0],[\"stare-down\",0],[\"thought-lance\",0],[\"read-intent\",0],[\"gravity-tug\",0],[\"quick-step\",0],[\"undertow\",0],[\"kinetic-shove\",0],[\"calm-focus\",0],[\"rolling-charge\",0],[\"rain-chant\",0],[\"breaker-slam\",0],[\"mind-spike\",0],[\"mindfield-weave\",0],[\"echo-burst\",0],[\"deluge-beam\",0],[\"nebula-ray\",0],[\"crushing-hug\",0],[\"clear-mind\",0],[\"telekinetic-slam\",0],[\"pulsar-burst\",0],[\"bracing-stance\",0],[\"all-in-rush\",0],[\"mind-tempest\",0],[\"neural-tide\",0],[\"abyss-geyser\",0],[\"grand-clamour\",0],[\"nova-collapse\",0]]}"
+        ]
+      }
+    },
+    "endgame": {
+      "v": 1,
+      "data": {
+        "expeditions": {
+          "sites": {},
+          "active": null
+        },
+        "facilities": {},
+        "trials": {
+          "cleared": [],
+          "attempts": {}
+        }
+      }
+    },
+    "story": {
+      "v": 1,
+      "data": {
+        "clues": [],
+        "chaptersSeen": [],
+        "rivalRegard": {}
+      }
+    },
+    "championship": {
+      "v": 1,
+      "data": {
+        "byRegion": {}
+      }
+    },
+    "rivals": {
+      "v": 1,
+      "data": {
+        "rivals": []
+      }
+    },
+    "presets": {
+      "v": 1,
+      "data": {
+        "expedition": [],
+        "championship": []
+      }
+    },
+    "trainer": {
+      "v": 1,
+      "data": {
+        "ledger": {
+          "entries": []
+        },
+        "profile": {
+          "name": "Traveller",
+          "named": false,
+          "difficulty": "normal",
+          "playSeconds": 0
+        }
+      }
+    }
+  },
+  "checksum": "997f3ec0"
+}

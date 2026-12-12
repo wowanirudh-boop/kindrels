@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -128,5 +129,5 @@ const nightgape = form({
 
 export default {
   provenance: provenance('content/families/nightgape/brief.ts', 'P10', 1),
-  arts: [nightgape],
+  arts: growingStages([nightgape], ['gulpern', 1, 0.9202, -6, 0, 'm'], ['nightnip', 4, 0.9754, -6, 0, 'xs']),
 } satisfies FormArtModule;

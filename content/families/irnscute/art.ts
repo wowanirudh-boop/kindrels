@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'irnscute';
@@ -137,5 +138,5 @@ const irnscute = form({
 
 export default {
   provenance: provenance('content/families/irnscute/brief.ts', 'p04', 1),
-  arts: [irnscute],
+  arts: growingStages([irnscute], ['mailplate', 0, 0.9969, 3, 25, 'm'], ['irnchip', 0, 0.9969, 3, 19, 'xs']),
 } satisfies FormArtModule;

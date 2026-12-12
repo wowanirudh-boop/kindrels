@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -416,5 +417,5 @@ const aerolumen = form({
 
 export default {
   provenance: provenance('content/families/aerofuzz/brief.ts', 'p16', 1),
-  arts: [aerofuzz, aerosilk, aerolumen],
+  arts: growingStages([aerofuzz, aerosilk, aerolumen], ['aerotuft', 14, 1, 6, 29, 'm']),
 } satisfies FormArtModule;

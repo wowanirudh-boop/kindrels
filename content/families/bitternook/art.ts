@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, feathers, form, lf, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bitternook';
@@ -186,5 +187,5 @@ const bitternight = form({
 
 export default {
   provenance: provenance('content/families/bitternook/brief.ts', 'P01', 1),
-  arts: [bitternook, bitternight],
+  arts: growingStages([bitternook, bitternight], ['bitterden', 0, 1, -9, 0, 'm']),
 } satisfies FormArtModule;

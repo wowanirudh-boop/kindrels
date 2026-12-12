@@ -14,10 +14,14 @@ const server = await createServer({
 try {
   const { runFamilyData } = await server.ssrLoadModule('/tools/family-data/main.ts');
   const { out, ok, written } = runFamilyData(process.argv.slice(2));
-  if (written.length)
-    execFileSync('npx', ['biome', 'check', '--write', ...written], {
-      stdio: ['ignore', 'ignore', 'inherit'],
-    });
+  for (let i = 0; i < written.length; i += 100)
+    execFileSync(
+      process.execPath,
+      ['node_modules/@biomejs/biome/bin/biome', 'check', '--write', ...written.slice(i, i + 100)],
+      {
+        stdio: ['ignore', 'ignore', 'inherit'],
+      },
+    );
   process.stdout.write(`${out}\n${written.length ? `wrote ${written.join(', ')}\n` : ''}`);
   if (!ok) process.exitCode = 1;
 } finally {

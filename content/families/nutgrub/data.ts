@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['bug'],
         base: {
           hp: 50,
-          atk: 64,
+          atk: 65,
           def: 48,
-          spa: 45,
+          spa: 44,
           spd: 45,
           spe: 55,
         },

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, form, limb, ln, lw, motion, pa, po, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'dolmenhide';
@@ -166,5 +167,9 @@ const dolmenhide = form({
 
 export default {
   provenance: provenance('content/families/dolmenhide/brief.ts', 'p03', 1),
-  arts: [dolmenhide],
+  arts: growingStages(
+    [dolmenhide],
+    ['megalith', 14, 0.9272, 2, 0, 'm'],
+    ['cairnlet', 14, 0.9953, 2, 0, 'xs'],
+  ),
 } satisfies FormArtModule;

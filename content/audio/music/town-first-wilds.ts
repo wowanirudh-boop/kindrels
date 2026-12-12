@@ -1,114 +1,40 @@
-/** First Wilds town: a broad, slow Dorian hymn for the primordial land of the finale and the championship. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, MALLET, PAD, SQUARE } from '../voices';
-
-/** Rocking eighth-note arpeggio over one triad. */
-const arp = (x: string, y: string, z: string) => `${x} ${y} ${z} ${y} ${x} ${y} ${z} ${y}`;
-
-const DM = 'D4+F4+A4:8';
-const G = 'D4+G4+B4:8';
-const C = 'C4+E4+G4:8';
-const F = 'C4+F4+A4:8';
-const AM = 'C4+E4+A4:8';
-const EM = 'B3+E4+G4:8';
+import { BASS, BELL, FLUTE, KEYS } from '../voices';
 
 export const TOWN_FIRST_WILDS: SongDef = {
   id: 'town-first-wilds',
   title: 'Where the First Ones Woke',
-  bpm: 80,
+  bpm: 82,
   beatsPerBar: 4,
   stepsPerBeat: 2,
   voices: {
-    lead: {
-      ...SQUARE,
-      gain: 0.17,
-      env: { a: 0.04, d: 0.2, s: 0.65, r: 0.25 },
-      vibrato: { rate: 4.8, depth: 14, delay: 0.3 },
-    },
-    arp: { ...MALLET, gain: 0.22, pan: -0.3 },
-    pad: { ...PAD, gain: 0.15, pan: 0.2 },
-    bass: { ...BASS, gain: 0.55 },
-    drums: { ...KIT, gain: 0.26 },
+    lead: BELL,
+    harmony: { ...FLUTE, gain: 0.073, pan: -0.18 },
+    bass: BASS,
+    answer: { ...KEYS, gain: 0.105, pan: 0.21 },
   },
   sections: {
-    intro: {
-      arp: bars(arp('D4', 'F4', 'A4'), arp('D4', 'G4', 'B4')),
-      pad: bars(DM, G),
-      bass: bars('D2:4 A2:4', 'G1:4 D2:4'),
-      drums: bars('k:4 t:2 k:2', 'k:4 t t t t'),
-    },
     a: {
-      lead: bars(
-        'A4:2 D5:4 E5:2',
-        'B4:4 D5:2 G5:2',
-        'F5:6 E5:2',
-        'E5:2 D5:2 C5:4',
-        'A4:2 C5:2 F5:4',
-        'D5:2 G5:4 B5:2',
-        'A5:4 G5:2 E5:2',
-        'D5:8',
-      ),
-      arp: bars(
-        arp('D4', 'F4', 'A4'),
-        arp('D4', 'G4', 'B4'),
-        arp('D4', 'F4', 'A4'),
-        arp('C4', 'E4', 'G4'),
-        arp('C4', 'F4', 'A4'),
-        arp('D4', 'G4', 'B4'),
-        arp('C4', 'E4', 'A4'),
-        arp('D4', 'F4', 'A4'),
-      ),
-      pad: bars(DM, G, DM, C, F, G, AM, DM),
-      bass: bars(
-        'D2:4 A2:4',
-        'G1:4 D2:4',
-        'D2:4 A2:4',
-        'C2:4 G2:4',
-        'F1:4 C2:4',
-        'G1:4 D2:4',
-        'A1:4 E2:4',
-        'D2:4 A1:4',
-      ),
-      drums: bars(
-        'k:4 t:2 k:2',
-        'k:4 t:2 k:2',
-        'k:4 t:2 k:2',
-        'k:4 t:2 t:2',
-        'k:4 t:2 k:2',
-        'k:4 t:2 k:2',
-        'k:4 t:2 k:2',
-        'k:4 t t t t',
-      ),
+      lead: 'G4:3 E4 D4:2 C4:2 | B4:3 G4 D4:2 r:2 | E4:2 A4:2 C5:3 B4 | G4:4 r:4 | F4:2 A4 C4:2 E4 F4:2 | G4:3 C4 E4:2 r:2 | F4:2 D4 A4:2 G4 F4:2 | D4:4 r:4',
+      harmony:
+        'G3+C4+E4:6 r:2 | G3:2 B3:2 D4:3 r | A3+C4+E4:6 r:2 | G3+B3+E4:8 | A3+C4+F4:6 r:2 | G3:2 C4:2 E4:3 r | A3+D4+F4:6 r:2 | G3+B3+D4:8',
+      bass: 'C3:5 r:3 | G2:5 r:3 | A2:5 r:3 | E2:3 r:5 | F2:5 r:3 | C3:5 r:3 | D3:5 r:3 | G2:3 r:5',
+      answer: 'r:8 | r:8 | r:8 | r:4 B4:2 G4 B3 | r:8 | r:8 | r:8 | r:4 B4:2 G4 B3',
     },
     b: {
-      lead: bars(
-        'E5:2 G5:2 C6:4',
-        'B5:4 D6:2 B5:2',
-        'C6:4 A5:2 E5:2',
-        'B5:2 G5:2 E5:4',
-        'G5:2 B5:2 D6:2 C6:2',
-        'A5:2 F5:2 D5:4',
-      ),
-      arp: bars(
-        arp('C4', 'E4', 'G4'),
-        arp('D4', 'G4', 'B4'),
-        arp('C4', 'E4', 'A4'),
-        arp('B3', 'E4', 'G4'),
-        arp('D4', 'G4', 'B4'),
-        arp('D4', 'F4', 'A4'),
-      ),
-      pad: bars(C, G, AM, EM, G, DM),
-      bass: bars('C2:4 G2:4', 'G1:4 D2:4', 'A1:4 E2:4', 'E2:4 B1:4', 'G1:4 D2:4', 'D2:8'),
-      drums: bars('k:4 t:2 k:2', 'k:4 t:2 k:2', 'k:4 t:2 k:2', 'k:4 t:2 t:2', 'k:4 t:2 k:2', 'k:4 t t o:2'),
+      lead: 'E4:3 C4 A4:2 B4:2 | C5:2 A4:2 F4:3 r | E4:2 C4:2 G4:2 E4:2 | D4:4 r:4 | C4 F4:2 A4 C5:2 G4:2 | A4:2 D4:2 F4:2 A4:2 | B4:3 G4 D4:2 B4:2 | C5:5 r:3',
+      harmony:
+        'C4+E4:4 r A3 C4 r | A3:2 C4:2 F4:3 C4 | C4+E4:4 r G3 C4 r | G3+B3+D4:8 | C4+F4:4 r A3 C4 r | A3:2 D4:2 F4:3 D4 | B3+D4:4 r G3 B3 r | G3+C4+E4:8',
+      bass: 'A2:4 E3:2 r E3 | F2:4 C3:2 r C3 | C3:4 G3:2 r G3 | G2:3 r:5 | F2:4 C3:2 r C3 | D3:4 A3:2 r A3 | G2:4 D3:2 r D3 | C3:3 r:5',
+      answer: 'E4:3 C4 A3:3 r | r:8 | r:8 | r:4 B4:2 G4 B3 | F4:3 C4 A3:3 r | r:8 | r:8 | r:4 C5:2 G4 C4',
     },
   },
-  order: ['intro', 'a', 'b'],
-  loopFrom: 1,
+  order: ['a', 'b'],
+  loopFrom: 0,
   meta: {
-    key: 'D Dorian (major IV chord, G), 4/4',
-    motif:
-      'A rising fourth A–D stepping on to E, answered by a G-major climb B–D–G: the bright Dorian IV against the minor home chord.',
+    key: 'C major, 4/4',
+    motif: 'A slow bell reaches down to middle C and the last phrase retraces the shape upwards.',
     originality:
-      'Composed from scratch for this game over a modal i–IV–i–VII–III–IV–v–i progression, with a plagal IV–i close in the B section. The slow, wide contour (fourths and triad climbs in half notes) was written for an ancient, hymn-like feel; it avoids the usual stately minor-key descending-bass cliché and is not derived from any existing music.',
+      'Original Kindrels score. The bell line was written over C – G – Am – Em, with a separate flute accompaniment.',
   },
 };

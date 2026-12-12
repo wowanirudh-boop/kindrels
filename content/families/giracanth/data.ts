@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'giracanth',
-      root: 'giracanth',
-      forms: ['giracanth'],
+      root: 'giraspur',
+      forms: ['giraspur', 'spirethorn', 'giracanth'],
       homeRegion: 'starwell',
       branching: false,
     },
     forms: [
       {
-        id: 'giracanth',
-        index: 110,
+        id: 'giraspur',
+        index: 937,
         familyId: 'giracanth',
         stage: 1,
-        final: true,
-        name: 'Giracanth',
+        final: false,
+        name: 'Giraspur',
         types: ['grass', 'normal'],
         base: {
-          hp: 127,
-          atk: 126,
-          def: 84,
-          spa: 85,
-          spd: 109,
-          spe: 72,
+          hp: 79,
+          atk: 76,
+          def: 51,
+          spa: 43,
+          spd: 66,
+          spe: 44,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
         talentExtras: [
           {
             id: 'giracanth-family-grit',
-            name: 'Giracanth Grit',
+            name: 'Giraspur Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'giracanth-family-focus',
-            name: 'Giracanth Focus',
+            name: 'Giraspur Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,497 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 5,
+            moveId: 'glimmer',
+          },
+          {
+            level: 9,
+            moveId: 'stare-down',
+          },
+          {
+            level: 13,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 18,
+            moveId: 'quick-step',
+          },
+          {
+            level: 23,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 42,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 50,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 253,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 275,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'grim-reckoning',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'dig-in',
+          'thorn-flick',
+          'glimmer',
+          'stare-down',
+          'sticky-sap',
+          'quick-step',
+          'cheap-shot',
+          'leaf-dart',
+          'clod-hurl',
+          'hold-fast',
+          'rolling-charge',
+          'gloom-pulse',
+          'drowsy-pollen',
+          'furrow-charge',
+          'steady-breath',
+          'crushing-hug',
+          'timber-fall',
+          'bedrock-pulse',
+          'canopy-beam',
+          'fault-line',
+          'echo-burst',
+          'all-in-rush',
+          'bracing-stance',
+          'eclipse-rend',
+          'wildwood-rite',
+          'radiant-rush',
+          'ironbark-ram',
+          'titan-press',
+          'core-eruption',
+          'forest-fury',
+          'daystar-smite',
+          'grand-clamour',
+          'grim-reckoning',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'spirethorn',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'spirethorn',
+        index: 938,
+        familyId: 'giracanth',
+        stage: 2,
+        final: false,
+        name: 'Vinedart',
+        types: ['grass', 'normal'],
+        base: {
+          hp: 101,
+          atk: 98,
+          def: 65,
+          spa: 56,
+          spd: 84,
+          spe: 57,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
+        talentExtras: [
+          {
+            id: 'giracanth-family-grit',
+            name: 'Giraspur Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'giracanth-family-focus',
+            name: 'Giraspur Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 5,
+            moveId: 'glimmer',
+          },
+          {
+            level: 9,
+            moveId: 'stare-down',
+          },
+          {
+            level: 13,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 18,
+            moveId: 'quick-step',
+          },
+          {
+            level: 23,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 42,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 50,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 77,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 127,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 253,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 275,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 373,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'grim-reckoning',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'dig-in',
+          'thorn-flick',
+          'glimmer',
+          'stare-down',
+          'sticky-sap',
+          'quick-step',
+          'cheap-shot',
+          'leaf-dart',
+          'clod-hurl',
+          'hold-fast',
+          'rolling-charge',
+          'gloom-pulse',
+          'drowsy-pollen',
+          'furrow-charge',
+          'steady-breath',
+          'crushing-hug',
+          'timber-fall',
+          'bedrock-pulse',
+          'canopy-beam',
+          'fault-line',
+          'echo-burst',
+          'all-in-rush',
+          'bracing-stance',
+          'eclipse-rend',
+          'wildwood-rite',
+          'radiant-rush',
+          'ironbark-ram',
+          'titan-press',
+          'core-eruption',
+          'forest-fury',
+          'daystar-smite',
+          'grand-clamour',
+          'grim-reckoning',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'giracanth',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'giracanth',
+        index: 110,
+        familyId: 'giracanth',
+        stage: 3,
+        final: true,
+        name: 'Giracanth',
+        types: ['grass', 'normal'],
+        base: {
+          hp: 131,
+          atk: 128,
+          def: 86,
+          spa: 73,
+          spd: 111,
+          spe: 74,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['wildgrowth', 'ironfist', 'marathoner'],
+        talentExtras: [
+          {
+            id: 'giracanth-family-grit',
+            name: 'Giraspur Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'giracanth-family-focus',
+            name: 'Giraspur Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -258,11 +749,23 @@ export const FAMILY = defineFamily(
           'terrain',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'giraspur',
+        habitats: ['the savanna steppe', 'the gallery forest by the river'],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'spirethorn',
+        habitats: ['the savanna steppe', 'the gallery forest by the river'],
+        climates: ['forest', 'plains'],
+        underground: false,
+      },
       {
         formId: 'giracanth',
         habitats: ['the savanna steppe', 'the gallery forest by the river'],
@@ -275,6 +778,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  giracanth:
+  giraspur:
     'The ancient giant of the savanna steppe: a towering longneck with bark-ridged neck and legs whose branching horns carry a wide, flat-topped acacia canopy in bloom.',
+  spirethorn: 'A developing crest and the emerging markings of Giracanth.',
+  giracanth:
+    'Single form: legendary. Herds of the steppe rest only in its shade, and it never stands still where the rains will not follow.',
 };

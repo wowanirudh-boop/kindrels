@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { form, ln, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'bloomote';
@@ -249,5 +250,5 @@ const bloomjelly = form({
 
 export default {
   provenance: provenance('content/families/bloomote/brief.ts', 'P01', 2),
-  arts: [bloomote, bloomjelly],
+  arts: growingStages([bloomote, bloomjelly], ['bloomdust', 0, 0.8988, -1, -1, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -177,5 +178,5 @@ const yorelume = form({
 
 export default {
   provenance: provenance('content/families/yorelume/brief.ts', 'p15', 1),
-  arts: [yorelume],
+  arts: growingStages([yorelume], ['relicglow', 18, 0.9922, 2, 0, 'm'], ['yorelit', 0, 1, 6, 0, 'xs']),
 } satisfies FormArtModule;

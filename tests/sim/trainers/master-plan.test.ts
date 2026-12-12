@@ -1,20 +1,18 @@
 /**
- * Master difficulty escalates a planned trainer's plan, not its stats (track LEADERS-CORE;
- * SKILL-AUDIT fix 4a): every member holds an item, the side starts with more CP, the plan's key
- * Calls are in its list. Levels are Hard's raised by the difficulty factors (owner decision v0.76:
- * +5% on Hard, +10% on Master). An unplanned trainer gets no CP bonus. The extra CP reaches the
- * battle through `SideSetup.cpBonus`.
+ * Planned trainers on Master use the standard held items, starting CP and unlocked Calls.
+ * Levels still follow the difficulty factors (v0.76: +5% on Hard, +10% on Master).
  */
 import { describe, expect, it } from 'vitest';
 import { CONTENT } from '../../../content/index';
 import { bandFor } from '../../../src/contracts/bands';
 import type { BattleAgent, BattleSetup } from '../../../src/contracts/battle';
+import { callId } from '../../../src/contracts/ids';
 import type { TrainerDef } from '../../../src/contracts/trainer';
 import { simulateBattle } from '../../../src/engine/battle/core';
 import { presetIdFor, rulesFor } from '../../../src/engine/battle/features';
 import { createRng } from '../../../src/engine/rng';
 import { scaleLevel } from '../../../src/engine/scaling';
-import { buildNpcTeam, MASTER_PLAN_CP_BONUS } from '../../../src/engine/trainers';
+import { buildNpcTeam, npcCallIds } from '../../../src/engine/trainers';
 import { regionPacks } from '../../../src/game/campaign/regions';
 import { DATA, kindrelOf } from '../ai/fixtures';
 
@@ -28,13 +26,30 @@ const build = (def: TrainerDef, difficulty: 'hard' | 'master') =>
   buildNpcTeam(def, { k: 3, band: bandFor(3), difficulty, saveSeed: 4 }, { db: CONTENT });
 
 describe('Master escalates the plan (LEADERS-CORE, fix 4a)', () => {
-  it('every member holds a distinct item, the side gets extra CP, key Calls are listed', () => {
+  it('honours authored held items and ordinary CP and Call rules for a planned trainer', () => {
     const def = councillor();
-    const m = build(def, 'master');
-    expect(m.kindrels.every((k) => k.heldItem !== undefined)).toBe(true);
-    expect(new Set(m.kindrels.map((k) => k.heldItem)).size).toBe(m.kindrels.length);
-    expect(m.cpBonus).toBe(MASTER_PLAN_CP_BONUS);
-    for (const c of def.plan?.keyCalls ?? []) expect(m.callIds).toContain(c);
+    const master = build(def, 'master');
+    const hard = build(def, 'hard');
+    const held = (team: typeof master) => team.kindrels.flatMap((k) => (k.heldItem ? [k.heldItem] : []));
+    expect(held(master).sort()).toEqual(held(hard).sort());
+    expect(master.cpBonus).toBeUndefined();
+    expect(master.items).toEqual({});
+    expect(master.callIds).toEqual(npcCallIds(master.kitTier, def.format, CONTENT.calls));
+  });
+
+  it('does not unlock a plan Call above the trainer’s kit', () => {
+    const planned = councillor();
+    if (!planned.plan) throw new Error('no planned councillor');
+    const def: TrainerDef = {
+      ...planned,
+      role: 'route',
+      storyPos: 100,
+      plan: { ...planned.plan, keyCalls: [callId('analyse')] },
+    };
+    const master = buildNpcTeam(def, { k: 0, difficulty: 'master', saveSeed: 4 }, { db: CONTENT });
+    const allowed = npcCallIds(master.kitTier, def.format, CONTENT.calls);
+    expect(allowed).not.toContain('analyse');
+    expect(master.callIds).toEqual(allowed);
   });
 
   it('levels are Normal’s raised by 5% on Hard and 10% on Master (v0.76), and Hard gets no CP bonus', () => {

@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -95,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -212,11 +212,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'stare-down',
           'spectral-tap',
           'sneer',
-          'shoulder-bump',
+          'cinder-flick',
           'wisp-bolt',
           'leaf-dart',
           'fade-out',
@@ -312,7 +312,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -328,7 +328,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -445,11 +445,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'stare-down',
           'spectral-tap',
           'sneer',
-          'shoulder-bump',
+          'cinder-flick',
           'wisp-bolt',
           'leaf-dart',
           'fade-out',
@@ -545,7 +545,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'sly-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -561,7 +561,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -678,11 +678,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'sly-nip',
+          'breeze-cut',
           'stare-down',
           'spectral-tap',
           'sneer',
-          'shoulder-bump',
+          'cinder-flick',
           'wisp-bolt',
           'leaf-dart',
           'fade-out',

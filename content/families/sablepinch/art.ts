@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, claws, el, form, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'sablepinch';
@@ -327,5 +328,5 @@ const sabletrap = form({
 
 export default {
   provenance: provenance('content/families/sablepinch/brief.ts', 'T23c', 3),
-  arts: [sablepinch, sabletrap],
+  arts: growingStages([sablepinch, sabletrap], ['sableclamp', 0, 1, -14, -1, 'm']),
 } satisfies FormArtModule;

@@ -53,7 +53,7 @@ describe('First Wilds wild tables', () => {
       for (const s of h.slots) {
         expect(CATALOG.has(s.formId), `${h.id}: ${s.formId}`).toBe(true);
         expect(form(s.formId).obtain, `${h.id}: ${s.formId}`).toContain('wild');
-        expect(form(s.formId).legendary ?? false, s.formId).toBe(false);
+        expect(form(s.formId).legendary ?? false, s.formId).toBe(s.chancePerMille !== undefined);
       }
     }
   });

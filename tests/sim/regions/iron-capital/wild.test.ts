@@ -114,14 +114,14 @@ describe('Iron Capital wild tables', () => {
 
   it('reports the coverage', () => {
     const by = (m: string) => catalog.filter((id) => DB.forms.get(id)?.obtain.includes(m as never)).length;
-    expect(catalog.length).toBe(200);
+    expect(catalog.length).toBe(283);
     expect({
       wild: catalog.filter(onlyWild).length,
       evolution: by('evolution'),
       legendary: by('legendary'),
     }).toEqual({
-      wild: 84,
-      evolution: 111,
+      wild: 89,
+      evolution: 194,
       legendary: 5,
     });
     expect(authoredForms.size).toBe(84);

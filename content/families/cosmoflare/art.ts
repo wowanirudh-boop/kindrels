@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -154,5 +155,5 @@ const cosmoflare = form({
 
 export default {
   provenance: provenance('content/families/cosmoflare/brief.ts', 'P02', 1),
-  arts: [cosmoflare],
+  arts: growingStages([cosmoflare], ['novabloom', 0, 1, -2, -1, 's'], ['starbit', 14, 0.9972, -2, -1, 'xs']),
 } satisfies FormArtModule;

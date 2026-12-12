@@ -1,74 +1,55 @@
-/**
- * Voice presets shared by the songs (track A1). A song may use these or define its own; they
- * are plain `VoiceDef` values, so a song can spread one and change a field.
- */
 import type { VoiceDef } from '../../src/contracts/audio';
 
-/** A struck, fast-decaying bar: the marimba-like mallet of Tidewater. */
-export const MALLET: VoiceDef = { wave: 'triangle', env: { a: 0.004, d: 0.28, s: 0, r: 0.1 }, gain: 0.5 };
-
-/** A warm classic handheld lead (25% pulse) with natural decay and gentle late vibrato. */
-export const LEAD: VoiceDef = {
-  wave: 'pulse',
-  duty: 0.25,
-  env: { a: 0.012, d: 0.18, s: 0.42, r: 0.11 },
-  gain: 0.2,
-  cutoff: 2600,
-  vibrato: { rate: 5.2, depth: 10, delay: 0.2 },
+export const FLUTE: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.17, 0.12, 0.035],
+  env: { a: 0.023, d: 0.16, s: 0.74, r: 0.105 },
+  gain: 0.22,
+  vibrato: { rate: 4.7, depth: 6, delay: 0.26 },
 };
-
-/** A hollow, round square lead (50% pulse) for warm counter-melodies. */
-export const SQUARE: VoiceDef = {
+export const REED: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.13, 0.3, 0.05, 0.072],
+  env: { a: 0.013, d: 0.145, s: 0.65, r: 0.074 },
+  gain: 0.19,
+  vibrato: { rate: 4.7, depth: 5, delay: 0.26 },
+};
+export const KEYS: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.38, 0.14, 0.065, 0.022],
+  env: { a: 0.006, d: 0.44, s: 0.19, r: 0.18 },
+  gain: 0.255,
+};
+export const BELL: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.07, 0.038, 0.15, 0.012, 0.018],
+  env: { a: 0.006, d: 0.39, s: 0.09, r: 0.18 },
+  gain: 0.19,
+};
+export const PLUCK: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.49, 0.18, 0.09, 0.043, 0.03],
+  env: { a: 0.005, d: 0.22, s: 0.18, r: 0.075 },
+  gain: 0.22,
+};
+export const HORN: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.56, 0.31, 0.12, 0.048, 0.013],
+  env: { a: 0.022, d: 0.21, s: 0.63, r: 0.087 },
+  gain: 0.19,
+  vibrato: { rate: 4.7, depth: 5, delay: 0.26 },
+};
+export const BASS: VoiceDef = {
+  wave: 'sine',
+  harmonics: [1, 0.25, 0.115],
+  env: { a: 0.009, d: 0.23, s: 0.53, r: 0.06 },
+  gain: 0.155,
+};
+export const CHIP: VoiceDef = {
   wave: 'pulse',
   duty: 0.5,
-  env: { a: 0.01, d: 0.16, s: 0.36, r: 0.1 },
-  gain: 0.16,
-  cutoff: 2300,
+  cutoff: 1380,
+  env: { a: 0.01, d: 0.18, s: 0.48, r: 0.065 },
+  gain: 0.139,
 };
-
-/** A light, plucked 12.5% pulse for sparkling arpeggios and counter-lines. */
-export const THIN: VoiceDef = {
-  wave: 'pulse',
-  duty: 0.125,
-  env: { a: 0.005, d: 0.11, s: 0.2, r: 0.06 },
-  gain: 0.11,
-  cutoff: 2400,
-};
-
-/** Crisp, warm off-beat chord stabs. */
-export const STAB: VoiceDef = {
-  wave: 'pulse',
-  duty: 0.25,
-  env: { a: 0.005, d: 0.11, s: 0.14, r: 0.07 },
-  gain: 0.085,
-  cutoff: 2000,
-};
-
-/** A round, supportive triangle bass with clean decay. */
-export const BASS: VoiceDef = { wave: 'triangle', env: { a: 0.006, d: 0.14, s: 0.58, r: 0.07 }, gain: 0.52 };
-
-/** A soft, wide stereo pad that breathes underneath without droning. */
-export const PAD: VoiceDef = {
-  wave: 'pad',
-  env: { a: 0.4, d: 0.5, s: 0.5, r: 0.7 },
-  gain: 0.11,
-  cutoff: 1050,
-};
-
-/** The softened noise-and-thump kit. */
-export const KIT: VoiceDef = { wave: 'drums', env: { a: 0, d: 0, s: 1, r: 0 }, gain: 0.36 };
-
-/** Repeats a note pattern `n` times (a readable shorthand for ostinatos and arpeggios). */
-export function rep(pattern: string, n: number): string {
-  return Array.from({ length: n }, () => pattern.trim()).join(' ');
-}
-
-/** Joins bars with bar lines. */
-export function bars(...b: string[]): string {
-  return b.map((x) => x.trim()).join(' | ');
-}
-
-/** The same bar `n` times, with bar lines. */
-export function barsOf(bar: string, n: number): string {
-  return bars(...Array.from({ length: n }, () => bar));
-}
+export const KIT: VoiceDef = { wave: 'drums', env: { a: 0, d: 0, s: 1, r: 0 }, gain: 0.19 };

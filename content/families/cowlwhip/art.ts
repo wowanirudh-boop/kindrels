@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, claws, el, form, lw, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'cowlwhip';
@@ -376,5 +377,5 @@ const cowlfang = form({
 
 export default {
   provenance: provenance('content/families/cowlwhip/brief.ts', 'T23c', 3),
-  arts: [cowlwhip, cowlfang],
+  arts: growingStages([cowlwhip, cowlfang], ['cowlash', 0, 1, 1, -1, 'm']),
 } satisfies FormArtModule;

@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'kragtitan',
-      root: 'kragtitan',
-      forms: ['kragtitan'],
+      root: 'kraglet',
+      forms: ['kraglet', 'massrock', 'kragtitan'],
       homeRegion: 'fjord',
       branching: false,
     },
     forms: [
       {
-        id: 'kragtitan',
-        index: 164,
+        id: 'kraglet',
+        index: 967,
         familyId: 'kragtitan',
         stage: 1,
-        final: true,
-        name: 'Kragtitan',
+        final: false,
+        name: 'Kragcub',
         types: ['fighting', 'normal'],
         base: {
-          hp: 117,
-          atk: 165,
-          def: 105,
-          spa: 76,
-          spd: 76,
-          spe: 72,
+          hp: 65,
+          atk: 93,
+          def: 58,
+          spa: 39,
+          spd: 42,
+          spe: 40,
         },
         anatomy: ['fins', 'jaws', 'tail', 'horns'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['ironfist', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'kragtitan-family-grit',
-            name: 'Kragtitan Grit',
+            name: 'Kragcub Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'kragtitan-family-focus',
-            name: 'Kragtitan Focus',
+            name: 'Kragcub Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 5,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 9,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'inner-force',
+          },
+          {
+            level: 23,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 275,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'spirit-cannon',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'granite-set',
+          'snap-jab',
+          'battle-cry',
+          'pebble-shot',
+          'stare-down',
+          'inner-force',
+          'cheap-shot',
+          'quick-step',
+          'geode-glint',
+          'sweep-kick',
+          'iron-stance',
+          'gloom-pulse',
+          'rising-knee',
+          'rolling-charge',
+          'drowsy-pollen',
+          'crushing-hug',
+          'echo-burst',
+          'crag-crash',
+          'guard-breaker',
+          'steady-breath',
+          'canopy-beam',
+          'bracing-stance',
+          'all-in-rush',
+          'dark-scheme',
+          'mountain-breaker',
+          'eclipse-rend',
+          'grand-clamour',
+          'titan-press',
+          'forest-fury',
+          'vanguard-smash',
+          'second-wind',
+          'grim-reckoning',
+          'spirit-cannon',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
+        evolutions: [
+          {
+            to: 'massrock',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'massrock',
+        index: 968,
+        familyId: 'kragtitan',
+        stage: 2,
+        final: false,
+        name: 'Massrock',
+        types: ['fighting', 'normal'],
+        base: {
+          hp: 92,
+          atk: 131,
+          def: 83,
+          spa: 55,
+          spd: 60,
+          spe: 56,
+        },
+        anatomy: ['fins', 'jaws', 'tail', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'kragtitan-family-grit',
+            name: 'Kragcub Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kragtitan-family-focus',
+            name: 'Kragcub Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 5,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 9,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'inner-force',
+          },
+          {
+            level: 23,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 253,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 275,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'spirit-cannon',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'granite-set',
+          'snap-jab',
+          'battle-cry',
+          'pebble-shot',
+          'stare-down',
+          'inner-force',
+          'cheap-shot',
+          'quick-step',
+          'geode-glint',
+          'sweep-kick',
+          'iron-stance',
+          'gloom-pulse',
+          'rising-knee',
+          'rolling-charge',
+          'drowsy-pollen',
+          'crushing-hug',
+          'echo-burst',
+          'crag-crash',
+          'guard-breaker',
+          'steady-breath',
+          'canopy-beam',
+          'bracing-stance',
+          'all-in-rush',
+          'dark-scheme',
+          'mountain-breaker',
+          'eclipse-rend',
+          'grand-clamour',
+          'titan-press',
+          'forest-fury',
+          'vanguard-smash',
+          'second-wind',
+          'grim-reckoning',
+          'spirit-cannon',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
+        evolutions: [
+          {
+            to: 'kragtitan',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'kragtitan',
+        index: 164,
+        familyId: 'kragtitan',
+        stage: 3,
+        final: true,
+        name: 'Kragtitan',
+        types: ['fighting', 'normal'],
+        base: {
+          hp: 118,
+          atk: 167,
+          def: 106,
+          spa: 71,
+          spd: 77,
+          spe: 72,
+        },
+        anatomy: ['fins', 'jaws', 'tail', 'horns'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['ironfist', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'kragtitan-family-grit',
+            name: 'Kragcub Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'kragtitan-family-focus',
+            name: 'Kragcub Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'kraglet',
+        habitats: ['the whale-bone arch', 'sea cliffs'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
+        formId: 'massrock',
+        habitats: ['the whale-bone arch', 'sea cliffs'],
+        climates: ['coast'],
+        underground: false,
+      },
       {
         formId: 'kragtitan',
         habitats: ['the whale-bone arch', 'sea cliffs'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  kragtitan:
+  kraglet:
     'An ancient walrus-titan, the stone Keeper of the Sound, raised on knuckled fore-flippers in a boxer’s crouch under two huge ringed tusks.',
+  massrock: 'A developing crest and the emerging markings of Kragtitan.',
+  kragtitan:
+    'Single form (legendary): the stone Keeper of the Sound. One of the Three Keepers of the Sound. It has sat under the whale-bone arch since the arch was a living whale, and no ship passes it without a bow.',
 };

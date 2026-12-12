@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   earLeaf,
@@ -143,5 +144,5 @@ const hearthorn = form({
 
 export default {
   provenance: provenance('content/families/hearthorn/brief.ts', 'P06', 1),
-  arts: [hearthorn],
+  arts: growingStages([hearthorn], ['pulsebriar', 18, 0.9279, 5, 0, 'm'], ['heartsprig', 0, 1, -4, 0, 'xs']),
 } satisfies FormArtModule;

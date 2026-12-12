@@ -170,7 +170,7 @@ export const TIDEWATER_FACTION_TRAINERS: readonly TrainerSpot[] = [
       'coronip:bile-spit,thought-lance,dim-thoughts,hold-fast',
       'langlet>langrampart:tide-pull,current-ram,hold-fast,frost-nip',
       'bitternook:buffeting-wind,cheap-shot,hold-fast,breeze-cut',
-      'boughkin:sticky-sap,leaf-dart,hold-fast,mud-fling',
+      'boughkin:sticky-sap,thorn-flick,hold-fast,mud-fling',
     ],
     intro: 'Then we settle it the delta way. On the water.',
     defeat: 'You battle like someone who read the channels. All right. Show Marsh.',

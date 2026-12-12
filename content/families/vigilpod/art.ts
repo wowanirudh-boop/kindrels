@@ -1,4 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -302,5 +303,5 @@ const vigilstar = form({
 
 export default {
   provenance: provenance('content/families/vigilpod/brief.ts', batch, 2),
-  arts: [vigilpod, eyeCap(vigilstar)].map((a) => a),
+  arts: growingStages([vigilpod, eyeCap(vigilstar)], ['vigilbloom', 14, 1, -5, 0, 'm']),
 } satisfies FormArtModule;

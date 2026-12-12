@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'conewraith',
-      root: 'conewraith',
-      forms: ['conewraith'],
+      root: 'coneling',
+      forms: ['coneling', 'pinegeist', 'conewraith'],
       homeRegion: 'first-wilds',
       branching: false,
     },
     forms: [
       {
-        id: 'conewraith',
-        index: 383,
+        id: 'coneling',
+        index: 1093,
         familyId: 'conewraith',
         stage: 1,
-        final: true,
-        name: 'Conewraith',
+        final: false,
+        name: 'Coneling',
         types: ['ghost'],
         base: {
-          hp: 84,
-          atk: 84,
-          def: 139,
-          spa: 132,
-          spd: 100,
-          spe: 69,
+          hp: 49,
+          atk: 39,
+          def: 83,
+          spa: 78,
+          spd: 58,
+          spe: 40,
         },
         anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['duskstalker', 'bulwark', 'charger'],
         talentExtras: [
           {
             id: 'conewraith-family-grit',
-            name: 'Conewraith Grit',
+            name: 'Coneling Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'conewraith-family-focus',
-            name: 'Conewraith Focus',
+            name: 'Coneling Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -94,7 +95,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'breeze-cut',
           },
           {
             level: 18,
@@ -215,7 +216,475 @@ export const FAMILY = defineFamily(
           'spectral-tap',
           'stare-down',
           'sly-nip',
-          'shoulder-bump',
+          'breeze-cut',
+          'wisp-bolt',
+          'fade-out',
+          'gravity-tug',
+          'hold-fast',
+          'cheap-shot',
+          'lingering-dread',
+          'gloom-pulse',
+          'steady-breath',
+          'rolling-charge',
+          'goad',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'nebula-ray',
+          'umbral-wave',
+          'crushing-hug',
+          'phantom-surge',
+          'hollowing-gaze',
+          'pulsar-burst',
+          'bracing-stance',
+          'dark-scheme',
+          'wailing-tide',
+          'spectre-crash',
+          'grand-clamour',
+          'midnight-requiem',
+          'nova-collapse',
+          'titan-press',
+          'starfall-rite',
+        ],
+        teachable: ['beam', 'contact', 'drain', 'guard', 'recoil'],
+        evolutions: [
+          {
+            to: 'pinegeist',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'pinegeist',
+        index: 1094,
+        familyId: 'conewraith',
+        stage: 2,
+        final: false,
+        name: 'Pinegeist',
+        types: ['ghost'],
+        base: {
+          hp: 70,
+          atk: 56,
+          def: 116,
+          spa: 108,
+          spd: 83,
+          spe: 57,
+        },
+        anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['duskstalker', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'conewraith-family-grit',
+            name: 'Coneling Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'conewraith-family-focus',
+            name: 'Coneling Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ghost',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'spectral-tap',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 23,
+            moveId: 'fade-out',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'goad',
+          },
+          {
+            level: 100,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 113,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 212,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 298,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 322,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'starfall-rite',
+          },
+        ],
+        movePlan: [
+          'eerie-whisper',
+          'stardust-flick',
+          'spectral-tap',
+          'stare-down',
+          'sly-nip',
+          'breeze-cut',
+          'wisp-bolt',
+          'fade-out',
+          'gravity-tug',
+          'hold-fast',
+          'cheap-shot',
+          'lingering-dread',
+          'gloom-pulse',
+          'steady-breath',
+          'rolling-charge',
+          'goad',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'nebula-ray',
+          'umbral-wave',
+          'crushing-hug',
+          'phantom-surge',
+          'hollowing-gaze',
+          'pulsar-burst',
+          'bracing-stance',
+          'dark-scheme',
+          'wailing-tide',
+          'spectre-crash',
+          'grand-clamour',
+          'midnight-requiem',
+          'nova-collapse',
+          'titan-press',
+          'starfall-rite',
+        ],
+        teachable: ['beam', 'contact', 'drain', 'guard', 'recoil'],
+        evolutions: [
+          {
+            to: 'conewraith',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'conewraith',
+        index: 383,
+        familyId: 'conewraith',
+        stage: 3,
+        final: true,
+        name: 'Conewraith',
+        types: ['ghost'],
+        base: {
+          hp: 86,
+          atk: 70,
+          def: 145,
+          spa: 134,
+          spd: 102,
+          spe: 71,
+        },
+        anatomy: ['tentacles', 'noLegs', 'shell', 'floating'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['duskstalker', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'conewraith-family-grit',
+            name: 'Coneling Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'conewraith-family-focus',
+            name: 'Coneling Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ghost',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'spectral-tap',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 23,
+            moveId: 'fade-out',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'goad',
+          },
+          {
+            level: 100,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 113,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 212,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 298,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 322,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'starfall-rite',
+          },
+        ],
+        movePlan: [
+          'eerie-whisper',
+          'stardust-flick',
+          'spectral-tap',
+          'stare-down',
+          'sly-nip',
+          'breeze-cut',
           'wisp-bolt',
           'fade-out',
           'gravity-tug',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'contact', 'drain', 'guard', 'recoil'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'coneling',
+        habitats: ['First Wilds fossil cliffs at night', 'primordial caverns (fossil galleries)'],
+        climates: ['plains'],
+        underground: true,
+      },
+      {
+        formId: 'pinegeist',
+        habitats: ['First Wilds fossil cliffs at night', 'primordial caverns (fossil galleries)'],
+        climates: ['plains'],
+        underground: true,
+      },
       {
         formId: 'conewraith',
         habitats: ['First Wilds fossil cliffs at night', 'primordial caverns (fossil galleries)'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  conewraith:
+  coneling:
     'The wanderer of the fossil cliffs: the colossal ghost of an ancient straight-shelled cephalopod, a very long, straight, tapering cone shell in pale spectral lilac ringed with chamber walls and threaded by a dusky central tube, with a hooded head, big glowing eyes and a short fan of arms at the open end; its far tip and its underside fade into pale streaming wisps as it drifts above the ground.',
+  pinegeist: 'A developing crest and the emerging markings of Conewraith.',
+  conewraith:
+    'Single legendary form: a short, thick, straight cone shell laid nearly level, in three bold value steps (lilac, two broad dark chamber bands, a ghost-white rear) streaming off its tip in one smooth wisp. Fossil hunters on the cliffs leave the longest cone fossils where they lie: the Conewraith comes back at night to look for its shell.',
 };

@@ -119,6 +119,10 @@ describe('set style in the facilities', () => {
       HORIZON_SPIRE,
     );
     const p = prepareSpireBattle(g);
+    // v0.83 changed both teams. Start at a knockout opportunity so both runs exercise the switch rule.
+    const lead = p.setup.sides[1].roster[0];
+    if (!lead) throw new Error('Missing opposing lead');
+    lead.hp = 1;
     const set = offersIn(p);
     expect(set.turns).toBeGreaterThan(0);
     expect(set.offers).toBe(0);

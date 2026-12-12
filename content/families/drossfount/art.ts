@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   form,
@@ -212,5 +213,9 @@ const drossfount = form({
 
 export default {
   provenance: provenance('content/families/drossfount/brief.ts', 'p03', 1),
-  arts: [drossfount],
+  arts: growingStages(
+    [drossfount],
+    ['slagwell', 3, 0.9947, -2, -1, 'm'],
+    ['drossdrop', 4, 0.9947, -2, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

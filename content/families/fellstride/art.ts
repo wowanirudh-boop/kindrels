@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -140,5 +141,5 @@ const fellstride = form({
 
 export default {
   provenance: provenance('content/families/fellstride/brief.ts', 'p04', 1),
-  arts: [fellstride],
+  arts: growingStages([fellstride], ['duskstride', 0, 1, 0, 0, 'm'], ['fellkit', 2, 1, 8, 0, 'xs']),
 } satisfies FormArtModule;

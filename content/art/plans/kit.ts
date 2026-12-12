@@ -170,7 +170,7 @@ function legacyPath(d: string, k: number, dx: number, dy: number): string {
   });
 }
 
-function scalePrim(p: Prim, k: number, dx: number, dy = 0, legacy = false): Prim {
+export function scalePrim(p: Prim, k: number, dx: number, dy = 0, legacy = false): Prim {
   if (typeof p.d === 'string') return { ...p, d: (legacy ? legacyPath : transformPath)(p.d, k, dx, dy) };
   const ang = ANGLE_AT[p.k];
   const pos = p.k === 'poly' || p.k === 'capsule' || p.k === 'leaf' ? 'xy' : 'c';

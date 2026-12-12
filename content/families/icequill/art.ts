@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'icequill';
@@ -318,5 +319,5 @@ const icenettle = form({
 
 export default {
   provenance: provenance('content/families/icequill/brief.ts', 'p04', 1),
-  arts: [icequill, icenettle],
+  arts: growingStages([icequill, icenettle], ['iceplume', 1, 0.971, -9, 0, 'm']),
 } satisfies FormArtModule;

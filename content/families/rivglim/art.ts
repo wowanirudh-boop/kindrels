@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pa, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'rivglim';
@@ -269,5 +270,5 @@ const rivscry = form({
 
 export default {
   provenance: provenance('content/families/rivglim/brief.ts', 'P12', 1),
-  arts: [rivglim, rivlantern, rivscry],
+  arts: growingStages([rivglim, rivlantern, rivscry], ['rivgleam', 18, 0.9379, 8, 0, 'm']),
 } satisfies FormArtModule;

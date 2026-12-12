@@ -97,7 +97,7 @@ describe('Fjord Isles wild tables', () => {
       const o = CONTENT.forms.get(id)?.obtain ?? [];
       return o.includes('wild') && !o.includes('evolution');
     });
-    expect(firstStage.every((id) => wild.has(id))).toBe(true); // 84 of 84 first-stage wild forms placed
-    expect(firstStage).toHaveLength(84);
+    expect(firstStage.every((id) => wild.has(id))).toBe(true);
+    expect(firstStage).toHaveLength(89); // 84 regular roots and five young legendary roots
   });
 });

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   feathers,
@@ -282,5 +283,5 @@ const lunswell = form({
 
 export default {
   provenance: provenance('content/families/lunspur/brief.ts', 'P08', 1),
-  arts: [lunspur, lunbrute, lunswell],
+  arts: growingStages([lunspur, lunbrute, lunswell], ['lunclaw', 4, 0.9813, -1, 0, 'm']),
 } satisfies FormArtModule;

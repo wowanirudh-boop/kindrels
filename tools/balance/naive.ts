@@ -110,6 +110,8 @@ export interface LegRun {
   /** 1 or 2 when the hall was won on that try, 0 when not within two. */
   hallTry: number;
   steps: LegStep[];
+  /** Battle simulations that threw, kept separate from valid defeats. */
+  errors: string[];
 }
 
 const ableOf = (party: readonly Kindrel[]) => party.filter((k) => k.hp > 0);
@@ -225,9 +227,9 @@ export function naiveLeg(
     grindUsed: 0,
     hallTry: 0,
     steps: [],
+    errors: [],
   };
   const top = () => Math.max(...party.map((k) => k.level));
-  const errors: string[] = [];
 
   const fight = (
     foe: BattleKindrel[],
@@ -262,7 +264,7 @@ export function naiveLeg(
       environment: { weather: 'clear' },
       rules: rulesFor(presetIdFor(kind)),
     } as BattleSetup;
-    const sim = play(setup, [naiveAgent('player'), foeAgent], errors);
+    const sim = play(setup, [naiveAgent('player'), foeAgent], out.errors);
     if (!sim) return null;
     // The whole leg is the first region's first leg (k = 0, before the first crest): the game
     // gives active participants the full XP share there (v0.70).

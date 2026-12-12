@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, lf, mk, motion, pa, pc, provenance, px, tube } from '../../art/plans/kit';
 
 const family = 'spindot';
@@ -339,5 +340,5 @@ const spinorbit = form({
 
 export default {
   provenance: provenance('content/families/spindot/brief.ts', 'T23c', 2),
-  arts: [spindot, spinorbit],
+  arts: growingStages([spindot, spinorbit], ['spincoil', 0, 0.995, 6, -1, 'm']),
 } satisfies FormArtModule;

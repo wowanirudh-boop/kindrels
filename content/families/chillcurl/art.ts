@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -272,5 +273,5 @@ const chillipede = pede({
 
 export default {
   provenance: provenance('content/families/chillcurl/brief.ts', 'P02', 1),
-  arts: [chillcurl, chillipede],
+  arts: growingStages([chillcurl, chillipede], ['chillcoil', 0, 1, -1, 0, 'm']),
 } satisfies FormArtModule;

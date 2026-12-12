@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'spangbask',
       root: 'spangbask',
-      forms: ['spangbask', 'spangcrest'],
+      forms: ['spangbask', 'spangshield', 'spangcrest'],
       homeRegion: 'first-wilds',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Spangbask',
         types: ['terra', 'grass'],
         base: {
-          hp: 56,
-          atk: 64,
+          hp: 54,
+          atk: 48,
           def: 66,
-          spa: 65,
-          spd: 61,
-          spe: 51,
+          spa: 63,
+          spd: 59,
+          spe: 50,
         },
         anatomy: ['legs'],
         captureResistance: 30,
@@ -83,7 +83,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'thorn-flick',
+            moveId: 'breeze-cut',
           },
           {
             level: 5,
@@ -213,7 +213,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'mud-fling',
           'foul-mist',
-          'thorn-flick',
+          'breeze-cut',
           'stare-down',
           'dig-in',
           'sly-nip',
@@ -249,32 +249,32 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [
           {
-            to: 'spangcrest',
-            ep: 160,
+            to: 'spangshield',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
-        id: 'spangcrest',
-        index: 866,
+        id: 'spangshield',
+        index: 1241,
         familyId: 'spangbask',
         stage: 2,
-        final: true,
-        name: 'Spangcrest',
+        final: false,
+        name: 'Spangshield',
         types: ['terra', 'grass'],
         base: {
-          hp: 80,
-          atk: 93,
-          def: 96,
-          spa: 93,
-          spd: 87,
-          spe: 74,
+          hp: 70,
+          atk: 82,
+          def: 87,
+          spa: 63,
+          spd: 77,
+          spe: 64,
         },
         anatomy: ['legs'],
-        captureResistance: 65,
-        xpYield: 1.25,
+        captureResistance: 50,
+        xpYield: 1,
         talentPaths: ['stoneguard', 'wildgrowth', 'bulwark'],
         talentExtras: [
           {
@@ -479,6 +479,239 @@ export const FAMILY = defineFamily(
           'tectonic-crush',
           'grand-clamour',
         ],
+        teachable: ['charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
+        evolutions: [
+          {
+            to: 'spangcrest',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
+        id: 'spangcrest',
+        index: 866,
+        familyId: 'spangbask',
+        stage: 3,
+        final: true,
+        name: 'Spangcrest',
+        types: ['terra', 'grass'],
+        base: {
+          hp: 83,
+          atk: 75,
+          def: 102,
+          spa: 96,
+          spd: 90,
+          spe: 77,
+        },
+        anatomy: ['legs'],
+        captureResistance: 65,
+        xpYield: 1.25,
+        talentPaths: ['stoneguard', 'wildgrowth', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'spangbask-family-grit',
+            name: 'Spangbask Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'spangbask-family-focus',
+            name: 'Spangbask Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'terra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 1,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'dig-in',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 50,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 77,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 88,
+            moveId: 'quicksand-trap',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'fault-line',
+          },
+          {
+            level: 127,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 175,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 193,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'tremor-stomp',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 347,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 460,
+            moveId: 'tectonic-crush',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'foul-mist',
+          'mud-fling',
+          'shoulder-bump',
+          'dig-in',
+          'sly-nip',
+          'dust-spiral',
+          'hold-fast',
+          'clod-hurl',
+          'cheap-shot',
+          'leaf-dart',
+          'furrow-charge',
+          'steady-breath',
+          'drowsy-pollen',
+          'sap-sip',
+          'quicksand-trap',
+          'crushing-hug',
+          'fault-line',
+          'blight-pulse',
+          'timber-fall',
+          'bedrock-pulse',
+          'corroding-claw',
+          'jagged-ground',
+          'all-in-rush',
+          'verdant-siphon',
+          'dark-scheme',
+          'tremor-stomp',
+          'titan-press',
+          'core-eruption',
+          'ironbark-ram',
+          'grim-reckoning',
+          'wildwood-rite',
+          'grand-clamour',
+          'tectonic-crush',
+        ],
         teachable: ['beam', 'charge', 'contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'terrain'],
         evolutions: [],
         obtain: ['evolution'],
@@ -487,6 +720,12 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'spangbask',
+        habitats: ['old forest floor', 'mossy banks under the first trees'],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
+        formId: 'spangshield',
         habitats: ['old forest floor', 'mossy banks under the first trees'],
         climates: ['forest'],
         underground: false,
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   spangbask:
     "A starred agama of the old forest's warm banks: a flat ochre lizard whose back is spotted with pale star-shaped spots and fringed with moss and lichen along the spine. Grown, it rears up on straight forelegs, bobs its head and flushes its throat deep blue to hold its basking spot.",
+  spangshield: 'A developing crest and the emerging markings of Spangcrest.',
   spangcrest:
     'Rears up on straight forelegs in a push-up display, head tipped up and a deep blue throat fan flared. Children in the First Wilds tap a Spangbask for luck; it bobs its head at them and stalks off offended.',
 };

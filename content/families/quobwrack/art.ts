@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'quobwrack';
@@ -412,5 +413,5 @@ const quobtangle = form({
 
 export default {
   provenance: provenance('content/families/quobwrack/brief.ts', 'ART2-C', 2),
-  arts: [quobwrack, quobtangle],
+  arts: growingStages([quobwrack, quobtangle], ['quobknot', 4, 0.9814, 0, -1, 'm']),
 } satisfies FormArtModule;

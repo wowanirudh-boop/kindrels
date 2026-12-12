@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -211,5 +212,5 @@ const leycoil = form({
 
 export default {
   provenance: provenance('content/families/leycoil/brief.ts', 'P08', 1),
-  arts: [leycoil],
+  arts: growingStages([leycoil], ['runehelix', 0, 0.9948, 8, 0, 'm'], ['leydot', 0, 0.9874, 7, -4, 'xs']),
 } satisfies FormArtModule;

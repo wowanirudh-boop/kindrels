@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'squallow',
-      root: 'squallow',
-      forms: ['squallow'],
+      root: 'squabbit',
+      forms: ['squabbit', 'squallfin', 'squallow'],
       homeRegion: 'iron-capital',
       branching: false,
     },
     forms: [
       {
-        id: 'squallow',
-        index: 327,
+        id: 'squabbit',
+        index: 1059,
         familyId: 'squallow',
         stage: 1,
-        final: true,
-        name: 'Squallow',
+        final: false,
+        name: 'Squabbit',
         types: ['air', 'water'],
         base: {
-          hp: 123,
-          atk: 81,
-          def: 77,
-          spa: 90,
-          spd: 99,
-          spe: 172,
+          hp: 67,
+          atk: 40,
+          def: 41,
+          spa: 49,
+          spd: 55,
+          spe: 77,
         },
         anatomy: ['beak', 'wings', 'legs'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['skydancer', 'tidecaller', 'tempo'],
         talentExtras: [
           {
             id: 'squallow-family-grit',
-            name: 'Squallow Grit',
+            name: 'Squabbit Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'squallow-family-focus',
-            name: 'Squallow Focus',
+            name: 'Squabbit Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,499 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'sneer',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'undertow',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 35,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 42,
+            moveId: 'current-ram',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 430,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'sneer',
+          'shoulder-bump',
+          'spray-shot',
+          'buffeting-wind',
+          'sly-nip',
+          'undertow',
+          'whistling-wind',
+          'hold-fast',
+          'spark-arc',
+          'current-ram',
+          'gale-slice',
+          'steady-breath',
+          'gloom-pulse',
+          'favouring-wind',
+          'breaker-slam',
+          'echo-burst',
+          'deluge-beam',
+          'storm-call',
+          'vortex-lance',
+          'talon-dive',
+          'arc-lance',
+          'gale-call',
+          'bracing-stance',
+          'riptide-rush',
+          'umbral-wave',
+          'tidal-mend',
+          'grand-clamour',
+          'abyss-geyser',
+          'jetstream-burst',
+          'midnight-requiem',
+          'maelstrom-crush',
+          'tempest-arc',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'squallfin',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'squallfin',
+        index: 1060,
+        familyId: 'squallow',
+        stage: 2,
+        final: false,
+        name: 'Squallfin',
+        types: ['air', 'water'],
+        base: {
+          hp: 91,
+          atk: 55,
+          def: 56,
+          spa: 66,
+          spd: 74,
+          spe: 104,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'tidecaller', 'tempo'],
+        talentExtras: [
+          {
+            id: 'squallow-family-grit',
+            name: 'Squabbit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'squallow-family-focus',
+            name: 'Squabbit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'sneer',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'undertow',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 35,
+            moveId: 'spark-arc',
+          },
+          {
+            level: 42,
+            moveId: 'current-ram',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 158,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 175,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 430,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'sneer',
+          'shoulder-bump',
+          'spray-shot',
+          'buffeting-wind',
+          'sly-nip',
+          'undertow',
+          'whistling-wind',
+          'hold-fast',
+          'spark-arc',
+          'current-ram',
+          'gale-slice',
+          'steady-breath',
+          'gloom-pulse',
+          'favouring-wind',
+          'breaker-slam',
+          'echo-burst',
+          'deluge-beam',
+          'storm-call',
+          'vortex-lance',
+          'talon-dive',
+          'arc-lance',
+          'gale-call',
+          'bracing-stance',
+          'riptide-rush',
+          'umbral-wave',
+          'tidal-mend',
+          'grand-clamour',
+          'abyss-geyser',
+          'jetstream-burst',
+          'midnight-requiem',
+          'maelstrom-crush',
+          'tempest-arc',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'squallow',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'squallow',
+        index: 327,
+        familyId: 'squallow',
+        stage: 3,
+        final: true,
+        name: 'Squallow',
+        types: ['air', 'water'],
+        base: {
+          hp: 128,
+          atk: 78,
+          def: 80,
+          spa: 94,
+          spd: 104,
+          spe: 158,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['skydancer', 'tidecaller', 'tempo'],
+        talentExtras: [
+          {
+            id: 'squallow-family-grit',
+            name: 'Squabbit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spd',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'squallow-family-focus',
+            name: 'Squabbit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -259,11 +752,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'squabbit',
+        habitats: ['the port coast and harbour cranes in a storm', 'smokestack tops above the capital wards'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
+        formId: 'squallfin',
+        habitats: ['the port coast and harbour cranes in a storm', 'smokestack tops above the capital wards'],
+        climates: ['coast'],
+        underground: false,
+      },
       {
         formId: 'squallow',
         habitats: ['the port coast and harbour cranes in a storm', 'smokestack tops above the capital wards'],
@@ -276,6 +781,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  squallow:
+  squabbit:
     'A colossal storm-petrel that walks on the sea in a gale: it hangs into the wind with its long wings raised in a V and patters its webbed feet across the wave tops, bringing the squall in over the port behind it.',
+  squallfin: 'A developing crest and the emerging markings of Squallow.',
+  squallow:
+    'Single legendary form: a giant storm-petrel gliding level just above the waves, long narrow wings raised in a shallow V, legs dangling so the webbed feet touch the water. Dockhands tie down the cranes when a Squallow is seen walking on the swell beyond the breakwater; the rain arrives a minute after its footfalls.',
 };

@@ -16,7 +16,7 @@
  * alternate sits next to the slot it replaces (planning/difficulty/STATUS.md, "Authoring fields").
  */
 import type { Difficulty, TeamMemberTemplate, TrainerDef } from '../../../../src/contracts/trainer';
-import { m, type PlacedTrainer, placed, trainer } from './define';
+import { m, mk, type PlacedTrainer, placed, trainer } from './define';
 import { fjordPlace } from './places';
 
 const CASUAL_NORMAL: Difficulty[] = ['casual', 'normal'];
@@ -50,8 +50,12 @@ export const FJORD_LEADER_UPGRADES: Readonly<Record<string, LeaderUpgrade>> = {
   'fjord-hall-pinecrest-master': {
     alternates: [],
     noAlternate:
-      'All three members are the plan: the sleep and confusion lead, and both Soul Siphon drainers (one is the win condition).',
-    hard: [m('newtflick'), m('jinxnip'), m('inkwisp')],
+      'All three members are the plan: the sleep lead, the draining win condition, and the closer that confuses and evades.',
+    hard: [
+      mk('newtflick', { moves: ['undertow', 'wisp-bolt', 'eerie-whisper', 'fade-out'] }),
+      m('jinxnip'),
+      m('inkwisp'),
+    ],
     master: [m('quobwrack'), m('kerafrill')],
   },
   'fjord-hall-windroost-master': {
@@ -59,7 +63,7 @@ export const FJORD_LEADER_UPGRADES: Readonly<Record<string, LeaderUpgrade>> = {
     noAlternate:
       'Every member but Tizzhawk carries the plan (Favouring Wind, Biting Chill, the win conditions), and no Air family stronger than Tizzhawk has room under the family cap (Foliscythe is at it).',
     hard: [],
-    master: [m('aerofuzz', 'aerosilk'), m('lullmoth')],
+    master: [m('aerofuzz', 'aerotuft'), m('lullmoth')],
   },
   'fjord-hall-beaconholm-master': {
     alternates: [

@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'brackhaven',
-      root: 'brackhaven',
-      forms: ['brackhaven'],
+      root: 'brackbud',
+      forms: ['brackbud', 'havensprig', 'brackhaven'],
       homeRegion: 'tidewater',
       branching: false,
     },
     forms: [
       {
-        id: 'brackhaven',
-        index: 4,
+        id: 'brackbud',
+        index: 881,
         familyId: 'brackhaven',
         stage: 1,
-        final: true,
-        name: 'Brackhaven',
+        final: false,
+        name: 'Brackbud',
         types: ['water'],
         base: {
-          hp: 152,
-          atk: 102,
-          def: 118,
-          spa: 82,
-          spd: 99,
-          spe: 53,
+          hp: 94,
+          atk: 62,
+          def: 71,
+          spa: 32,
+          spd: 59,
+          spe: 33,
         },
         anatomy: ['fins', 'jaws', 'tail', 'roots'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['tidecaller', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'brackhaven-family-grit',
-            name: 'Brackhaven Grit',
+            name: 'Brackbud Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'brackhaven-family-focus',
-            name: 'Brackhaven Focus',
+            name: 'Brackbud Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'swoop',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 50,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'gale-call',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'tide-pull',
+          'thorn-flick',
+          'spray-shot',
+          'shoulder-bump',
+          'buffeting-wind',
+          'stare-down',
+          'current-ram',
+          'undertow',
+          'swoop',
+          'quick-step',
+          'leaf-dart',
+          'breaker-slam',
+          'rain-chant',
+          'rolling-charge',
+          'drowsy-pollen',
+          'gale-slice',
+          'fin-blade',
+          'deluge-beam',
+          'crushing-hug',
+          'timber-fall',
+          'steady-breath',
+          'canopy-beam',
+          'riptide-rush',
+          'tidal-mend',
+          'all-in-rush',
+          'skyfall-strike',
+          'bracing-stance',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'ironbark-ram',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'contact', 'guard', 'hazard', 'heal', 'sound', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'havensprig',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'havensprig',
+        index: 882,
+        familyId: 'brackhaven',
+        stage: 2,
+        final: false,
+        name: 'Brackveil',
+        types: ['water'],
+        base: {
+          hp: 117,
+          atk: 77,
+          def: 88,
+          spa: 41,
+          spd: 75,
+          spe: 42,
+        },
+        anatomy: ['fins', 'jaws', 'tail', 'roots'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'brackhaven-family-grit',
+            name: 'Brackbud Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'brackhaven-family-focus',
+            name: 'Brackbud Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'tide-pull',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'undertow',
+          },
+          {
+            level: 29,
+            moveId: 'swoop',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 50,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 58,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 88,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 100,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'gale-call',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'tide-pull',
+          'thorn-flick',
+          'spray-shot',
+          'shoulder-bump',
+          'buffeting-wind',
+          'stare-down',
+          'current-ram',
+          'undertow',
+          'swoop',
+          'quick-step',
+          'leaf-dart',
+          'breaker-slam',
+          'rain-chant',
+          'rolling-charge',
+          'drowsy-pollen',
+          'gale-slice',
+          'fin-blade',
+          'deluge-beam',
+          'crushing-hug',
+          'timber-fall',
+          'steady-breath',
+          'canopy-beam',
+          'riptide-rush',
+          'tidal-mend',
+          'all-in-rush',
+          'skyfall-strike',
+          'bracing-stance',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'ironbark-ram',
+          'titan-press',
+          'gale-call',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'contact', 'guard', 'hazard', 'heal', 'sound', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'brackhaven',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'brackhaven',
+        index: 4,
+        familyId: 'brackhaven',
+        stage: 3,
+        final: true,
+        name: 'Brackhaven',
+        types: ['water'],
+        base: {
+          hp: 162,
+          atk: 106,
+          def: 122,
+          spa: 56,
+          spd: 103,
+          spe: 57,
+        },
+        anatomy: ['fins', 'jaws', 'tail', 'roots'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'brackhaven-family-grit',
+            name: 'Brackbud Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'brackhaven-family-focus',
+            name: 'Brackbud Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'water',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'contact', 'guard', 'hazard', 'heal', 'sound', 'terrain', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'brackbud',
+        habitats: ['the brackish heart of the delta', 'sea-grass meadows off the stilt towns'],
+        climates: ['coast', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'havensprig',
+        habitats: ['the brackish heart of the delta', 'sea-grass meadows off the stilt towns'],
+        climates: ['coast', 'plains'],
+        underground: false,
+      },
       {
         formId: 'brackhaven',
         habitats: ['the brackish heart of the delta', 'sea-grass meadows off the stilt towns'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  brackhaven:
+  brackbud:
     'The guardian of the delta: a colossal sea-cow so old and slow that a mangrove grove, with arching prop-roots and oyster clusters, grows along its back like a living shoreline.',
+  havensprig: 'A developing crest and the emerging markings of Brackhaven.',
+  brackhaven:
+    'Legendary final form: a colossal sea-cow carrying a mangrove grove on its back. Delta folk say the channels move because Brackhaven turned in its sleep; the stilt towns float their lanterns to thank it.',
 };

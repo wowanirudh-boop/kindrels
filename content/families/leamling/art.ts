@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -435,5 +436,5 @@ const leamstorm = form({
 
 export default {
   provenance: provenance('content/families/leamling/brief.ts', 'P08', 1),
-  arts: [leamling, leamdrake, leamstorm],
+  arts: growingStages([leamling, leamdrake, leamstorm], ['leamglint', 4, 1, -3, 0, 'm']),
 } satisfies FormArtModule;

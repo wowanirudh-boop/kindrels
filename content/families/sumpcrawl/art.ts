@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'sumpcrawl';
@@ -275,5 +276,5 @@ const sumpmaw = form({
 
 export default {
   provenance: provenance('content/families/sumpcrawl/brief.ts', 'T23d', 2),
-  arts: [sumpcrawl, sumpmaw],
+  arts: growingStages([sumpcrawl, sumpmaw], ['sumpscuttle', 0, 1, 2, 1, 'm']),
 } satisfies FormArtModule;

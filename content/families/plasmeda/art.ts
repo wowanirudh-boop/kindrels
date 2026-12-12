@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'plasmeda';
@@ -404,5 +405,5 @@ const plasmasail = form({
 
 export default {
   provenance: provenance('content/families/plasmeda/brief.ts', 'P11', 1),
-  arts: [plasmeda, plasmasail],
+  arts: growingStages([plasmeda, plasmasail], ['plasmarc', 3, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

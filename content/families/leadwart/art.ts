@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, limb, ln, lw, mk, motion, pa, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'leadwart';
@@ -198,5 +199,5 @@ const leadbellow = form({
 
 export default {
   provenance: provenance('content/families/leadwart/brief.ts', 'P08', 1),
-  arts: [leadwart, leadbellow],
+  arts: growingStages([leadwart, leadbellow], ['leadcrest', 3, 1, -9, 0, 'm']),
 } satisfies FormArtModule;

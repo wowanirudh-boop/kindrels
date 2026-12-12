@@ -32,7 +32,13 @@ import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { hallOfTrainer } from '../../../../src/game/campaign/regions';
 import { PLAYER_TEAM_SIZE, REGION_BY_K } from '../../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../../tools/balance/sims';
-import { agent, balanceSetup, battleRoster, npcTeam } from '../../../../tools/balance/teams';
+import {
+  agent,
+  balanceSetup,
+  battleRoster,
+  CATALOG_FORM_IDS,
+  npcTeam,
+} from '../../../../tools/balance/teams';
 
 export const PLAYER_TIERS = { masher: 1, expert: 3, smart: 4 } as const satisfies Record<string, AiTier>;
 export type PlayerKind = keyof typeof PLAYER_TIERS;
@@ -44,7 +50,7 @@ const FACTION_OF = new Map(SKY_SHELF_FACTION_TRAINERS.map((t) => [t.id as string
 
 const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 const isLegendary = (f: FamilyDef) => f.forms.some((id) => CONTENT.forms.get(id)?.legendary);
-const catalogFamily = (f: FamilyDef) => f.forms.every((id) => (CONTENT.forms.get(id)?.index ?? 9999) <= 800);
+const catalogFamily = (f: FamilyDef) => f.forms.every((id) => CATALOG_FORM_IDS.has(id));
 
 /** The player's pool: catalog families of every region played up to and including k (the curve's rule). */
 export function playerPool(k: number): FamilyDef[] {

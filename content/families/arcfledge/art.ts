@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -311,5 +312,5 @@ const arcstilt = form({
 
 export default {
   provenance: provenance('content/families/arcfledge/brief.ts', 'p16', 1),
-  arts: [arcfledge, arcstilt],
+  arts: growingStages([arcfledge, arcstilt], ['arcpinion', 0, 1, -15, -1, 'm']),
 } satisfies FormArtModule;

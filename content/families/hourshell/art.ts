@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -154,5 +155,5 @@ const hourshell = form({
 
 export default {
   provenance: provenance('content/families/hourshell/brief.ts', 'P06', 1),
-  arts: [hourshell],
+  arts: growingStages([hourshell], ['dialback', 18, 0.9411, 7, 0, 'm'], ['tickling', 2, 1, -1, 0, 'xs']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, lf, limb, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 type XY = [number, number];
@@ -159,5 +160,5 @@ const oldbrowse = form({
 
 export default {
   provenance: provenance('content/families/oldbrowse/brief.ts', 'P10', 1),
-  arts: [oldbrowse],
+  arts: growingStages([oldbrowse], ['elderbranch', 3, 0.945, -2, -1, 'm'], ['twigcalf', 4, 1, -2, -1, 'xs']),
 } satisfies FormArtModule;

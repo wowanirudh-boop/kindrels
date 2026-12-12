@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, limb, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'wintervault';
@@ -173,5 +174,9 @@ const wintervault = form({
 
 export default {
   provenance: provenance('content/families/wintervault/brief.ts', 'p15', 1),
-  arts: [wintervault],
+  arts: growingStages(
+    [wintervault],
+    ['vaultfrost', 18, 0.9989, 0, 0, 'm'],
+    ['winterkit', 2, 0.9989, 0, 0, 'xs'],
+  ),
 } satisfies FormArtModule;

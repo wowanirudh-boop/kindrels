@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'echolet',
       root: 'echolet',
-      forms: ['echolet', 'choirwing', 'hushfang'],
+      forms: ['echolet', 'echowing', 'choirwing', 'hushfang'],
       homeRegion: 'first-wilds',
       branching: true,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Echolet',
         types: ['normal'],
         base: {
-          hp: 91,
-          atk: 56,
-          def: 48,
-          spa: 54,
-          spd: 54,
-          spe: 59,
+          hp: 88,
+          atk: 53,
+          def: 46,
+          spa: 45,
+          spd: 52,
+          spe: 56,
         },
         anatomy: ['legs', 'wings'],
         captureResistance: 30,
@@ -249,8 +249,241 @@ export const FAMILY = defineFamily(
         teachable: ['charge', 'contact', 'guard', 'heal', 'powder', 'weather'],
         evolutions: [
           {
+            to: 'echowing',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'echowing',
+        index: 1225,
+        familyId: 'echolet',
+        stage: 2,
+        final: false,
+        name: 'Echowing',
+        types: ['normal'],
+        base: {
+          hp: 114,
+          atk: 58,
+          def: 59,
+          spa: 73,
+          spd: 66,
+          spe: 72,
+        },
+        anatomy: ['legs', 'wings'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'echolet-family-grit',
+            name: 'Echolet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'echolet-family-focus',
+            name: 'Echolet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 23,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 29,
+            moveId: 'quick-step',
+          },
+          {
+            level: 35,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 42,
+            moveId: 'read-intent',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 127,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 232,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 400,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 430,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 460,
+            moveId: 'grim-reckoning',
+          },
+        ],
+        movePlan: [
+          'stare-down',
+          'breeze-cut',
+          'shoulder-bump',
+          'mind-prod',
+          'buffeting-wind',
+          'sly-nip',
+          'hold-fast',
+          'thought-lance',
+          'quick-step',
+          'whistling-wind',
+          'read-intent',
+          'steady-breath',
+          'rolling-charge',
+          'gale-slice',
+          'gloom-pulse',
+          'calm-focus',
+          'echo-burst',
+          'crushing-hug',
+          'mind-spike',
+          'umbral-wave',
+          'vortex-lance',
+          'mindfield-weave',
+          'bracing-stance',
+          'ancestral-blast',
+          'clear-mind',
+          'eclipse-rend',
+          'dark-scheme',
+          'grand-clamour',
+          'titan-press',
+          'jetstream-burst',
+          'midnight-requiem',
+          'mind-tempest',
+          'neural-tide',
+          'grim-reckoning',
+        ],
+        teachable: ['beam', 'charge', 'contact', 'guard', 'heal', 'powder', 'weather'],
+        evolutions: [
+          {
             to: 'choirwing',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'catalyst',
@@ -260,7 +493,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'hushfang',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'weather',
@@ -269,23 +502,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'choirwing',
         index: 809,
         familyId: 'echolet',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Choirwing',
         types: ['psychic'],
         base: {
-          hp: 120,
-          atk: 79,
-          def: 69,
-          spa: 95,
-          spd: 76,
-          spe: 83,
+          hp: 124,
+          atk: 69,
+          def: 70,
+          spa: 97,
+          spd: 77,
+          spe: 85,
         },
         anatomy: ['floating', 'wings'],
         captureResistance: 65,
@@ -353,7 +586,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 13,
@@ -385,7 +618,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 58,
-            moveId: 'kinetic-shove',
+            moveId: 'bile-spit',
           },
           {
             level: 67,
@@ -429,11 +662,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'telekinetic-slam',
+            moveId: 'cold-snap',
           },
           {
             level: 232,
-            moveId: 'cold-snap',
+            moveId: 'telekinetic-slam',
           },
           {
             level: 253,
@@ -477,7 +710,7 @@ export const FAMILY = defineFamily(
           'battle-cry',
           'shoulder-bump',
           'dim-thoughts',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'thought-lance',
           'read-intent',
@@ -485,7 +718,7 @@ export const FAMILY = defineFamily(
           'rime-dart',
           'quick-step',
           'calm-focus',
-          'kinetic-shove',
+          'bile-spit',
           'steady-breath',
           'rising-knee',
           'frost-armour',
@@ -496,8 +729,8 @@ export const FAMILY = defineFamily(
           'crushing-hug',
           'guard-breaker',
           'clear-mind',
-          'telekinetic-slam',
           'cold-snap',
+          'telekinetic-slam',
           'bracing-stance',
           'all-in-rush',
           'mind-tempest',
@@ -516,17 +749,17 @@ export const FAMILY = defineFamily(
         id: 'hushfang',
         index: 810,
         familyId: 'echolet',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Hushfang',
         types: ['dark'],
         base: {
-          hp: 119,
-          atk: 98,
-          def: 67,
-          spa: 75,
-          spd: 75,
-          spe: 88,
+          hp: 123,
+          atk: 99,
+          def: 68,
+          spa: 67,
+          spd: 76,
+          spe: 89,
         },
         anatomy: ['legs', 'jaws', 'wings'],
         captureResistance: 65,
@@ -624,7 +857,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 58,
@@ -632,7 +865,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -727,9 +960,9 @@ export const FAMILY = defineFamily(
           'inner-force',
           'hold-fast',
           'rime-dart',
-          'gloom-pulse',
-          'goad',
           'rolling-charge',
+          'goad',
+          'gloom-pulse',
           'rising-knee',
           'steady-breath',
           'umbral-wave',
@@ -764,6 +997,12 @@ export const FAMILY = defineFamily(
         underground: true,
       },
       {
+        formId: 'echowing',
+        habitats: ['First Wilds caverns', 'Canopy Ruins river caves', 'Fjord Isles sea caves'],
+        climates: ['cold', 'coast', 'forest'],
+        underground: true,
+      },
+      {
         formId: 'choirwing',
         habitats: ['First Wilds caverns', 'Canopy Ruins river caves', 'Fjord Isles sea caves'],
         climates: ['cold', 'coast', 'forest'],
@@ -783,6 +1022,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   echolet:
     'A cave-echo puffball with huge listening ears. It hears moods as well as sounds, and grows either into a hovering singer or a silent night stalker.',
+  echowing: 'A developing crest and the emerging markings of Choirwing.',
   choirwing:
     'Stands up into a pear shape and lifts off on wide scalloped wings with violet tips. Lost travellers in the deep caves hum a tune; if an Echolet answers, the way out is close.',
   hushfang:

@@ -92,7 +92,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('ignitad', 8, L.slagfield, 'uncommon'),
     slot('impkin', 40, L.slagfield),
     slot('speckshell', 8, L.slagfield, 'uncommon', { periods: NIGHT }),
-    slot('lodestride', 2, L.slagfield, 'very-rare'),
+    slot('lodeling', 2, L.slagfield, 'very-rare'),
   ]),
   // Cold: the northern mountains.
   habitat('depot-snowbank', 'cold', 'snowbanks by the depots', 'walk', false, [
@@ -103,7 +103,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('twigjab', 25, L.depotRow),
     slot('ulubell', 10, L.depotRow),
     slot('lampip', 12, L.depotRow, 'common', { periods: NIGHT }),
-    slot('nivisnout', 3, L.depotRow, 'rare'),
+    slot('nivipig', 3, L.depotRow, 'rare'),
   ]),
   habitat('frostline-drift', 'cold', 'high snow drifts', 'walk', false, [
     slot('jamkit', 25, L.frostline),
@@ -112,9 +112,9 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('nettlepuff', 10, L.frostline),
     slot('logcub', 10, L.frostline),
     slot('lycespin', 10, L.frostline),
-    slot('asterfist', 3, L.frostline, 'very-rare'),
-    slot('thrasaur', 3, L.frostline, 'very-rare'),
-    slot('lodestride', 2, L.frostline, 'very-rare', { periods: ['night'] }),
+    slot('asterbud', 3, L.frostline, 'very-rare'),
+    slot('thrashlet', 3, L.frostline, 'very-rare'),
+    slot('lodeling', 2, L.frostline, 'very-rare', { periods: ['night'] }),
   ]),
   habitat('frostline-tarn', 'cold', 'frozen tarn', 'water', false, [
     slot('ebbpinch', 35, L.frostline),
@@ -142,12 +142,12 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('scaldwade', 8, L.harvestLane, 'uncommon'),
     slot('rivglim', 8, L.harvestLane, 'uncommon'),
     slot('sunpray', 12, L.harvestLane, 'uncommon', { periods: EVENING }),
-    slot('spurbrawl', 3, L.harvestLane, 'rare'),
-    slot('eavehang', 3, L.harvestLane, 'rare'),
-    slot('thatchgeck', 3, L.harvestLane, 'rare'),
-    slot('tapermoth', 3, L.harvestLane, 'rare', { periods: ['night'] }),
-    slot('tombcarp', 3, L.harvestLane, 'rare', { periods: ['night'] }),
-    slot('ridgetusk', 2, L.harvestLane, 'very-rare'),
+    slot('spurkit', 3, L.harvestLane, 'rare'),
+    slot('eaveling', 3, L.harvestLane, 'rare'),
+    slot('thatchling', 3, L.harvestLane, 'rare'),
+    slot('taperlit', 3, L.harvestLane, 'rare', { periods: ['night'] }),
+    slot('tombfry', 3, L.harvestLane, 'rare', { periods: ['night'] }),
+    slot('ridgepig', 2, L.harvestLane, 'very-rare'),
     // City Kindrels of the plains that live above ground (foundries, rooftops, towers).
     slot('smudgelid', 20, L.harvestLane),
     slot('sootflit', 20, L.harvestLane),
@@ -155,8 +155,8 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('scrapmutt', 15, L.harvestLane),
     slot('slinkpaw', 15, L.harvestLane),
     slot('threnwhelp', 6, L.harvestLane, 'rare'),
-    slot('turrivet', 3, L.harvestLane, 'very-rare'),
-    slot('trellshade', 3, L.harvestLane, 'very-rare'),
+    slot('turrip', 3, L.harvestLane, 'very-rare'),
+    slot('trellbud', 3, L.harvestLane, 'very-rare'),
   ]),
   // Arid: the quarry desert.
   // Track WD-COUNTERS: Tuffcub (rock) and Jotquoll (astra/terra) wall the fire starter, so they
@@ -166,7 +166,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('lycespin', 20, L.quarryTrack),
     slot('jetwisp', 15, L.quarryTrack),
     slot('jaspling', 8, L.quarryTrack, 'uncommon', { periods: NIGHT }),
-    slot('conduray', 3, L.quarryTrack, 'very-rare', { weather: ['storm', 'sandstorm'] }),
+    slot('condlet', 3, L.quarryTrack, 'very-rare', { weather: ['storm', 'sandstorm'] }),
   ]),
   // Coast: the port.
   habitat('canal-basin', 'coast', 'canal basin', 'water', false, [
@@ -187,8 +187,8 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('lithgaze', 10, L.tideway),
     slot('nettlepuff', 10, L.tideway),
     slot('urslow', 10, L.tideway, 'uncommon', { periods: NIGHT }),
-    slot('eavehang', 3, L.tideway, 'rare'),
-    slot('aurapuff', 3, L.tideway, 'rare'),
+    slot('eaveling', 3, L.tideway, 'rare'),
+    slot('auraflit', 3, L.tideway, 'rare'),
   ]),
   habitat('tideway-channel', 'coast', 'open channel', 'water', false, [
     slot('sheenink', 25, L.tideway),
@@ -211,7 +211,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('nookfern', 10, L.sawmill),
     slot('jetwisp', 10, L.sawmill),
     slot('urslow', 8, L.sawmill, 'uncommon', { periods: NIGHT }),
-    slot('zoltpillar', 3, L.sawmill, 'rare'),
+    slot('zoltink', 3, L.sawmill, 'rare'),
   ]),
   // Underground.
   habitat('mines-galleries', 'arid', 'mine galleries', 'walk', true, [
@@ -242,7 +242,7 @@ export const IRON_CAPITAL_HABITATS: readonly HabitatDef[] = [
     slot('illumite', 15, L.bunker),
   ]),
   habitat('bunker-dig', 'cold', 'bunker vault', 'dig', true, [
-    slot('nivisnout', 8, L.bunker, 'rare'),
-    slot('asterfist', 3, L.bunker, 'very-rare'),
+    slot('nivipig', 8, L.bunker, 'rare'),
+    slot('asterbud', 3, L.bunker, 'very-rare'),
   ]),
 ];

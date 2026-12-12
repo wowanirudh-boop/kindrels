@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -189,5 +190,5 @@ const asterfist = form({
 
 export default {
   provenance: provenance('content/families/asterfist/brief.ts', 'p16', 2),
-  arts: [asterfist],
+  arts: growingStages([asterfist], ['cometcuff', 2, 1, -10, -1, 'm'], ['asterbud', 2, 1, -8, -1, 'xs']),
 } satisfies FormArtModule;

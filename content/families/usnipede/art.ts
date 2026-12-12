@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -231,5 +232,5 @@ const usnigrove = form({
 
 export default {
   provenance: provenance('content/families/usnipede/brief.ts', 'P12', 1),
-  arts: [usnipede, usnigrove],
+  arts: growingStages([usnipede, usnigrove], ['usnicoil', 0, 0.9945, -5, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,94 +1,52 @@
-/** Wild battle: fast, bright and urgent, in E minor at 152. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, barsOf, KIT, LEAD, rep, THIN } from '../voices';
-
-/** Eighth-note octave bass on a root for `n` beats. */
-const oct = (low: string, high: string, n: number) => rep(`${low}:2 ${high}:2`, n);
-/** Four-note sixteenth arpeggio, `n` times. */
-const arp = (notes: string, n: number) => rep(notes, n);
+import { BASS, CHIP, KIT, PLUCK, REED } from '../voices';
 
 export const BATTLE_WILD: SongDef = {
   id: 'battle-wild',
   title: 'Rustle in the Grass',
-  bpm: 152,
+  bpm: 136,
   beatsPerBar: 4,
   stepsPerBeat: 4,
   voices: {
-    lead: { ...LEAD, gain: 0.2 },
-    arp: { ...THIN, pan: 0.3 },
-    bass: { ...BASS, gain: 0.55, env: { a: 0.003, d: 0.06, s: 0.7, r: 0.03 } },
-    drums: { ...KIT, gain: 0.42 },
+    lead: CHIP,
+    harmony: { ...PLUCK, gain: 0.085, pan: -0.18 },
+    bass: BASS,
+    drums: KIT,
+    answer: { ...REED, gain: 0.105, pan: 0.21 },
   },
   sections: {
     intro: {
-      lead: bars('E5:3 E5:3 E5:2 D5:3 D5:3 G5:2', 'F#5:3 F#5:3 F#5:2 A5:4 B5:4'),
-      bass: bars(`${oct('E2', 'E3', 2)} ${oct('D2', 'D3', 2)}`, oct('B1', 'B2', 4)),
-      drums: bars('k:3 k:3 s:2 k:3 k:3 s:2', 'k:3 k:3 s:2 s:2 s:2 s s s s'),
+      lead: 'r:2 B4 E5 D5:3 B4 G4:2 A4:2 B4:4 | A4:3 G4 F#4:4 r:2 B3:2 D#4:4',
+      harmony: 'E4:4 r:2 B3:2 E4:4 r:4 | C4:4 r:4 B3+D#4:6 r:2',
+      bass: 'E2:3 r E3:2 B2:2 E2:4 r:4 | C3:6 r:2 B2:4 F#2:4',
+      drums: 'k:4 r:4 t:4 s:4 | k:6 s:2 k:4 t:2 s:2',
     },
     a: {
-      lead: bars(
-        'B4:2 E5:2 G5:2 F#5 E5 D5:2 E5:2 B4:4',
-        'C5:2 E5:2 A5:2 G5 F#5 E5:4 r:4',
-        'D5:2 F#5:2 A5:2 B5 A5 G5:2 F#5:2 D5:4',
-        'E5:6 F#5:2 G5:4 B5:4',
-        'C6:2 B5:2 A5:2 G5:2 A5:4 E5:4',
-        'B5:2 A5:2 G5:2 F#5:2 G5:4 D5:4',
-        'E5:2 G5:2 C6:4 B5:2 A5:2 F#5:4',
-        'F#5:4 D#5:4 E5:8',
-      ),
-      bass: bars(
-        oct('E2', 'E3', 4),
-        oct('A1', 'A2', 4),
-        oct('D2', 'D3', 4),
-        oct('E2', 'E3', 4),
-        oct('A1', 'A2', 4),
-        oct('G1', 'G2', 4),
-        `${oct('C2', 'C3', 2)} ${oct('D2', 'D3', 2)}`,
-        `${oct('B1', 'B2', 2)} ${oct('E2', 'E3', 2)}`,
-      ),
-      drums: barsOf('k:2 h:2 s:2 h:2 k:2 k:2 s:2 h:2', 8),
+      lead: 'E4:3 B4 E4:4 r:2 G4:2 F#4:2 E4:2 | G4:6 E4:2 C4:4 r:4 | D4:4 A4:2 D4:4 F#4:2 A4:4 | B4:6 F#4:2 D#4:4 r:4 | E4:4 B4:2 E4:4 G4:2 A4:2 B4:2 | D5:6 B4:2 G4:4 r:4 | A4:4 E4:4 C5:4 B4:2 A4:2 | F#4:8 r:8',
+      harmony:
+        'G3:2 B3:2 r:2 E4:4 B3:2 G3:2 r:2 | G3:2 C4:2 r:2 E4:4 C4:2 G3:2 r:2 | A3:2 D4:2 r:2 F#4:4 D4:2 A3:2 r:2 | B3+D#4+F#4:16 | G3:2 B3:2 r:2 E4:4 B3:2 G3:2 r:2 | G3:2 B3:2 r:2 D4:4 B3:2 G3:2 r:2 | A3:2 C4:2 r:2 E4:4 C4:2 A3:2 r:2 | B3+D#4+F#4:16',
+      bass: 'E2:2 r:2 E2:2 B2:4 E2:2 r:2 B2:2 | C3:2 r:2 C3:2 G3:4 C3:2 r:2 G3:2 | D3:2 r:2 D3:2 A3:4 D3:2 r:2 A3:2 | B2:6 r:10 | E2:2 r:2 E2:2 B2:4 E2:2 r:2 B2:2 | G2:2 r:2 G2:2 D3:4 G2:2 r:2 D3:2 | A2:2 r:2 A2:2 E3:4 A2:2 r:2 E3:2 | B2:6 r:10',
+      drums:
+        'k:4 s:2 k:2 r:4 s:4 | k:4 s:2 k:2 r:4 s:4 | k:4 s:2 k:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4 | k:4 s:2 k:2 r:4 s:4 | k:4 s:2 k:2 r:4 s:4 | k:4 s:2 k:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4',
+      answer: 'r:16 | r:16 | r:16 | r:8 D#5:4 B4:2 D#4:2 | r:16 | r:16 | r:16 | r:8 D#5:4 B4:2 D#4:2',
     },
     b: {
-      lead: bars(
-        'G5:8 A5:4 B5:4',
-        'A5:8 G5:4 F#5:4',
-        'G5:4 E5:4 B4:8',
-        'C5:4 D5:4 E5:4 G5:4',
-        'A5:8 B5:4 C6:4',
-        'B5:8 A5:4 G5:4',
-        'F#5:4 G5:4 A5:4 B5:4',
-        'B5:12 r:4',
-      ),
-      arp: bars(
-        arp('C5 E5 G5 E5', 4),
-        arp('D5 F#5 A5 F#5', 4),
-        arp('E5 G5 B5 G5', 4),
-        arp('C5 E5 G5 E5', 4),
-        arp('A4 C5 E5 C5', 4),
-        arp('B4 D#5 F#5 D#5', 4),
-        `${arp('C5 E5 G5 E5', 2)} ${arp('D5 F#5 A5 F#5', 2)}`,
-        arp('B4 D#5 F#5 A5', 4),
-      ),
-      bass: bars(
-        oct('C2', 'C3', 4),
-        oct('D2', 'D3', 4),
-        oct('E2', 'E3', 4),
-        oct('C2', 'C3', 4),
-        oct('A1', 'A2', 4),
-        oct('B1', 'B2', 4),
-        `${oct('C2', 'C3', 2)} ${oct('D2', 'D3', 2)}`,
-        oct('B1', 'B2', 4),
-      ),
-      drums: barsOf('k:2 h:2 s:2 h h k:2 h:2 s:2 s h', 8),
+      lead: 'G4:4 E4:4 C5:6 B4:2 | A4:2 F#4:2 D4:4 A4:4 F#4:4 | D4:4 F#4:4 B4:6 A4:2 | G4:8 r:8 | A4:4 C5:2 B4:4 A4:2 G4:2 E4:2 | G4:4 E4:4 C4:6 r:2 | B4:4 A4:2 F#4:4 D#4:2 F#4:4 | E4:10 r:6',
+      harmony:
+        'C4+E4:8 r:2 G3:2 C4:2 r:2 | A3:4 D4:4 F#4:6 D4:2 | D4+F#4:8 r:2 B3:2 D4:2 r:2 | G3+B3+E4:16 | C4+E4:8 r:2 A3:2 C4:2 r:2 | G3:4 C4:4 E4:6 C4:2 | D#4+F#4:8 r:2 B3:2 D#4:2 r:2 | G3+B3+E4:16',
+      bass: 'C3:8 G3:4 r:2 G3:2 | D3:8 A3:4 r:2 A3:2 | B2:8 F#3:4 r:2 F#3:2 | E2:6 r:10 | A2:8 E3:4 r:2 E3:2 | C3:8 G3:4 r:2 G3:2 | B2:8 F#3:4 r:2 F#3:2 | E2:6 r:10',
+      drums:
+        'k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4',
+      answer:
+        'E4:6 C4:2 G3:6 r:2 | r:16 | r:16 | r:8 B4:4 G4:2 B3:2 | E4:6 C4:2 A3:6 r:2 | r:16 | r:16 | r:8 B4:4 G4:2 B3:2',
     },
   },
   order: ['intro', 'a', 'b'],
   loopFrom: 1,
   meta: {
-    key: 'E minor (harmonic minor colour from D#), 4/4',
-    motif:
-      'Three repeated stabs on E, then on D, rising to a held B; the tune climbs a minor triad and turns on F#–E–D.',
+    key: 'E minor, 4/4',
+    motif: 'Low E and high B bounce back to E. The second strain descends from C over a quieter bass.',
     originality:
-      'Written from scratch for this game. The intro is a rhythmic three-hit figure rather than a scale run, so it avoids the descending chromatic openings common to the genre; no existing battle theme was used as a model.',
+      'Original Kindrels score. The chip line was written over Em – C – D – B, with a separate pluck accompaniment.',
   },
 };

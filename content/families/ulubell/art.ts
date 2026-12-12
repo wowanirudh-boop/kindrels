@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -475,5 +476,5 @@ const ulufrond = form({
 
 export default {
   provenance: provenance('content/families/ulubell/brief.ts', 'art2-d', 4),
-  arts: [ulubell, ulushroud, ulufrond],
+  arts: growingStages([ulubell, ulushroud, ulufrond], ['uluchime', 0, 0.8086, 10, 0, 'm']),
 } satisfies FormArtModule;

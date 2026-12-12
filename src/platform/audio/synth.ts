@@ -82,9 +82,27 @@ function cleanup(src: AudioScheduledSourceNode, nodes: AudioNode[]): void {
   };
 }
 
+const instrumentWaves = new WeakMap<BaseAudioContext, Map<readonly number[], PeriodicWave>>();
+
+function instrumentWave(ctx: BaseAudioContext, partials: readonly number[]): PeriodicWave {
+  let waves = instrumentWaves.get(ctx);
+  if (!waves) {
+    waves = new Map();
+    instrumentWaves.set(ctx, waves);
+  }
+  let wave = waves.get(partials);
+  if (!wave) {
+    const amplitudes = new Float32Array([0, ...partials]);
+    wave = ctx.createPeriodicWave(new Float32Array(amplitudes.length), amplitudes);
+    waves.set(partials, wave);
+  }
+  return wave;
+}
+
 function oscillator(ctx: BaseAudioContext, voice: VoiceDef | SfxLayer, freq: number): OscillatorNode {
   const osc = ctx.createOscillator();
-  if (voice.wave === 'pulse') osc.setPeriodicWave(pulseWave(ctx, voice.duty ?? 0.5));
+  if ('harmonics' in voice && voice.harmonics) osc.setPeriodicWave(instrumentWave(ctx, voice.harmonics));
+  else if (voice.wave === 'pulse') osc.setPeriodicWave(pulseWave(ctx, voice.duty ?? 0.5));
   else osc.type = voice.wave === 'triangle' ? 'triangle' : voice.wave === 'pad' ? 'sawtooth' : 'sine';
   osc.frequency.value = freq;
   return osc;

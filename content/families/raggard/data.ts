@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'raggard',
       root: 'raggard',
-      forms: ['raggard', 'pennantom'],
+      forms: ['raggard', 'ragmantle', 'pennantom'],
       homeRegion: 'terrace',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Raggard',
         types: ['ghost'],
         base: {
-          hp: 50,
-          atk: 55,
-          def: 56,
-          spa: 79,
-          spd: 66,
-          spe: 50,
+          hp: 48,
+          atk: 47,
+          def: 54,
+          spa: 78,
+          spd: 64,
+          spe: 49,
         },
         anatomy: ['floating', 'noLegs'],
         captureResistance: 30,
@@ -78,7 +78,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'frost-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -94,7 +94,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -126,7 +126,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rising-knee',
+            moveId: 'bile-spit',
           },
           {
             level: 77,
@@ -211,11 +211,11 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'eerie-whisper',
-          'frost-nip',
+          'breeze-cut',
           'stare-down',
           'spectral-tap',
           'battle-cry',
-          'shoulder-bump',
+          'cinder-flick',
           'wisp-bolt',
           'inner-force',
           'fade-out',
@@ -223,7 +223,7 @@ export const FAMILY = defineFamily(
           'hold-fast',
           'lingering-dread',
           'rolling-charge',
-          'rising-knee',
+          'bile-spit',
           'steady-breath',
           'frost-armour',
           'soul-siphon',
@@ -248,8 +248,241 @@ export const FAMILY = defineFamily(
         teachable: ['beam', 'drain', 'guard'],
         evolutions: [
           {
+            to: 'ragmantle',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'ragmantle',
+        index: 1228,
+        familyId: 'raggard',
+        stage: 2,
+        final: false,
+        name: 'Tattersail',
+        types: ['ghost'],
+        base: {
+          hp: 62,
+          atk: 61,
+          def: 69,
+          spa: 100,
+          spd: 82,
+          spe: 62,
+        },
+        anatomy: ['floating', 'noLegs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['duskstalker', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'raggard-family-grit',
+            name: 'Raggard Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'raggard-family-focus',
+            name: 'Raggard Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ghost',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'spectral-tap',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 13,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 18,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 23,
+            moveId: 'fade-out',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 113,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 212,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'gale-call',
+          },
+          {
+            level: 298,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 322,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 373,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'starfall-rite',
+          },
+        ],
+        movePlan: [
+          'eerie-whisper',
+          'breeze-cut',
+          'spectral-tap',
+          'stare-down',
+          'stardust-flick',
+          'shoulder-bump',
+          'wisp-bolt',
+          'fade-out',
+          'gravity-tug',
+          'hold-fast',
+          'whistling-wind',
+          'lingering-dread',
+          'gale-slice',
+          'rolling-charge',
+          'ecliptic-swing',
+          'steady-breath',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'nebula-ray',
+          'vortex-lance',
+          'crushing-hug',
+          'phantom-surge',
+          'hollowing-gaze',
+          'pulsar-burst',
+          'bracing-stance',
+          'gale-call',
+          'wailing-tide',
+          'spectre-crash',
+          'grand-clamour',
+          'jetstream-burst',
+          'nova-collapse',
+          'titan-press',
+          'starfall-rite',
+        ],
+        teachable: ['beam', 'drain', 'guard'],
+        evolutions: [
+          {
             to: 'pennantom',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'catalyst',
@@ -258,23 +491,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'pennantom',
         index: 822,
         familyId: 'raggard',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Pennantom',
         types: ['ghost', 'air'],
         base: {
-          hp: 71,
-          atk: 79,
-          def: 79,
-          spa: 113,
-          spd: 94,
-          spe: 80,
+          hp: 72,
+          atk: 71,
+          def: 80,
+          spa: 117,
+          spd: 95,
+          spe: 81,
         },
         anatomy: ['floating', 'noLegs'],
         captureResistance: 65,
@@ -319,7 +552,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'spectral-tap',
+            moveId: 'cinder-flick',
           },
           {
             level: 5,
@@ -449,7 +682,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'breeze-cut',
           'battle-cry',
-          'spectral-tap',
+          'cinder-flick',
           'stare-down',
           'buffeting-wind',
           'frost-nip',
@@ -495,6 +728,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'ragmantle',
+        habitats: ['rope bridges', 'the high pass'],
+        climates: ['cold'],
+        underground: false,
+      },
+      {
         formId: 'pennantom',
         habitats: ['rope bridges', 'the high pass'],
         climates: ['cold'],
@@ -508,6 +747,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   raggard:
     'The ghost of a little bridge stoat whose tail has become the lost pennant it haunts: a rearing stoat in front, its tail a weathered striped banner waving behind. It grows into a marten whose mane also turns to cloth and whose tail forks into a swallow-tailed signal pennant.',
+  ragmantle: 'A developing crest and the emerging markings of Pennantom.',
   pennantom:
     'A larger ghost marten: the mane turns to a swept cloth crest with a stripe, and two sky-blue streamers fly from the pennant tail. Bridge builders tie a new pennant beside an old one, so the Raggard has company.',
 };

@@ -390,7 +390,7 @@ describe('Sky Shelf championship', () => {
     expect(SKY_SHELF_RETURNING.length).toBeLessThanOrEqual(14);
     const returnable = new Map(SKY_SHELF_RETURNABLE.map((t) => [t.id as string, t]));
     for (const r of SKY_SHELF_RETURNING) {
-      const t = returnable.get(r.trainerId);
+      const t = r.trainer ?? returnable.get(r.trainerId);
       expect(t, r.trainerId).toBeDefined();
       if (!t) continue;
       expect(ENTRANT_TIERS).toContain(r.tier);
@@ -416,7 +416,7 @@ describe('Sky Shelf championship', () => {
     for (const f of regionFamilies) typesOf.set(f.familyId, f.types);
     const returnable = new Map(SKY_SHELF_RETURNABLE.map((t) => [t.id as string, t]));
     const returning = SKY_SHELF_RETURNING.map((r) => {
-      const trainer = returnable.get(r.trainerId) as TrainerDef;
+      const trainer = (r.trainer ?? returnable.get(r.trainerId)) as TrainerDef;
       for (const m of trainer.team.members) typesOf.set(m.familyId, [...form(family(m.familyId).root).types]);
       return { trainer, tier: r.tier };
     });
@@ -464,6 +464,6 @@ describe('Sky Shelf championship', () => {
       factionBattles: 9,
       council: 4,
     });
-    expect(CATALOG_FORMS.size).toBe(200);
+    expect(CATALOG_FORMS.size).toBe(281);
   });
 });

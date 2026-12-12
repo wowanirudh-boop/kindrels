@@ -1,4 +1,5 @@
 import type { FormArtModule, HexColour, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -370,5 +371,5 @@ const cobblebloom = hippo({
 
 export default {
   provenance: provenance('content/families/cobblecalf/brief.ts', 'P02', 1),
-  arts: [cobblecalf, cobblebrute, cobblebloom],
+  arts: growingStages([cobblecalf, cobblebrute, cobblebloom], ['cobblehorn', 4, 1, -13, 0, 'm']),
 } satisfies FormArtModule;

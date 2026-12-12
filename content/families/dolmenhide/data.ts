@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'dolmenhide',
-      root: 'dolmenhide',
-      forms: ['dolmenhide'],
+      root: 'cairnlet',
+      forms: ['cairnlet', 'megalith', 'dolmenhide'],
       homeRegion: 'terrace',
       branching: false,
     },
     forms: [
       {
-        id: 'dolmenhide',
-        index: 59,
+        id: 'cairnlet',
+        index: 913,
         familyId: 'dolmenhide',
         stage: 1,
-        final: true,
-        name: 'Dolmenhide',
+        final: false,
+        name: 'Cairnlet',
         types: ['rock'],
         base: {
-          hp: 124,
-          atk: 131,
-          def: 156,
-          spa: 84,
-          spd: 85,
-          spe: 71,
+          hp: 67,
+          atk: 71,
+          def: 86,
+          spa: 38,
+          spd: 46,
+          spe: 39,
         },
         anatomy: ['legs', 'jaws', 'horns', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stoneguard', 'bulwark', 'charger'],
         talentExtras: [
           {
             id: 'dolmenhide-family-grit',
-            name: 'Dolmenhide Grit',
+            name: 'Cairnlet Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'dolmenhide-family-focus',
-            name: 'Dolmenhide Focus',
+            name: 'Cairnlet Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'granite-set',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'sand-call',
+          },
+          {
+            level: 212,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 322,
+            moveId: 'obsidian-ram',
+          },
+          {
+            level: 347,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'battle-cry',
+          'shoulder-bump',
+          'granite-set',
+          'sly-nip',
+          'stare-down',
+          'geode-glint',
+          'rubble-toss',
+          'inner-force',
+          'quick-step',
+          'cheap-shot',
+          'shard-scatter',
+          'boulder-roll',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'crag-crash',
+          'crystal-ray',
+          'guard-breaker',
+          'crushing-hug',
+          'umbral-wave',
+          'goad',
+          'sand-call',
+          'monolith-drop',
+          'all-in-rush',
+          'dark-scheme',
+          'bracing-stance',
+          'landslip-barrage',
+          'obsidian-ram',
+          'midnight-requiem',
+          'titan-press',
+          'spirit-cannon',
+          'grim-reckoning',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'megalith',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'megalith',
+        index: 914,
+        familyId: 'dolmenhide',
+        stage: 2,
+        final: false,
+        name: 'Dolmenguard',
+        types: ['rock'],
+        base: {
+          hp: 94,
+          atk: 100,
+          def: 121,
+          spa: 54,
+          spd: 64,
+          spe: 55,
+        },
+        anatomy: ['legs', 'jaws', 'horns', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stoneguard', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'dolmenhide-family-grit',
+            name: 'Cairnlet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dolmenhide-family-focus',
+            name: 'Cairnlet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'granite-set',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 23,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 58,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'sand-call',
+          },
+          {
+            level: 212,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 322,
+            moveId: 'obsidian-ram',
+          },
+          {
+            level: 347,
+            moveId: 'midnight-requiem',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'spirit-cannon',
+          },
+          {
+            level: 430,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'battle-cry',
+          'shoulder-bump',
+          'granite-set',
+          'sly-nip',
+          'stare-down',
+          'geode-glint',
+          'rubble-toss',
+          'inner-force',
+          'quick-step',
+          'cheap-shot',
+          'shard-scatter',
+          'boulder-roll',
+          'steady-breath',
+          'gloom-pulse',
+          'rolling-charge',
+          'crag-crash',
+          'crystal-ray',
+          'guard-breaker',
+          'crushing-hug',
+          'umbral-wave',
+          'goad',
+          'sand-call',
+          'monolith-drop',
+          'all-in-rush',
+          'dark-scheme',
+          'bracing-stance',
+          'landslip-barrage',
+          'obsidian-ram',
+          'midnight-requiem',
+          'titan-press',
+          'spirit-cannon',
+          'grim-reckoning',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'dolmenhide',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'dolmenhide',
+        index: 59,
+        familyId: 'dolmenhide',
+        stage: 3,
+        final: true,
+        name: 'Dolmenhide',
+        types: ['rock'],
+        base: {
+          hp: 126,
+          atk: 133,
+          def: 160,
+          spa: 72,
+          spd: 87,
+          spe: 73,
+        },
+        anatomy: ['legs', 'jaws', 'horns', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stoneguard', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'dolmenhide-family-grit',
+            name: 'Cairnlet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dolmenhide-family-focus',
+            name: 'Cairnlet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'recoil', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'cairnlet',
+        habitats: ['the old wall terraces', 'landslides, which it is said to mend overnight'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'megalith',
+        habitats: ['the old wall terraces', 'landslides, which it is said to mend overnight'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'dolmenhide',
         habitats: ['the old wall terraces', 'landslides, which it is said to mend overnight'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  dolmenhide:
+  cairnlet:
     'A colossal low wild ox whose hide is tight-fitted polygonal dry-stone masonry with moss in the joints; it built the terrace walls.',
+  megalith: 'A developing crest and the emerging markings of Dolmenhide.',
+  dolmenhide:
+    'Single form: a colossal masonry-hided ox with its head lowered. One of the trio of terrace builders: Dolmenhide laid the terrace walls stone by stone from its own shed hide, and old walls are still said to hold a block of it.',
 };

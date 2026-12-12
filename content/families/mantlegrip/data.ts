@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'mantlegrip',
-      root: 'mantlegrip',
-      forms: ['mantlegrip'],
+      root: 'mantlet',
+      forms: ['mantlet', 'clingtide', 'mantlegrip'],
       homeRegion: 'canopy',
       branching: false,
     },
     forms: [
       {
-        id: 'mantlegrip',
-        index: 217,
+        id: 'mantlet',
+        index: 995,
         familyId: 'mantlegrip',
         stage: 1,
-        final: true,
-        name: 'Mantlegrip',
+        final: false,
+        name: 'Mantlegill',
         types: ['fighting', 'fire'],
         base: {
-          hp: 112,
-          atk: 166,
-          def: 107,
-          spa: 120,
-          spd: 80,
-          spe: 69,
+          hp: 65,
+          atk: 99,
+          def: 63,
+          spa: 41,
+          spd: 48,
+          spe: 42,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['ironfist', 'flamekeeper', 'bruiser'],
         talentExtras: [
           {
             id: 'mantlegrip-family-grit',
-            name: 'Mantlegrip Grit',
+            name: 'Mantlegill Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'mantlegrip-family-focus',
-            name: 'Mantlegrip Focus',
+            name: 'Mantlegill Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'hot-paw',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'flare-lash',
+          },
+          {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'grapple-throw',
+          },
+          {
+            level: 193,
+            moveId: 'second-wind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 400,
+            moveId: 'sun-call',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'snap-jab',
+          'granite-set',
+          'cinder-flick',
+          'shoulder-bump',
+          'battle-cry',
+          'pebble-shot',
+          'hot-paw',
+          'hold-fast',
+          'inner-force',
+          'cheap-shot',
+          'sweep-kick',
+          'iron-stance',
+          'rolling-charge',
+          'gloom-pulse',
+          'flare-lash',
+          'searing-brand',
+          'crushing-hug',
+          'furnace-breath',
+          'ambush-maul',
+          'blaze-rush',
+          'crystal-ray',
+          'grapple-throw',
+          'second-wind',
+          'bracing-stance',
+          'mountain-breaker',
+          'dark-scheme',
+          'magma-surge',
+          'titan-press',
+          'kiln-crash',
+          'grim-reckoning',
+          'pyre-burst',
+          'sun-call',
+          'landslip-barrage',
+          'vanguard-smash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'clingtide',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'clingtide',
+        index: 996,
+        familyId: 'mantlegrip',
+        stage: 2,
+        final: false,
+        name: 'Clingtide',
+        types: ['fighting', 'fire'],
+        base: {
+          hp: 88,
+          atk: 133,
+          def: 85,
+          spa: 54,
+          spd: 64,
+          spe: 55,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'flamekeeper', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'mantlegrip-family-grit',
+            name: 'Mantlegill Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'mantlegrip-family-focus',
+            name: 'Mantlegill Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 1,
+            moveId: 'granite-set',
+          },
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 13,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 18,
+            moveId: 'hot-paw',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'inner-force',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'flare-lash',
+          },
+          {
+            level: 88,
+            moveId: 'searing-brand',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'blaze-rush',
+          },
+          {
+            level: 158,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 175,
+            moveId: 'grapple-throw',
+          },
+          {
+            level: 193,
+            moveId: 'second-wind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'magma-surge',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'kiln-crash',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'pyre-burst',
+          },
+          {
+            level: 400,
+            moveId: 'sun-call',
+          },
+          {
+            level: 430,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'snap-jab',
+          'granite-set',
+          'cinder-flick',
+          'shoulder-bump',
+          'battle-cry',
+          'pebble-shot',
+          'hot-paw',
+          'hold-fast',
+          'inner-force',
+          'cheap-shot',
+          'sweep-kick',
+          'iron-stance',
+          'rolling-charge',
+          'gloom-pulse',
+          'flare-lash',
+          'searing-brand',
+          'crushing-hug',
+          'furnace-breath',
+          'ambush-maul',
+          'blaze-rush',
+          'crystal-ray',
+          'grapple-throw',
+          'second-wind',
+          'bracing-stance',
+          'mountain-breaker',
+          'dark-scheme',
+          'magma-surge',
+          'titan-press',
+          'kiln-crash',
+          'grim-reckoning',
+          'pyre-burst',
+          'sun-call',
+          'landslip-barrage',
+          'vanguard-smash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'mantlegrip',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'mantlegrip',
+        index: 217,
+        familyId: 'mantlegrip',
+        stage: 3,
+        final: true,
+        name: 'Mantlegrip',
+        types: ['fighting', 'fire'],
+        base: {
+          hp: 120,
+          atk: 182,
+          def: 114,
+          spa: 75,
+          spd: 87,
+          spe: 76,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'claws', 'hands'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['ironfist', 'flamekeeper', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'mantlegrip-family-grit',
+            name: 'Mantlegill Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'mantlegrip-family-focus',
+            name: 'Mantlegill Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'fighting',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'mantlet',
+        habitats: ['the volcanic caldera rim', 'lava tubes under the caldera', 'ash slopes above the forest'],
+        climates: ['forest', 'hot'],
+        underground: false,
+      },
+      {
+        formId: 'clingtide',
+        habitats: ['the volcanic caldera rim', 'lava tubes under the caldera', 'ash slopes above the forest'],
+        climates: ['forest', 'hot'],
+        underground: false,
+      },
       {
         formId: 'mantlegrip',
         habitats: ['the volcanic caldera rim', 'lava tubes under the caldera', 'ash slopes above the forest'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  mantlegrip:
+  mantlet:
     'A colossal caldera monitor lizard that sprawls long and low with its front half reared on thick forearms to wrestle, molten rock glowing in the seams between the basalt plates of its back and flanks. It rules the dry season.',
+  clingtide: 'A developing crest and the emerging markings of Mantlegrip.',
+  mantlegrip:
+    'Single legendary form: reared monitor with molten-seamed back plates, a heavy tail and grappling forearms. In the driest month it climbs out of the caldera and wrestles the rain away; the ruin-builders carved the same spiral on its shoulder and on the river.',
 };

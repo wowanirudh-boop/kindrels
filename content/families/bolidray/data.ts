@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'bolidray',
-      root: 'bolidray',
-      forms: ['bolidray'],
+      root: 'coalskip',
+      forms: ['coalskip', 'streakfin', 'bolidray'],
       homeRegion: 'tidewater',
       branching: false,
     },
     forms: [
       {
-        id: 'bolidray',
-        index: 2,
+        id: 'coalskip',
+        index: 877,
         familyId: 'bolidray',
         stage: 1,
-        final: true,
-        name: 'Bolidray',
+        final: false,
+        name: 'Coalskip',
         types: ['astra'],
         base: {
-          hp: 88,
-          atk: 103,
-          def: 83,
-          spa: 144,
-          spd: 87,
-          spe: 107,
+          hp: 49,
+          atk: 45,
+          def: 46,
+          spa: 81,
+          spd: 49,
+          spe: 60,
         },
         anatomy: ['fins', 'tail', 'floating', 'wings', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['mindweaver', 'arcanist', 'marksman'],
         talentExtras: [
           {
             id: 'bolidray-family-grit',
-            name: 'Bolidray Grit',
+            name: 'Coalskip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'bolidray-family-focus',
-            name: 'Bolidray Focus',
+            name: 'Coalskip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -178,7 +179,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'all-in-rush',
+            moveId: 'ancestral-blast',
           },
           {
             level: 298,
@@ -236,7 +237,475 @@ export const FAMILY = defineFamily(
           'starfall-rite',
           'bracing-stance',
           'gale-call',
-          'all-in-rush',
+          'ancestral-blast',
+          'nova-collapse',
+          'singularity-crush',
+          'abyss-geyser',
+          'grand-clamour',
+          'jetstream-burst',
+          'tidal-mend',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'contact', 'guard', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'streakfin',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'streakfin',
+        index: 878,
+        familyId: 'bolidray',
+        stage: 2,
+        final: false,
+        name: 'Streakfin',
+        types: ['astra'],
+        base: {
+          hp: 70,
+          atk: 65,
+          def: 66,
+          spa: 118,
+          spd: 70,
+          spe: 86,
+        },
+        anatomy: ['fins', 'tail', 'floating', 'wings', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'bolidray-family-grit',
+            name: 'Coalskip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bolidray-family-focus',
+            name: 'Coalskip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 29,
+            moveId: 'undertow',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 58,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 113,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 193,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 212,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 232,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 322,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'stardust-flick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'orbit-shift',
+          'breeze-cut',
+          'stare-down',
+          'gravity-tug',
+          'starshard-toss',
+          'undertow',
+          'hold-fast',
+          'whistling-wind',
+          'ecliptic-swing',
+          'star-alignment',
+          'gale-slice',
+          'rolling-charge',
+          'steady-breath',
+          'nebula-ray',
+          'bolide-crash',
+          'deluge-beam',
+          'echo-burst',
+          'vortex-lance',
+          'fin-blade',
+          'pulsar-burst',
+          'starfall-rite',
+          'bracing-stance',
+          'gale-call',
+          'ancestral-blast',
+          'nova-collapse',
+          'singularity-crush',
+          'abyss-geyser',
+          'grand-clamour',
+          'jetstream-burst',
+          'tidal-mend',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'contact', 'guard', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'bolidray',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'bolidray',
+        index: 2,
+        familyId: 'bolidray',
+        stage: 3,
+        final: true,
+        name: 'Bolidray',
+        types: ['astra'],
+        base: {
+          hp: 91,
+          atk: 85,
+          def: 86,
+          spa: 150,
+          spd: 90,
+          spe: 110,
+        },
+        anatomy: ['fins', 'tail', 'floating', 'wings', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'bolidray-family-grit',
+            name: 'Coalskip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bolidray-family-focus',
+            name: 'Coalskip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'astra',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 23,
+            moveId: 'starshard-toss',
+          },
+          {
+            level: 29,
+            moveId: 'undertow',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 58,
+            moveId: 'star-alignment',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 113,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 127,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 193,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 212,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 232,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 298,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 322,
+            moveId: 'singularity-crush',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'stardust-flick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'orbit-shift',
+          'breeze-cut',
+          'stare-down',
+          'gravity-tug',
+          'starshard-toss',
+          'undertow',
+          'hold-fast',
+          'whistling-wind',
+          'ecliptic-swing',
+          'star-alignment',
+          'gale-slice',
+          'rolling-charge',
+          'steady-breath',
+          'nebula-ray',
+          'bolide-crash',
+          'deluge-beam',
+          'echo-burst',
+          'vortex-lance',
+          'fin-blade',
+          'pulsar-burst',
+          'starfall-rite',
+          'bracing-stance',
+          'gale-call',
+          'ancestral-blast',
           'nova-collapse',
           'singularity-crush',
           'abyss-geyser',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'bite', 'contact', 'guard', 'powder', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'coalskip',
+        habitats: ['the night estuary', 'open water off the tidal lighthouse'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
+        formId: 'streakfin',
+        habitats: ['the night estuary', 'open water off the tidal lighthouse'],
+        climates: ['coast'],
+        underground: false,
+      },
       {
         formId: 'bolidray',
         habitats: ['the night estuary', 'open water off the tidal lighthouse'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  bolidray:
+  coalskip:
     'A legendary star-manta that leaps from the night estuary: its back carries constellations, and it falls back into the water trailing a meteor from its tail.',
+  streakfin: 'A developing crest and the emerging markings of Bolidray.',
+  bolidray:
+    'Legendary final form: a breaching manta with one wing raised, a constellation back and a meteor tail. On still nights the estuary flashes once, and a star falls upward; fishers make a wish before the splash.',
 };

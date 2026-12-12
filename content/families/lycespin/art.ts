@@ -1,5 +1,6 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, carapace, fangs, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, el, form, lf, lw, mk, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'lycespin';
@@ -299,5 +300,5 @@ const lyceweaver = form({
 
 export default {
   provenance: provenance('content/families/lycespin/brief.ts', 'ART2-C', 2),
-  arts: [lycespin, lyceweaver],
+  arts: growingStages([lycespin, lyceweaver], ['lycewhirl', 0, 1, -10, -1, 'm']),
 } satisfies FormArtModule;

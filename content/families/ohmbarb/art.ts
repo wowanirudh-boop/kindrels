@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -381,5 +382,5 @@ const ohmspine = form({
 
 export default {
   provenance: provenance('content/families/ohmbarb/brief.ts', 'P10', 1),
-  arts: [ohmbarb, ohmgulper, ohmspine],
+  arts: growingStages([ohmbarb, ohmgulper, ohmspine], ['ohmspike', 0, 0.9962, -3, 27, 'm']),
 } satisfies FormArtModule;

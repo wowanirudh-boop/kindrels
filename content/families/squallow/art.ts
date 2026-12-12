@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -121,5 +122,5 @@ const squallow = form({
 
 export default {
   provenance: provenance('content/families/squallow/brief.ts', 'P13', 2),
-  arts: [squallow],
+  arts: growingStages([squallow], ['squallfin', 2, 1, 4, 0, 'm'], ['squabbit', 18, 0.9849, 6, 0, 'xs']),
 } satisfies FormArtModule;

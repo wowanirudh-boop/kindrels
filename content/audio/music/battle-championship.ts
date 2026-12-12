@@ -1,150 +1,53 @@
-/** Championship battle: the grandest battle theme, in C minor at 158, breaking into C major. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, LEAD, rep, SQUARE, THIN } from '../voices';
-
-/** A brass-like chord hit pattern for one bar. */
-const hit = (chord: string) => `${chord}:4 r:2 ${chord}:2 ${chord}:4 ${chord}:4`;
-/** Tresillo bass (3+3+2) on a root for one bar. */
-const tres = (root: string, high: string) => rep(`${root}:3 ${root}:3 ${high}:2`, 2);
-/** Four-note sixteenth arpeggio filling one bar. */
-const arp = (notes: string) => rep(notes, 4);
-
-const CM = 'C4+Eb4+G4';
-const AB = 'Ab3+C4+Eb4';
-const FM = 'F3+Ab3+C4';
-const G = 'G3+B3+D4';
-const EB = 'Eb4+G4+Bb4';
-const BB = 'Bb3+D4+F4';
-const C = 'C4+E4+G4';
+import { BASS, HORN, KEYS, KIT, REED } from '../voices';
 
 export const BATTLE_CHAMPIONSHIP: SongDef = {
   id: 'battle-championship',
   title: 'Summit of All Horizons',
-  bpm: 158,
+  bpm: 139,
   beatsPerBar: 4,
   stepsPerBeat: 4,
   voices: {
-    lead: { ...LEAD, gain: 0.2, vibrato: { rate: 5.5, depth: 14, delay: 0.15 } },
-    brass: { ...SQUARE, gain: 0.11, pan: -0.25 },
-    arp: { ...THIN, gain: 0.1, pan: 0.3 },
-    bass: { ...BASS, gain: 0.56, env: { a: 0.003, d: 0.07, s: 0.75, r: 0.03 } },
-    drums: { ...KIT, gain: 0.42 },
+    lead: HORN,
+    harmony: { ...REED, gain: 0.085, pan: -0.18 },
+    bass: BASS,
+    drums: KIT,
+    answer: { ...KEYS, gain: 0.105, pan: 0.21 },
   },
   sections: {
     intro: {
-      lead: bars('C5:4 G5:4 C6:8', 'Eb6:4 C6:4 Ab5:8', 'D6:4 Bb5:4 F6:8', 'G6:4 F6:2 Eb6:2 D6:4 B5:4'),
-      brass: bars(
-        `${CM}:4 r:2 ${CM}:2 ${CM}:8`,
-        `${AB}:4 r:2 ${AB}:2 ${AB}:8`,
-        `${BB}:4 r:2 ${BB}:2 ${BB}:8`,
-        `${G}:4 r:2 ${G}:2 G3+B3+D4+F4:8`,
-      ),
-      bass: bars(
-        'C2:4 r:2 C2:2 C2:8',
-        'Ab1:4 r:2 Ab1:2 Ab1:8',
-        'Bb1:4 r:2 Bb1:2 Bb1:8',
-        'G1:4 r:2 G1:2 G1:2 G2:2 G1:2 G2:2',
-      ),
-      drums: bars(
-        'k:4 r:2 k:2 t:2 t:2 t t t t',
-        'k:4 r:2 k:2 t:2 t:2 t t t t',
-        'k:4 r:2 k:2 t:2 t:2 t t t t',
-        's:2 s:2 s s s s s:2 s:2 s s s s',
-      ),
+      lead: 'G4:6 C5:2 Bb4:4 G4:4 | F4:4 Eb4:4 D4:8 | Ab4:6 C5:2 Eb5:4 C5:4 | B4:8 r:4 D4:4',
+      harmony: 'C4:4 G4:4 Eb4:4 G4:4 | Bb3:4 D4:4 F4:4 D4:4 | Ab3:4 C4:4 Eb4:4 Ab4:4 | G3+B3+D4:12 r:4',
+      bass: 'C3:12 r:4 | Bb2:12 r:4 | Ab2:12 r:4 | G2:6 D3:6 G2:4',
+      drums: 'k:8 t:4 s:4 | k:8 r:4 t:4 | k:4 t:4 s:4 r:4 | k:8 t:2 t:2 s:4',
     },
     a: {
-      lead: bars(
-        'G5:6 C6:2 Eb6:4 D6:2 C6:2',
-        'C6:6 Ab5:2 Eb6:4 C6:4',
-        'F5:2 Ab5:2 C6:2 F6:2 Eb6:4 C6:4',
-        'D6:6 B5:2 G5:8',
-        'G5:6 C6:2 Eb6:4 G6:4',
-        'G6:6 F6:2 Eb6:4 Bb5:4',
-        'C6:4 Eb6:4 Ab6:4 G6:2 F6:2',
-        'G6:8 D6:4 B5:4',
-      ),
-      brass: bars(hit(CM), hit(AB), hit(FM), hit(G), hit(CM), hit(EB), hit(AB), hit(G)),
-      arp: bars(
-        arp('C5 Eb5 G5 Eb5'),
-        arp('C5 Eb5 Ab5 Eb5'),
-        arp('C5 F5 Ab5 F5'),
-        arp('B4 D5 G5 D5'),
-        arp('C5 Eb5 G5 Eb5'),
-        arp('Bb4 Eb5 G5 Eb5'),
-        arp('C5 Eb5 Ab5 Eb5'),
-        arp('B4 D5 G5 D5'),
-      ),
-      bass: bars(
-        tres('C2', 'C3'),
-        tres('Ab1', 'Ab2'),
-        tres('F1', 'F2'),
-        tres('G1', 'G2'),
-        tres('C2', 'C3'),
-        tres('Eb2', 'Eb3'),
-        tres('Ab1', 'Ab2'),
-        tres('G1', 'G2'),
-      ),
-      drums: rep('k:2 h:2 s:2 h:2 k:2 h:2 s:2 k:2 |', 7).concat(' k:2 h:2 s:2 h:2 k:2 s s s:2 s:2'),
+      lead: 'G4:6 Eb4:2 C4:4 D4:2 Eb4:2 | F4:4 Eb4:2 C4:4 G4:2 Ab4:4 | Bb4:6 G4:2 Eb4:4 G4:4 | D4:8 r:8 | F4:6 G4:2 Ab4:4 C5:4 | Eb4:4 G4:4 C5:4 Bb4:4 | Ab4:2 G4:2 F4:4 Eb4:4 C4:4 | D4:8 r:8',
+      harmony:
+        'C4+Eb4:4 r:2 G3:2 C4+Eb4:2 r:2 C4:2 Eb4:2 | C4+Eb4:4 r:2 Ab3:2 C4+Eb4:2 r:2 C4:2 Eb4:2 | Bb3+Eb4:4 r:2 G3:2 Bb3+Eb4:2 r:2 Bb3:2 Eb4:2 | Bb3+D4+F4:16 | C4+F4:4 r:2 Ab3:2 C4+F4:2 r:2 C4:2 F4:2 | C4+Eb4:4 r:2 G3:2 C4+Eb4:2 r:2 C4:2 Eb4:2 | C4+Eb4:4 r:2 Ab3:2 C4+Eb4:2 r:2 C4:2 Eb4:2 | G3+B3+D4:16',
+      bass: 'C3:4 C3:2 r:2 G3:2 C3:4 G3:2 | Ab2:4 Ab2:2 r:2 Eb3:2 Ab2:4 Eb3:2 | Eb2:4 Eb2:2 r:2 Bb2:2 Eb2:4 Bb2:2 | Bb2:6 r:10 | F2:4 F2:2 r:2 C3:2 F2:4 C3:2 | C3:4 C3:2 r:2 G3:2 C3:4 G3:2 | Ab2:4 Ab2:2 r:2 Eb3:2 Ab2:4 Eb3:2 | G2:6 r:10',
+      drums:
+        'k:3 k s:4 k:4 s:2 r:2 | k:3 k s:4 k:4 s:2 r:2 | k:3 k s:4 k:4 s:2 r:2 | k:4 r:4 t:2 r:2 s:4 | k:3 k s:4 k:4 s:2 r:2 | k:3 k s:4 k:4 s:2 r:2 | k:3 k s:4 k:4 s:2 r:2 | k:4 r:4 t:2 r:2 s:4',
+      answer: 'r:16 | r:16 | r:16 | r:8 D5:4 Bb4:2 D4:2 | r:16 | r:16 | r:16 | r:8 B4:4 G4:2 B3:2',
     },
     b: {
-      lead: bars(
-        'Eb6:8 C6:4 Ab5:4',
-        'D6:8 F6:4 Bb5:4',
-        'G6:6 F6:2 Eb6:4 Bb5:4',
-        'Eb6:12 r:4',
-        'C6:6 Eb6:2 Ab6:8',
-        'Bb5:6 D6:2 F6:4 Ab6:4',
-        'G6:6 E6:2 C6:4 E6:4',
-        'G6:12 r:4',
-      ),
-      brass: bars(hit(AB), hit(BB), hit(EB), hit(EB), hit(AB), hit(BB), hit(C), hit(C)),
-      arp: bars(
-        arp('C5 Eb5 Ab5 Eb5'),
-        arp('D5 F5 Bb5 F5'),
-        arp('Eb5 G5 Bb5 G5'),
-        arp('Eb5 G5 Bb5 G5'),
-        arp('C5 Eb5 Ab5 Eb5'),
-        arp('D5 F5 Bb5 F5'),
-        arp('C5 E5 G5 E5'),
-        arp('C5 E5 G5 C6'),
-      ),
-      bass: bars(
-        tres('Ab1', 'Ab2'),
-        tres('Bb1', 'Bb2'),
-        tres('Eb2', 'Eb3'),
-        tres('Eb2', 'Eb3'),
-        tres('Ab1', 'Ab2'),
-        tres('Bb1', 'Bb2'),
-        tres('C2', 'C3'),
-        tres('C2', 'C3'),
-      ),
-      drums: rep('k:2 o:2 s:2 o:2 k:2 o:2 s:2 o:2 |', 7).concat(' k:2 o:2 s:2 o:2 k:2 s:2 t:2 t:2'),
-    },
-    c: {
-      lead: bars(
-        'F6:4 Eb6:4 C6:4 Ab5:4',
-        'Ab5:4 C6:4 Eb6:4 Ab6:4',
-        'G6:4 F6:4 D6:4 B5:4',
-        'D6:2 Eb6:2 D6:2 C6:2 B5:4 D6:4',
-      ),
-      brass: bars(hit(FM), hit(AB), hit(G), hit('G3+B3+D4+F4')),
-      arp: bars(arp('C5 F5 Ab5 F5'), arp('C5 Eb5 Ab5 Eb5'), arp('B4 D5 G5 D5'), arp('B4 D5 F5 D5')),
-      bass: bars(tres('F1', 'F2'), tres('Ab1', 'Ab2'), tres('G1', 'G2'), tres('G1', 'G2')),
-      drums: bars(
-        't:2 t:2 s:2 t:2 t:2 t:2 s:2 s:2',
-        't:2 t:2 s:2 t:2 t:2 t:2 s:2 s:2',
-        't:2 t:2 s:2 t:2 t:2 t:2 s:2 s:2',
-        's s s s s s s s s:2 s:2 k:2 s:2',
-      ),
+      lead: 'Eb4:4 Bb4:2 G4:4 Eb4:2 G4:4 | F4:4 D4:4 Bb4:4 F4:4 | G4:4 C5:2 Bb4:4 G4:2 Eb4:4 | D4:8 r:8 | C4:4 Eb4:2 G4:4 Ab4:2 C5:4 | F4:6 Ab4:2 C5:4 Ab4:4 | B4:4 G4:2 D4:4 B4:2 G4:4 | C5:10 r:6',
+      harmony:
+        'Bb3+Eb4:8 r:2 G3:2 Bb3:2 r:2 | Bb3:4 D4:4 F4:6 D4:2 | C4+Eb4:8 r:2 G3:2 C4:2 r:2 | G3+Bb3+D4:16 | C4+Eb4:8 r:2 Ab3:2 C4:2 r:2 | Ab3:4 C4:4 F4:6 C4:2 | B3+D4:8 r:2 G3:2 B3:2 r:2 | G3+C4+Eb4:16',
+      bass: 'Eb2:8 Bb2:4 r:2 Bb2:2 | Bb2:8 F3:4 r:2 F3:2 | C3:8 G3:4 r:2 G3:2 | G2:6 r:10 | Ab2:8 Eb3:4 r:2 Eb3:2 | F2:8 C3:4 r:2 C3:2 | G2:8 D3:4 r:2 D3:2 | C3:6 r:10',
+      drums:
+        'k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:6 t:2 r:4 s:4 | k:4 r:4 t:2 r:2 s:4',
+      answer:
+        'Eb4:6 Bb3:2 G3:6 r:2 | r:16 | r:16 | r:8 Bb4:4 G4:2 Bb3:2 | Eb4:6 C4:2 Ab3:6 r:2 | r:16 | r:16 | r:8 C5:4 G4:2 C4:2',
     },
   },
-  order: ['intro', 'a', 'b', 'c'],
+  order: ['intro', 'a', 'b'],
   loopFrom: 1,
   meta: {
-    key: 'C minor, opening into E-flat major and a C major climax; 4/4',
+    key: 'C minor, 4/4',
     motif:
-      'A fanfare of rising fourths and fifths (C–G–C, then up through the chords); the tune lifts G–C–Eb and settles, then the chorus climbs to a triumphant C major before falling back to the minor.',
+      'The horn starts on the fifth and folds inward. The last cadence stretches that shape to an octave.',
     originality:
-      'Written from scratch for this game: an i–VI–iv–V verse, a VI–VII–III chorus that resolves to a major tonic, and a iv–VI–V bridge, with a tresillo bass and brass-like chord hits. The big intro is built from open-interval chord hits rather than a fast descending run, avoiding that common genre opening; no existing championship or final-battle theme was used as a model.',
+      'Original Kindrels score. The horn line was written over Cm – Ab – Eb – Bb, with a separate reed accompaniment.',
   },
 };

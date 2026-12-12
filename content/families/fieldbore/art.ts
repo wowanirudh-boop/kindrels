@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -263,5 +264,5 @@ const fieldtusk = form({
 
 export default {
   provenance: provenance('content/families/fieldbore/brief.ts', 'p04', 1),
-  arts: [fieldbore, fieldtusk],
+  arts: growingStages([fieldbore, fieldtusk], ['fieldtunnel', 1, 1, 0, -1, 'm']),
 } satisfies FormArtModule;

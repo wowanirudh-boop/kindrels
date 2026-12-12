@@ -45,10 +45,21 @@ export const brief: FamilyBrief = {
       anatomy: ['legs', 'jaws', 'hands'],
     },
     {
-      formId: formId('outbastion'),
-      name: 'Outbastion',
+      formId: formId('outcrop'),
+      name: 'Cragcrop',
       stage: 2,
       from: formId('outcrag'),
+      cls: 'm',
+      scale: 1,
+      types: ['fighting', 'rock'],
+      change: 'A developing crest and the emerging markings of Outbastion',
+      anatomy: ['legs', 'jaws', 'hands'],
+    },
+    {
+      formId: formId('outbastion'),
+      name: 'Outbastion',
+      stage: 3,
+      from: formId('outcrop'),
       cls: 'l',
       scale: 1,
       types: ['fighting', 'rock'],
@@ -63,7 +74,7 @@ export const brief: FamilyBrief = {
     'Plates are part of the hide (no gauntlets, no bracers).',
   ],
   nameNotes:
-    'Outcrop + crag; outcrop + bastion. Catalog slot sh-2-41; form slots sh-2-41-a (Outcrag), sh-2-41-b (Outbastion).',
+    'Cragcrop + crag; outcrop + bastion. Catalog slot sh-2-41; form slots sh-2-41-a (Outcrag), sh-2-41-b (Outbastion).',
   alternates: ['Oldcrag', 'Orebrute'],
   lore: 'Climbers mistake a sleeping Outbastion for a fallen temple wall, until the wall sighs.',
 };

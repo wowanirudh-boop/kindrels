@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Voltmite',
         types: ['electric', 'poison'],
         base: {
-          hp: 56,
-          atk: 51,
-          def: 58,
-          spa: 60,
-          spd: 43,
-          spe: 48,
+          hp: 57,
+          atk: 43,
+          def: 59,
+          spa: 64,
+          spd: 44,
+          spe: 49,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 30,
@@ -79,7 +79,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -91,7 +91,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -212,10 +212,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'static-nip',
+          'cinder-flick',
           'silk-snare',
           'bile-spit',
           'spark-arc',
@@ -276,12 +276,12 @@ export const FAMILY = defineFamily(
         name: 'Voltcrawl',
         types: ['electric', 'poison'],
         base: {
-          hp: 75,
-          atk: 75,
-          def: 79,
-          spa: 82,
-          spd: 59,
-          spe: 66,
+          hp: 77,
+          atk: 60,
+          def: 82,
+          spa: 88,
+          spd: 61,
+          spe: 68,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 50,
@@ -323,7 +323,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -335,7 +335,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -456,10 +456,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'static-nip',
+          'cinder-flick',
           'silk-snare',
           'bile-spit',
           'spark-arc',
@@ -520,12 +520,12 @@ export const FAMILY = defineFamily(
         name: 'Voltmorass',
         types: ['electric', 'poison'],
         base: {
-          hp: 94,
-          atk: 87,
-          def: 98,
-          spa: 102,
-          spd: 73,
-          spe: 82,
+          hp: 96,
+          atk: 74,
+          def: 100,
+          spa: 107,
+          spd: 75,
+          spe: 84,
         },
         anatomy: ['legs', 'jaws'],
         captureResistance: 65,
@@ -567,7 +567,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'breeze-cut',
           },
           {
             level: 1,
@@ -579,7 +579,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 9,
-            moveId: 'static-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 13,
@@ -700,10 +700,10 @@ export const FAMILY = defineFamily(
         ],
         movePlan: [
           'foul-mist',
-          'mandible-nip',
+          'breeze-cut',
           'static-hum',
           'shoulder-bump',
-          'static-nip',
+          'cinder-flick',
           'silk-snare',
           'bile-spit',
           'spark-arc',

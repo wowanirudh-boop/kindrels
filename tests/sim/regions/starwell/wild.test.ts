@@ -88,7 +88,8 @@ describe('Starwell wild tables', () => {
         const f = form(s.formId);
         if (!CATALOG_FORMS.has(s.formId)) problems.push(`${h.id}: ${s.formId} is not in the catalog`);
         if (!f.obtain.includes('wild')) problems.push(`${h.id}: ${s.formId} is not caught wild`);
-        if (f.legendary) problems.push(`${h.id}: ${s.formId} is legendary`);
+        if ((f.legendary ?? false) !== (s.chancePerMille !== undefined))
+          problems.push(`${h.id}: ${s.formId} has incorrect legendary odds`);
         const brief = BRIEF.get(s.formId);
         if (!brief) problems.push(`${h.id}: ${s.formId} has no habitat brief`);
         // An underground habitat also takes forms the brief marks as living underground.
@@ -101,7 +102,7 @@ describe('Starwell wild tables', () => {
   it('places every wild catalog form somewhere', () => {
     const wild = [...CATALOG_FORMS].filter(onlyWild);
     expect(wild.filter((id) => !SLOT_FORMS.has(id))).toEqual([]);
-    expect(wild).toHaveLength(82);
+    expect(wild).toHaveLength(87); // 82 regular roots and five young legendary roots
   });
 
   it('lets the player obtain every catalog form as its obtain says (no gaps)', () => {

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -326,5 +327,5 @@ const hoopflare = form({
 
 export default {
   provenance: provenance('content/families/hoopcoil/brief.ts', 'P06', 2),
-  arts: [hoopcoil, hoopmarch, hoopflare],
+  arts: growingStages([hoopcoil, hoopmarch, hoopflare], ['hoophelix', 0, 1, -12, 0, 'm']),
 } satisfies FormArtModule;

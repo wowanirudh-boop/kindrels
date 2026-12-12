@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import type { PieceOpts } from '../../art/plans/kit';
 import {
   ca,
@@ -230,5 +231,5 @@ const boilhorn = form({
 
 export default {
   provenance: provenance('content/families/boilcalf/brief.ts', 'P01', 1),
-  arts: [boilcalf, boilhorn],
+  arts: growingStages([boilcalf, boilhorn], ['boilbuck', 18, 0.9719, 7, 0, 'm']),
 } satisfies FormArtModule;

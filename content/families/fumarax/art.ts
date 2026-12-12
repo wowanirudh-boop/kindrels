@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -202,5 +203,5 @@ const fumarax = form({
 
 export default {
   provenance: provenance('content/families/fumarax/brief.ts', 'p04', 1),
-  arts: [fumarax],
+  arts: growingStages([fumarax], ['venthorn', 18, 0.9536, 5, 0, 'm'], ['fumeling', 14, 0.9975, 0, 0, 'xs']),
 } satisfies FormArtModule;

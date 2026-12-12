@@ -74,7 +74,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dynaflit', 15, L.barley), // bug, electric
       slot('fieldbore', 12, L.barley), // terra
       slot('dawnsprig', 10, L.barley), // grass, water
-      slot('fanemoth', 5, L.barley, rare), // light
+      slot('fanepip', 5, L.barley, rare), // light
     ],
   },
   {
@@ -110,9 +110,9 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dashember', 15, L.ridge), // fire, fighting
       slot('draftkite', 15, L.ridge, { weather: ['wind'] }), // dragon
       slot('rivglim', 12, L.ridge), // metal, light
-      slot('tombcarp', 4, L.ridge, { ...night, ...rare }), // ghost (v0.78: a rare early find, at most 5%)
+      slot('tombfry', 4, L.ridge, { ...night, ...rare }), // ghost (v0.78: a rare early find, at most 5%)
       slot('threnwhelp', 6, L.ridge, rare), // dragon, ghost
-      slot('cuspecter', 4, L.ridge, rare), // metal, ghost (v0.78: a rare early find, at most 5%)
+      slot('cuspirit', 4, L.ridge, rare), // metal, ghost (v0.78: a rare early find, at most 5%)
     ],
   },
   // ---- coast: the escarpment shingle and the harbour -------------------------------------
@@ -133,7 +133,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('cowlwhip', 15, L.shingle, night), // dark
       slot('oakshoot', 12, L.shingle), // grass, metal
       slot('axomere', 10, L.shingle), // psychic
-      slot('aurapuff', 5, L.shingle, rare), // light
+      slot('auraflit', 5, L.shingle, rare), // light
     ],
   },
   {
@@ -168,7 +168,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('orbwade', 12, L.cloudwood, night), // astra
       slot('frostbur', 12, L.cloudwood), // grass, ice
       slot('lampip', 15, L.cloudwood), // light: birch woods at dusk
-      slot('oldbrowse', 5, L.cloudwood, rare), // normal, dragon
+      slot('twigcalf', 5, L.cloudwood, rare), // normal, dragon
     ],
   },
   // ---- hot: the geothermal gorge -------------------------------------------------------------
@@ -181,10 +181,10 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('dazfume', 30, L.cinder), // fire, poison
-      slot('roastork', 25, L.cinder), // fire
+      slot('roastpip', 25, L.cinder), // fire
       slot('ignitad', 20, L.cinder), // psychic, fire
       slot('impkin', 15, L.cinder), // normal
-      slot('fumarax', 5, L.cinder, rare), // dragon, fire
+      slot('fumeling', 5, L.cinder, rare), // dragon, fire
     ],
   },
   // ---- arid: the rain-shadow plateau -----------------------------------------------------------
@@ -198,8 +198,8 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('tuffcub', 25, L.plateau), // rock
       slot('itchspin', 25, L.plateau), // poison
-      slot('ferrumble', 20, L.plateau), // metal
-      slot('rockpika', 20, L.plateau), // rock
+      slot('ferchip', 20, L.plateau), // metal
+      slot('rockit', 20, L.plateau), // rock
       slot('humdrom', 12, L.plateau), // psychic
       slot('firnfinch', 10, L.plateau), // ice, air
     ],
@@ -235,7 +235,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('draftkite', 15, L.icefall), // dragon
       slot('chillcurl', 15, L.icefall), // bug, ice
       slot('dartmite', 25, L.icefall), // bug, metal: the high pass
-      slot('fissurefang', 5, L.icefall, rare), // rock, dragon
+      slot('riftcub', 5, L.icefall, rare), // rock, dragon
     ],
   },
   {
@@ -252,9 +252,9 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('dunlurk', 15, L.lakeShore), // rock, terra
       slot('leamling', 15, L.lakeShore), // light
       slot('icequill', 15, L.lakeShore), // poison, ice
-      slot('irnscute', 12, L.lakeShore), // metal, dark
+      slot('irnchip', 12, L.lakeShore), // metal, dark
       slot('inkwisp', 12, L.lakeShore, { periods: ['night'] }), // ghost
-      slot('fellstride', 10, L.lakeShore), // normal
+      slot('fellkit', 10, L.lakeShore), // normal
       slot('nettlepuff', 8, L.lakeShore), // air, poison
       slot('tuskpup', 15, L.lakeShore), // rock: river stone banks
     ],
@@ -285,11 +285,11 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
       slot('impkin', 30, L.cellars), // normal
       slot('elmsprig', 25, L.cellars), // grass
       slot('jinxnip', 25, L.cellars), // ghost
-      slot('asterfist', 5, L.cellars, rare), // fighting, astra
+      slot('asterbud', 5, L.cellars, rare), // fighting, astra
       // Moved from the cloudwood (v0.77: no never-evolving final form before the third hall).
-      slot('fifecada', 10, L.cellars), // bug
-      slot('lockantler', 8, L.cellars), // metal
-      slot('ridgetusk', 8, L.cellars), // terra, fighting
+      slot('fifepip', 10, L.cellars), // bug
+      slot('lockcalf', 8, L.cellars), // metal
+      slot('ridgepig', 8, L.cellars), // terra, fighting
     ],
   },
   {
@@ -302,7 +302,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     slots: [
       slot('elmsprig', 45, L.cellars), // grass: burrows
       slot('impkin', 30, L.cellars), // normal
-      slot('asterfist', 6, L.cellars, rare), // fighting, astra
+      slot('asterbud', 6, L.cellars, rare), // fighting, astra
     ],
   },
   {
@@ -314,7 +314,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     method: 'walk',
     slots: [
       slot('drippoda', 30, L.iceCaves), // poison, ice
-      slot('asterfist', 5, L.iceCaves, rare), // fighting, astra
+      slot('asterbud', 5, L.iceCaves, rare), // fighting, astra
     ],
   },
   {
@@ -326,7 +326,7 @@ export const TERRACE_HABITATS: readonly HabitatDef[] = [
     method: 'dig',
     slots: [
       slot('drippoda', 30, L.iceCaves), // poison, ice: frozen grottoes
-      slot('asterfist', 6, L.iceCaves, rare), // fighting, astra: cavern burrows
+      slot('asterbud', 6, L.iceCaves, rare), // fighting, astra: cavern burrows
     ],
   },
 ];

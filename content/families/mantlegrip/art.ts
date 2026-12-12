@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -231,5 +232,5 @@ const mantlegrip = form({
 
 export default {
   provenance: provenance('content/families/mantlegrip/brief.ts', 'ART2-C', 2),
-  arts: [mantlegrip],
+  arts: growingStages([mantlegrip], ['clingtide', 0, 1, -2, 0, 'm'], ['mantlet', 0, 1, -2, -15, 'xs']),
 } satisfies FormArtModule;

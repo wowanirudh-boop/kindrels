@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -332,5 +333,5 @@ const tongcrusher = form({
 
 export default {
   provenance: provenance('content/families/tongpinch/brief.ts', 'art2-d', 1),
-  arts: [tongpinch, tongcrusher],
+  arts: growingStages([tongpinch, tongcrusher], ['tongclasp', 4, 1, 0, 2, 'm']),
 } satisfies FormArtModule;

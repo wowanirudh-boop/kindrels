@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -289,5 +290,5 @@ const sootwraith = form({
 
 export default {
   provenance: provenance('content/families/sootflit/brief.ts', batch, 1),
-  arts: [sootflit, sootwraith],
+  arts: growingStages([sootflit, sootwraith], ['sootglide', 4, 1, -1, 45, 'm']),
 } satisfies FormArtModule;

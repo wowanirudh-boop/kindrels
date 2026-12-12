@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'lumoris',
       root: 'lumoris',
-      forms: ['lumoris', 'solmoris'],
+      forms: ['lumoris', 'lumiglow', 'solmoris'],
       homeRegion: 'first-wilds',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Lumoris',
         types: ['light'],
         base: {
-          hp: 68,
-          atk: 56,
+          hp: 67,
+          atk: 43,
           def: 45,
-          spa: 79,
+          spa: 80,
           spd: 61,
-          spe: 45,
+          spe: 44,
         },
         anatomy: ['legs', 'hands', 'jaws'],
         captureResistance: 30,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 77,
@@ -224,7 +224,240 @@ export const FAMILY = defineFamily(
           'thought-lance',
           'gleam-lance',
           'radiant-mend',
-          'rolling-charge',
+          'bile-spit',
+          'calm-focus',
+          'ecliptic-swing',
+          'dawn-ray',
+          'silver-mist',
+          'echo-burst',
+          'mind-spike',
+          'nebula-ray',
+          'crushing-hug',
+          'lumen-ward',
+          'radiant-rush',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'zenith-radiance',
+          'daystar-smite',
+          'mind-tempest',
+          'grand-clamour',
+          'neural-tide',
+          'nova-collapse',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'lumiglow',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'lumiglow',
+        index: 1236,
+        familyId: 'lumoris',
+        stage: 2,
+        final: false,
+        name: 'Lumiglow',
+        types: ['light'],
+        base: {
+          hp: 77,
+          atk: 57,
+          def: 58,
+          spa: 103,
+          spd: 78,
+          spe: 61,
+        },
+        anatomy: ['legs', 'hands', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'lumoris-family-grit',
+            name: 'Lumoris Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'lumoris-family-focus',
+            name: 'Lumoris Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'light',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 9,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 50,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 113,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 212,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 322,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'dim-thoughts',
+          'shoulder-bump',
+          'gentle-glow',
+          'mind-prod',
+          'stare-down',
+          'prism-dart',
+          'halo-strike',
+          'gravity-tug',
+          'hold-fast',
+          'thought-lance',
+          'gleam-lance',
+          'radiant-mend',
+          'bile-spit',
           'calm-focus',
           'ecliptic-swing',
           'dawn-ray',
@@ -250,27 +483,27 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'solmoris',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'solmoris',
         index: 850,
         familyId: 'lumoris',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Solmoris',
         types: ['light', 'psychic'],
         base: {
-          hp: 88,
-          atk: 82,
-          def: 64,
-          spa: 122,
-          spd: 89,
-          spe: 69,
+          hp: 91,
+          atk: 65,
+          def: 66,
+          spa: 128,
+          spd: 92,
+          spe: 72,
         },
         anatomy: ['legs', 'tail', 'hands', 'jaws'],
         captureResistance: 65,
@@ -364,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'leaf-dart',
           },
           {
             level: 88,
@@ -458,7 +691,7 @@ export const FAMILY = defineFamily(
           'calm-focus',
           'rolling-charge',
           'radiant-mend',
-          'ecliptic-swing',
+          'leaf-dart',
           'gleam-lance',
           'echo-burst',
           'dawn-ray',
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'lumiglow',
+        habitats: ['old-growth branches', 'glow-moss hollows'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'solmoris',
         habitats: ['old-growth branches', 'glow-moss hollows'],
         climates: ['plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   lumoris:
     'A first-wilds slow loris whose face fur grows in star points that glow at dusk; grown, it becomes a long-tailed langur with a sunburst ruff.',
+  lumiglow: 'A developing crest and the emerging markings of Solmoris.',
   solmoris:
     'A long-limbed langur on all fours with a long curling tail. Foragers in the first wilds follow a Lumoris at dusk; its ruff lights the safe branches.',
 };

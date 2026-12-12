@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'gorgipede',
-      root: 'gorgipede',
-      forms: ['gorgipede'],
+      root: 'gorgling',
+      forms: ['gorgling', 'mailpede', 'gorgipede'],
       homeRegion: 'starwell',
       branching: false,
     },
     forms: [
       {
-        id: 'gorgipede',
-        index: 112,
+        id: 'gorgling',
+        index: 941,
         familyId: 'gorgipede',
         stage: 1,
-        final: true,
-        name: 'Gorgipede',
+        final: false,
+        name: 'Gorgcoil',
         types: ['poison'],
         base: {
-          hp: 113,
-          atk: 117,
-          def: 121,
-          spa: 93,
-          spd: 94,
-          spe: 81,
+          hp: 63,
+          atk: 65,
+          def: 70,
+          spa: 44,
+          spd: 52,
+          spe: 45,
         },
         anatomy: ['legs', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['venomist', 'bulwark', 'charger'],
         talentExtras: [
           {
             id: 'gorgipede-family-grit',
-            name: 'Gorgipede Grit',
+            name: 'Gorgcoil Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'gorgipede-family-focus',
-            name: 'Gorgipede Focus',
+            name: 'Gorgcoil Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 23,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 29,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'goad',
+          },
+          {
+            level: 88,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 193,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 212,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'acid-maw',
+          },
+          {
+            level: 322,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 430,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'eerie-whisper',
+          'shoulder-bump',
+          'foul-mist',
+          'sly-nip',
+          'stare-down',
+          'bile-spit',
+          'gall-strike',
+          'wisp-bolt',
+          'quick-step',
+          'cheap-shot',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'goad',
+          'gloom-pulse',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
+          'wraith-raid',
+          'steady-breath',
+          'soul-siphon',
+          'rot-crush',
+          'purge-draught',
+          'all-in-rush',
+          'eclipse-rend',
+          'bracing-stance',
+          'acid-maw',
+          'venom-deluge',
+          'grim-reckoning',
+          'titan-press',
+          'dark-scheme',
+          'spectre-crash',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        evolutions: [
+          {
+            to: 'mailpede',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'mailpede',
+        index: 942,
+        familyId: 'gorgipede',
+        stage: 2,
+        final: false,
+        name: 'Pedeplate',
+        types: ['poison'],
+        base: {
+          hp: 87,
+          atk: 91,
+          def: 97,
+          spa: 62,
+          spd: 72,
+          spe: 63,
+        },
+        anatomy: ['legs', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['venomist', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'gorgipede-family-grit',
+            name: 'Gorgcoil Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gorgipede-family-focus',
+            name: 'Gorgcoil Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 23,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 29,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'goad',
+          },
+          {
+            level: 88,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 193,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 212,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'acid-maw',
+          },
+          {
+            level: 322,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 430,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'eerie-whisper',
+          'shoulder-bump',
+          'foul-mist',
+          'sly-nip',
+          'stare-down',
+          'bile-spit',
+          'gall-strike',
+          'wisp-bolt',
+          'quick-step',
+          'cheap-shot',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'goad',
+          'gloom-pulse',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
+          'wraith-raid',
+          'steady-breath',
+          'soul-siphon',
+          'rot-crush',
+          'purge-draught',
+          'all-in-rush',
+          'eclipse-rend',
+          'bracing-stance',
+          'acid-maw',
+          'venom-deluge',
+          'grim-reckoning',
+          'titan-press',
+          'dark-scheme',
+          'spectre-crash',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        evolutions: [
+          {
+            to: 'gorgipede',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'gorgipede',
+        index: 112,
+        familyId: 'gorgipede',
+        stage: 3,
+        final: true,
+        name: 'Gorgipede',
+        types: ['poison'],
+        base: {
+          hp: 115,
+          atk: 119,
+          def: 125,
+          spa: 81,
+          spd: 96,
+          spe: 83,
+        },
+        anatomy: ['legs', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['venomist', 'bulwark', 'charger'],
+        talentExtras: [
+          {
+            id: 'gorgipede-family-grit',
+            name: 'Gorgcoil Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'gorgipede-family-focus',
+            name: 'Gorgcoil Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'gorgling',
+        habitats: ['the slot canyons', 'the tombs underground'],
+        climates: ['arid'],
+        underground: true,
+      },
+      {
+        formId: 'mailpede',
+        habitats: ['the slot canyons', 'the tombs underground'],
+        climates: ['arid'],
+        underground: true,
+      },
       {
         formId: 'gorgipede',
         habitats: ['the slot canyons', 'the tombs underground'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  gorgipede:
+  gorgling:
     'The wanderer of the canyon tombs: a colossal centipede whose armoured segments are carved like tomb lintels, rearing its head on huge venom-dripping fangs.',
+  mailpede: 'A developing crest and the emerging markings of Gorgipede.',
+  gorgipede:
+    'Single form: legendary. Tomb doors in the canyons are said to be the old moults of Gorgipede, set up on end.',
 };

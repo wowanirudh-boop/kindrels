@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -365,5 +366,5 @@ const malgloom = form({
 
 export default {
   provenance: provenance('content/families/maltap/brief.ts', 'ART2-C', 2),
-  arts: [maltap, malgloom],
+  arts: growingStages([maltap, malgloom], ['maltrush', 4, 1, -3, -1, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -241,5 +242,5 @@ const platefist = form({
 
 export default {
   provenance: provenance('content/families/curlguard/brief.ts', 'pilot-a-v3', 4),
-  arts: [curlguard, platefist],
+  arts: growingStages([curlguard, platefist], ['curlplate', 4, 0.9395, -5, 0, 'm']),
 } satisfies FormArtModule;

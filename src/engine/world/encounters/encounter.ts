@@ -6,7 +6,8 @@
  * modifier under the current weather (fog: walking ×1.25), and the item modifier (the Hush
  * Charm sets it to 0). After each battle the next `GRACE_STEPS` steps roll nothing.
  *
- * The form is rolled by weight among the slots open in the current period and weather; the
+ * The form is rolled among the slots open in the current period and weather. Young legendary
+ * slots have fixed odds; all other slots share the rest by weight. The
  * level comes from `rollLevel` on the band stored when the region was entered. Encounters carry
  * region, area, habitat, climate, weather and period for capture tagging and the record.
  */
@@ -120,29 +121,59 @@ export function slotOpen(slot: HabitatSlot, period: Period, weather: FieldWeathe
   return true;
 }
 
+const SLOT_ODDS_DENOMINATOR = 1_000;
+
+function openSlots(slots: readonly HabitatSlot[], period: Period, weather: FieldWeather) {
+  const ordinary: HabitatSlot[] = [];
+  const fixed: HabitatSlot[] = [];
+  let weight = 0;
+  for (const slot of slots) {
+    if (!slotOpen(slot, period, weather) || slot.weight <= 0) continue;
+    if (slot.chancePerMille === undefined) {
+      ordinary.push(slot);
+      weight += slot.weight;
+    } else fixed.push(slot);
+  }
+  return { ordinary, fixed, weight };
+}
+
 /** The open slots and their share of the total weight (for tests and the catalog screens). */
 export function slotOdds(
   slots: readonly HabitatSlot[],
   period: Period,
   weather: FieldWeather,
 ): { slot: HabitatSlot; p: number }[] {
-  const open = slots.filter((s) => slotOpen(s, period, weather) && s.weight > 0);
-  const total = open.reduce((s, x) => s + x.weight, 0);
-  return open.map((slot) => ({ slot, p: total > 0 ? slot.weight / total : 0 }));
+  const { ordinary, fixed, weight } = openSlots(slots, period, weather);
+  if (weight === 0) return [];
+  const reserved = fixed.reduce((sum, slot) => sum + (slot.chancePerMille ?? 0), 0);
+  return [
+    ...ordinary.map((slot) => ({
+      slot,
+      p: (slot.weight / weight) * (1 - reserved / SLOT_ODDS_DENOMINATOR),
+    })),
+    ...fixed.map((slot) => ({ slot, p: (slot.chancePerMille ?? 0) / SLOT_ODDS_DENOMINATOR })),
+  ];
 }
 
-/** One weighted draw among the open slots, or null when none is open. */
+/** A fixed-odds draw when eligible, then a weighted draw among the open ordinary slots. */
 export function rollSlot(
   slots: readonly HabitatSlot[],
   period: Period,
   weather: FieldWeather,
   rng: Rng,
 ): HabitatSlot | null {
-  const open = slots.filter((s) => slotOpen(s, period, weather) && s.weight > 0);
-  const total = open.reduce((s, x) => s + x.weight, 0);
-  if (total <= 0) return null;
-  let r = rng.int(0, total - 1);
-  for (const s of open) {
+  const { ordinary, fixed, weight } = openSlots(slots, period, weather);
+  if (weight === 0) return null;
+  if (fixed.length > 0) {
+    let r = rng.int(0, SLOT_ODDS_DENOMINATOR - 1);
+    for (const slot of fixed) {
+      const chance = slot.chancePerMille ?? 0;
+      if (r < chance) return slot;
+      r -= chance;
+    }
+  }
+  let r = rng.int(0, weight - 1);
+  for (const s of ordinary) {
     if (r < s.weight) return s;
     r -= s.weight;
   }

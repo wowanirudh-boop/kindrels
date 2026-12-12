@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -338,5 +339,5 @@ const kandlewing = form({
 
 export default {
   provenance: provenance('content/families/kandlit/brief.ts', 'P07', 1),
-  arts: [kandlit, kandlewing],
+  arts: growingStages([kandlit, kandlewing], ['kandflare', 0, 1, 2, 0, 'm']),
 } satisfies FormArtModule;

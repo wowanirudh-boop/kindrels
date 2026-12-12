@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, jointLeg, lf, lw, motion, pc, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'fifecada';
@@ -192,5 +193,5 @@ const fifecada = form({
 
 export default {
   provenance: provenance('content/families/fifecada/brief.ts', 'p04', 1),
-  arts: [fifecada],
+  arts: growingStages([fifecada], ['reedcall', 4, 1, 5, -1, 's'], ['fifepip', 14, 1, 5, -1, 'xs']),
 } satisfies FormArtModule;

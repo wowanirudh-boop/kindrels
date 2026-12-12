@@ -20,7 +20,13 @@ import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { hallOfTrainer, regionPacks } from '../../../../src/game/campaign/regions';
 import { REGION_BY_K, regionFamilies } from '../../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../../tools/balance/sims';
-import { agent, balanceSetup, battleRoster, npcTeam } from '../../../../tools/balance/teams';
+import {
+  agent,
+  balanceSetup,
+  battleRoster,
+  CATALOG_FORM_IDS,
+  npcTeam,
+} from '../../../../tools/balance/teams';
 import {
   counterFamilies,
   masherAgent,
@@ -61,7 +67,7 @@ function playerPool(k: number, def: TrainerDef): FamilyDef[] {
       seen.has(f.homeRegion) &&
       f.forms.every((id) => {
         const form = CONTENT.forms.get(id);
-        return form !== undefined && !form.legendary && form.index <= 800;
+        return form !== undefined && !form.legendary && CATALOG_FORM_IDS.has(id);
       }),
   );
   return visited.length >= 12 ? visited : regionFamilies(REGION_BY_K[k] as RegionId);

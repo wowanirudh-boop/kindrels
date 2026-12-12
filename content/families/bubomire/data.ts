@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'bubomire',
-      root: 'bubomire',
-      forms: ['bubomire'],
+      root: 'mirepip',
+      forms: ['mirepip', 'boghoot', 'bubomire'],
       homeRegion: 'tidewater',
       branching: false,
     },
     forms: [
       {
-        id: 'bubomire',
-        index: 5,
+        id: 'mirepip',
+        index: 883,
         familyId: 'bubomire',
         stage: 1,
-        final: true,
-        name: 'Bubomire',
+        final: false,
+        name: 'Mirepip',
         types: ['poison'],
         base: {
-          hp: 131,
-          atk: 117,
-          def: 101,
-          spa: 94,
-          spd: 113,
-          spe: 78,
+          hp: 71,
+          atk: 62,
+          def: 53,
+          spa: 41,
+          spd: 60,
+          spe: 42,
         },
         anatomy: ['legs', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['venomist', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'bubomire-family-grit',
-            name: 'Bubomire Grit',
+            name: 'Mirepip Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'bubomire-family-focus',
-            name: 'Bubomire Focus',
+            name: 'Mirepip Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 29,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'fault-line',
+          },
+          {
+            level: 193,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 212,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'acid-maw',
+          },
+          {
+            level: 322,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 347,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'foul-mist',
+          'breeze-cut',
+          'stare-down',
+          'gall-strike',
+          'bile-spit',
+          'clod-hurl',
+          'quick-step',
+          'swoop',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'favouring-wind',
+          'furrow-charge',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
+          'bedrock-pulse',
+          'steady-breath',
+          'fault-line',
+          'purge-draught',
+          'rot-crush',
+          'all-in-rush',
+          'gale-call',
+          'bracing-stance',
+          'acid-maw',
+          'venom-deluge',
+          'tectonic-crush',
+          'titan-press',
+          'core-eruption',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        evolutions: [
+          {
+            to: 'boghoot',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'boghoot',
+        index: 884,
+        familyId: 'bubomire',
+        stage: 2,
+        final: false,
+        name: 'Hootmire',
+        types: ['poison'],
+        base: {
+          hp: 99,
+          atk: 87,
+          def: 75,
+          spa: 57,
+          spd: 84,
+          spe: 58,
+        },
+        anatomy: ['legs', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['venomist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'bubomire-family-grit',
+            name: 'Mirepip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bubomire-family-focus',
+            name: 'Mirepip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 23,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 29,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 58,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 100,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 175,
+            moveId: 'fault-line',
+          },
+          {
+            level: 193,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 212,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'acid-maw',
+          },
+          {
+            level: 322,
+            moveId: 'venom-deluge',
+          },
+          {
+            level: 347,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'buffeting-wind',
+          'shoulder-bump',
+          'foul-mist',
+          'breeze-cut',
+          'stare-down',
+          'gall-strike',
+          'bile-spit',
+          'clod-hurl',
+          'quick-step',
+          'swoop',
+          'venom-dose',
+          'miasma-wave',
+          'rolling-charge',
+          'favouring-wind',
+          'furrow-charge',
+          'corroding-claw',
+          'blight-pulse',
+          'crushing-hug',
+          'bedrock-pulse',
+          'steady-breath',
+          'fault-line',
+          'purge-draught',
+          'rot-crush',
+          'all-in-rush',
+          'gale-call',
+          'bracing-stance',
+          'acid-maw',
+          'venom-deluge',
+          'tectonic-crush',
+          'titan-press',
+          'core-eruption',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
+        evolutions: [
+          {
+            to: 'bubomire',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'bubomire',
+        index: 5,
+        familyId: 'bubomire',
+        stage: 3,
+        final: true,
+        name: 'Bubomire',
+        types: ['poison'],
+        base: {
+          hp: 137,
+          atk: 120,
+          def: 103,
+          spa: 79,
+          spd: 115,
+          spe: 80,
+        },
+        anatomy: ['legs', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['venomist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'bubomire-family-grit',
+            name: 'Mirepip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bubomire-family-focus',
+            name: 'Mirepip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'powder', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'mirepip',
+        habitats: ['the mud-volcano hot springs', 'steaming floodplain pools'],
+        climates: ['hot'],
+        underground: false,
+      },
+      {
+        formId: 'boghoot',
+        habitats: ['the mud-volcano hot springs', 'steaming floodplain pools'],
+        climates: ['hot'],
+        underground: false,
+      },
       {
         formId: 'bubomire',
         habitats: ['the mud-volcano hot springs', 'steaming floodplain pools'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  bubomire:
+  mirepip:
     'A wanderer from the mud volcanoes: a huge squat toad whose warts are little mud cones and whose glands behind the eyes vent plumes of poison steam.',
+  boghoot: 'A developing crest and the emerging markings of Bubomire.',
+  bubomire:
+    'Legendary final form: a huge squat toad with steaming glands, mud-cone warts and an inflated throat sac. Where a Bubomire sleeps a new mud volcano rises within the year; the hot-spring keepers move their tubs.',
 };

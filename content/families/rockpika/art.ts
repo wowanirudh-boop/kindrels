@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, mk, motion, muzzle, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'rockpika';
@@ -95,5 +96,5 @@ const rockpika = form({
 
 export default {
   provenance: provenance('content/families/rockpika/brief.ts', 'P12', 1),
-  arts: [rockpika],
+  arts: growingStages([rockpika], ['screepika', 4, 0.9238, 1, 0, 's'], ['rockit', 18, 0.9766, 11, 0, 'xs']),
 } satisfies FormArtModule;

@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'sepiro',
       root: 'sepiro',
-      forms: ['sepiro', 'sepiomind'],
+      forms: ['sepiro', 'seprill', 'sepiomind'],
       homeRegion: 'fjord',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Sepiro',
         types: ['psychic', 'water'],
         base: {
-          hp: 59,
-          atk: 53,
-          def: 52,
-          spa: 85,
-          spd: 61,
-          spe: 44,
+          hp: 58,
+          atk: 42,
+          def: 51,
+          spa: 86,
+          spd: 60,
+          spe: 43,
         },
         anatomy: ['tentacles', 'noLegs', 'floating'],
         captureResistance: 30,
@@ -131,7 +131,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rime-dart',
           },
           {
             level: 88,
@@ -225,7 +225,240 @@ export const FAMILY = defineFamily(
           'calm-focus',
           'rolling-charge',
           'rain-chant',
-          'ecliptic-swing',
+          'rime-dart',
+          'breaker-slam',
+          'echo-burst',
+          'deluge-beam',
+          'frost-lance',
+          'mind-spike',
+          'mindfield-weave',
+          'nebula-ray',
+          'clear-mind',
+          'bracing-stance',
+          'cold-snap',
+          'riptide-rush',
+          'tidal-mend',
+          'grand-clamour',
+          'abyss-geyser',
+          'mind-tempest',
+          'nova-collapse',
+          'maelstrom-crush',
+          'whiteout',
+          'neural-tide',
+        ],
+        teachable: ['beam', 'contact', 'guard', 'heal', 'interrupt', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'seprill',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'seprill',
+        index: 1238,
+        familyId: 'sepiro',
+        stage: 2,
+        final: false,
+        name: 'Seprill',
+        types: ['psychic', 'water'],
+        base: {
+          hp: 74,
+          atk: 54,
+          def: 66,
+          spa: 108,
+          spd: 77,
+          spe: 55,
+        },
+        anatomy: ['tentacles', 'noLegs', 'floating'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'tidecaller', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'sepiro-family-grit',
+            name: 'Sepiro Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'sepiro-family-focus',
+            name: 'Sepiro Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 9,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 13,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 18,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'read-intent',
+          },
+          {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
+            level: 50,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 77,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 142,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 158,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 175,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 253,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 275,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 400,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 430,
+            moveId: 'whiteout',
+          },
+          {
+            level: 460,
+            moveId: 'neural-tide',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'biting-chill',
+          'shoulder-bump',
+          'spray-shot',
+          'dim-thoughts',
+          'stardust-flick',
+          'thought-lance',
+          'quick-step',
+          'read-intent',
+          'gravity-tug',
+          'undertow',
+          'calm-focus',
+          'rolling-charge',
+          'rain-chant',
+          'rime-dart',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
@@ -250,27 +483,27 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'sepiomind',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'sepiomind',
         index: 860,
         familyId: 'sepiro',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Sepiomind',
         types: ['psychic', 'water'],
         base: {
-          hp: 86,
-          atk: 76,
-          def: 75,
-          spa: 124,
-          spd: 89,
-          spe: 64,
+          hp: 88,
+          atk: 64,
+          def: 77,
+          spa: 128,
+          spd: 91,
+          spe: 66,
         },
         anatomy: ['tentacles', 'noLegs', 'floating'],
         captureResistance: 65,
@@ -364,7 +597,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'ecliptic-swing',
+            moveId: 'rime-dart',
           },
           {
             level: 88,
@@ -458,7 +691,7 @@ export const FAMILY = defineFamily(
           'calm-focus',
           'rolling-charge',
           'rain-chant',
-          'ecliptic-swing',
+          'rime-dart',
           'breaker-slam',
           'echo-burst',
           'deluge-beam',
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'seprill',
+        habitats: ['kelp shallows in the fjords', 'cold deep water under the cliffs'],
+        climates: ['cold'],
+        underground: false,
+      },
+      {
         formId: 'sepiomind',
         habitats: ['kelp shallows in the fjords', 'cold deep water under the cliffs'],
         climates: ['cold'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sepiro:
     'A fjord cuttlefish that hunts by pulsing rings of colour along its skin until its prey stops moving; the adult hovers in the cold deep with its arms raised and its whole mantle rippling with rings.',
+  seprill: 'A developing crest and the emerging markings of Sepiomind.',
   sepiomind:
     "Grows a long mantle with a wide fin skirt. Fjord divers are told never to watch a Sepiro's rings for long; those who do lose track of the time.",
 };

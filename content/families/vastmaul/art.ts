@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -150,5 +151,5 @@ const vastmaul = form({
 
 export default {
   provenance: provenance('content/families/vastmaul/brief.ts', 'p15', 1),
-  arts: [vastmaul],
+  arts: growingStages([vastmaul], ['hammerpaw', 3, 1, -6, -1, 'm'], ['vastcub', 2, 0.9769, -1, -1, 'xs']),
 } satisfies FormArtModule;

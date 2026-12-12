@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, lw, motion, pa, pc, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'kystglim';
@@ -115,5 +116,5 @@ const kystglim = form({
 
 export default {
   provenance: provenance('content/families/kystglim/brief.ts', 'P07', 1),
-  arts: [kystglim],
+  arts: growingStages([kystglim], ['shoreglow', 0, 0.998, 0, 0, 'm'], ['kystlet', 0, 1, 4, 0, 'xs']),
 } satisfies FormArtModule;

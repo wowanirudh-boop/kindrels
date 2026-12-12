@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -337,5 +338,5 @@ const fengale = bird({
 
 export default {
   provenance: provenance('content/families/fenstilt/brief.ts', 'p04', 1),
-  arts: [fenstilt, fenstrider, fengale],
+  arts: growingStages([fenstilt, fenstrider, fengale], ['fenstride', 0, 0.9459, -1, 1, 'm']),
 } satisfies FormArtModule;

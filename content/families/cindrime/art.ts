@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -167,5 +168,5 @@ const cindrime = form({
 
 export default {
   provenance: provenance('content/families/cindrime/brief.ts', 'P02', 1),
-  arts: [cindrime],
+  arts: growingStages([cindrime], ['rimeflare', 0, 1, -2, -1, 'm'], ['frostcoal', 0, 1, -2, -4, 'xs']),
 } satisfies FormArtModule;

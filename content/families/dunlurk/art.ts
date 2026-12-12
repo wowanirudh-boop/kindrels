@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, limb, lw, motion, pa, po, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'dunlurk';
@@ -293,5 +294,5 @@ const dunbloat = form({
 
 export default {
   provenance: provenance('content/families/dunlurk/brief.ts', 'p03', 2),
-  arts: [dunlurk, dunbloat],
+  arts: growingStages([dunlurk, dunbloat], ['dunshade', 0, 1, 1, 0, 'm']),
 } satisfies FormArtModule;

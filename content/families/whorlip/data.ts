@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'whorlip',
       root: 'whorlip',
-      forms: ['whorlip', 'venowhorl'],
+      forms: ['whorlip', 'whorlshell', 'venowhorl'],
       homeRegion: 'tidewater',
       branching: false,
     },
@@ -33,10 +33,10 @@ export const FAMILY = defineFamily(
         types: ['poison', 'water'],
         base: {
           hp: 57,
-          atk: 48,
-          def: 88,
-          spa: 46,
-          spd: 61,
+          atk: 49,
+          def: 89,
+          spa: 41,
+          spd: 62,
           spe: 42,
         },
         anatomy: ['shell', 'noLegs'],
@@ -249,28 +249,261 @@ export const FAMILY = defineFamily(
         teachable: ['contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'recoil', 'weather'],
         evolutions: [
           {
-            to: 'venowhorl',
-            ep: 160,
+            to: 'whorlshell',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'whorlshell',
+        index: 1244,
+        familyId: 'whorlip',
+        stage: 2,
+        final: false,
+        name: 'Whorlshell',
+        types: ['poison', 'water'],
+        base: {
+          hp: 71,
+          atk: 60,
+          def: 110,
+          spa: 51,
+          spd: 77,
+          spe: 53,
+        },
+        anatomy: ['shell', 'noLegs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['venomist', 'tidecaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'whorlip-family-grit',
+            name: 'Whorlip Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'whorlip-family-focus',
+            name: 'Whorlip Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'poison',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'venom-prick',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'miasma-wave',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 127,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'venom-dose',
+          },
+          {
+            level: 175,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 193,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'rot-crush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'purge-draught',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'venom-prick',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'foul-mist',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'bile-spit',
+          'cheap-shot',
+          'gall-strike',
+          'rain-chant',
+          'rolling-charge',
+          'miasma-wave',
+          'favouring-wind',
+          'breaker-slam',
+          'crushing-hug',
+          'blight-pulse',
+          'corroding-claw',
+          'umbral-wave',
+          'venom-dose',
+          'vortex-lance',
+          'riptide-rush',
+          'bracing-stance',
+          'rot-crush',
+          'eclipse-rend',
+          'purge-draught',
+          'titan-press',
+          'maelstrom-crush',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['contact', 'drain', 'guard', 'hazard', 'heal', 'powder', 'recoil', 'weather'],
+        evolutions: [
+          {
+            to: 'venowhorl',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'venowhorl',
         index: 872,
         familyId: 'whorlip',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Venowhorl',
         types: ['poison', 'water'],
         base: {
-          hp: 82,
-          atk: 74,
-          def: 128,
-          spa: 68,
-          spd: 89,
-          spe: 61,
+          hp: 83,
+          atk: 75,
+          def: 131,
+          spa: 61,
+          spd: 90,
+          spe: 62,
         },
         anatomy: ['shell', 'noLegs', 'stinger'],
         captureResistance: 65,
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'whorlshell',
+        habitats: ['tidal mud flats', 'warm rock pools'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'venowhorl',
         habitats: ['tidal mud flats', 'warm rock pools'],
         climates: ['plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   whorlip:
     'A tidewater sea snail whose broad acid-green foot sweats a stinging slime; the globe-shelled young plough the mud flats, and the adult grows a spired cone shell and hunts with a venom harpoon.',
+  whorlshell: 'A developing crest and the emerging markings of Venowhorl.',
   venowhorl:
     'The shell grows into a tall cone with a stepped, knobbed spire. Tidewater children learn early not to lift a Whorlip: the slime on its foot stings for a day.',
 };

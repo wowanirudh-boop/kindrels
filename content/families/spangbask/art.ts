@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -353,5 +354,5 @@ const spangcrest = form({
 
 export default {
   provenance: provenance('content/families/spangbask/brief.ts', batch, 4),
-  arts: [spangbask, spangcrest],
+  arts: growingStages([spangbask, spangcrest], ['spangshield', 2, 1, -13, 0, 's']),
 } satisfies FormArtModule;

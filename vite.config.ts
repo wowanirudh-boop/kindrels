@@ -7,6 +7,24 @@ export default defineConfig(({ mode }) => ({
   base: './',
   build: {
     target: 'es2022',
+    // Keep the expanded family catalog and campaign under the per-chunk transfer limit.
+    rolldownOptions: {
+      output: {
+        strictExecutionOrder: true,
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            { name: 'campaign', test: /src[\\/]game[\\/]campaign[\\/]/ },
+            { name: 'screens', test: /src[\\/]game[\\/]ui[\\/]screens[\\/]/ },
+            { name: 'battle', test: /src[\\/]engine[\\/]battle[\\/]/ },
+            { name: 'progression', test: /src[\\/]engine[\\/]progression[\\/]/ },
+            { name: 'families', test: /content[\\/]families[\\/].+[\\/]data\.ts$/, maxSize: 950000 },
+            { name: 'regions', test: /content[\\/]regions[\\/]/, maxSize: 400000 },
+            { name: 'world', test: /src[\\/]game[\\/]world[\\/]/, maxSize: 340000 },
+          ],
+        },
+      },
+    },
     chunkSizeWarningLimit: 2000,
   },
   test: {

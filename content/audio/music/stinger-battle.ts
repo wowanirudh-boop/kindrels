@@ -1,34 +1,26 @@
-/** Battle-start stinger: a quick rising quartal climb and an open-fifth hit, in E at 168. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, KIT, LEAD, THIN } from '../voices';
+import { BASS, PLUCK, REED } from '../voices';
 
 export const STINGER_BATTLE: SongDef = {
   id: 'stinger-battle',
   title: 'Gauntlet Thrown',
-  bpm: 168,
+  bpm: 148,
   beatsPerBar: 4,
-  stepsPerBeat: 4,
-  voices: {
-    lead: { ...LEAD, gain: 0.2, vibrato: undefined },
-    stab: { ...THIN, gain: 0.12, pan: -0.25 },
-    bass: { ...BASS, gain: 0.55, env: { a: 0.003, d: 0.06, s: 0.7, r: 0.05 } },
-    drums: { ...KIT, gain: 0.42 },
-  },
+  stepsPerBeat: 2,
+  voices: { lead: REED, harmony: { ...PLUCK, gain: 0.1, pan: -0.18 }, bass: BASS },
   sections: {
-    hit: {
-      lead: 'E4 B4 A4 E5 D5 A5 G5 D6 E5+B5+E6:6 r:2',
-      stab: 'r:8 E4+B4:6 r:2',
-      bass: 'E2:2 G2:2 A2:2 B2:2 E2:6 r:2',
-      drums: 't t t t s s s s k:6 r:2',
+    a: {
+      lead: 'B4 G4 E4:2 r E4 G4 B4 | F#4:2 Eb4:2 B4:3 r',
+      harmony: 'G3:2 B3:2 E4:2 B3:2 | B3+Eb4+F#4:8',
+      bass: 'E2:3 r B2:2 r:2 | B2:3 r:5',
     },
   },
-  order: ['hit'],
+  order: ['a'],
   loopFrom: null,
   meta: {
-    key: 'E (open fifth, no third, so it leads into a major or minor battle theme), 4/4',
-    motif:
-      'Eight sixteenths climbing in zigzag fourths (up a fifth, down a step) to an open-fifth E hit on beat 3.',
+    key: 'E minor, 4/4',
+    motif: 'A quick downward flick reverses course before the battle opens.',
     originality:
-      'Written from scratch: a rising zigzag of fourths and fifths over a climbing bass, ending on a bare-fifth hit. It deliberately rises rather than falls and uses no chromatic steps, avoiding the descending chromatic run that opens familiar wild-battle themes in the genre.',
+      'Original Kindrels score. The reed line was written over Em – B, with a separate pluck accompaniment.',
   },
 };

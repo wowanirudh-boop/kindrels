@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lf, ln, lw, mk, motion, pa, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'meandrel';
@@ -167,5 +168,5 @@ const meandrel = form({
 
 export default {
   provenance: provenance('content/families/meandrel/brief.ts', 'P09', 1),
-  arts: [meandrel],
+  arts: growingStages([meandrel], ['bendfin', 0, 1, -4, 3, 'm'], ['meanderling', 0, 1, -4, 3, 'xs']),
 } satisfies FormArtModule;

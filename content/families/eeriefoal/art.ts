@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -276,5 +277,5 @@ const eeriesteed = form({
 
 export default {
   provenance: provenance('content/families/eeriefoal/brief.ts', 'p16', 1),
-  arts: [eeriefoal, eeriesteed],
+  arts: growingStages([eeriefoal, eeriesteed], ['eeriecolt', 0, 1, -5, 4, 'm']),
 } satisfies FormArtModule;

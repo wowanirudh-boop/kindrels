@@ -132,15 +132,15 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('chasmole', 6, L.floodplain, { rarity: 'uncommon' }), // psychic/dark: peat banks
     slot('threnwhelp', 4, L.floodplain, { rarity: 'rare', periods: ['evening', 'night'] }), // dragon/ghost
     slot('cymbolt', 4, L.floodplain, { rarity: 'rare', weather: ['rain', 'wind'] }), // dragon/electric
-    slot('spurbrawl', 3, L.floodplain, { rarity: 'very-rare' }), // poison/fighting, single stage
-    slot('cuspecter', 3, L.floodplain, { rarity: 'very-rare', periods: ['evening', 'night'] }), // metal/ghost, single stage
-    slot('chimarrow', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
+    slot('spurkit', 3, L.floodplain, { rarity: 'very-rare' }), // poison/fighting, single stage
+    slot('cuspirit', 3, L.floodplain, { rarity: 'very-rare', periods: ['evening', 'night'] }), // metal/ghost, single stage
+    slot('ashkit', 3, L.floodplain, { rarity: 'very-rare', periods: ['night'] }), // poison/ghost, single stage
   ]),
   hab('floodplain-ponds', 'plains', 'flooded plots', 'water', [
     slot('tarnewtle', 35, L.ponds), // poison/dark: paddy drains
     slot('coronip', 25, L.ponds), // psychic/poison
     slot('axomere', 8, L.ponds, { rarity: 'rare' }), // psychic
-    slot('tombcarp', 3, L.ponds, { rarity: 'very-rare' }), // ghost, single stage: mill races
+    slot('tombfry', 3, L.ponds, { rarity: 'very-rare' }), // ghost, single stage: mill races
   ]),
   // --- Forest: Fogreed Maze (route 3) ---
   hab('fogreed-maze', 'forest', 'foggy reed maze', 'walk', [
@@ -149,8 +149,8 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('nettlepuff', 20, L.fogreed), // air/poison
     slot('charlug', 15, L.fogreed), // normal/fire
     slot('langlet', 15, L.fogreed, { weather: ['fog', 'rain'] }), // water: reed channels
-    slot('ridgetusk', 5, L.fogreed, { rarity: 'rare' }), // terra/fighting, single stage
-    slot('eavehang', 5, L.fogreed, { rarity: 'rare' }), // normal, single stage: mangrove roots (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
+    slot('ridgepig', 5, L.fogreed, { rarity: 'rare' }), // terra/fighting, single stage
+    slot('eaveling', 5, L.fogreed, { rarity: 'rare' }), // normal, single stage: mangrove roots (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
   ]),
   // --- Coast: Eveningtide Flats (route 4) ---
   hab('eveningtide-saltgrass', 'coast', 'evening-flooded flats', 'walk', [
@@ -161,7 +161,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('eeriefoal', 20, L.eveningtide), // ghost: foggy estuary
     slot('zodiweb', 15, L.eveningtide, { periods: ['evening', 'night'] }), // dark/astra: pier pilings
     slot('rheokit', 10, L.eveningtide, { rarity: 'uncommon', weather: ['storm', 'rain'] }), // electric/dragon
-    slot('cosmoflare', 5, L.eveningtide, { rarity: 'very-rare', periods: ['night'] }), // astra/bug, single stage
+    slot('starbit', 5, L.eveningtide, { rarity: 'very-rare', periods: ['night'] }), // astra/bug, single stage
     slot('cobblecalf', 30, L.eveningtide), // rock: delta gravel bars
     slot('cowlwhip', 25, L.eveningtide), // dark: still water under the stilts
     slot('tinsbill', 20, L.eveningtide), // light/electric: lamp-lit quays
@@ -173,8 +173,8 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('nimbdip', 35, L.tideway), // air/water
     slot('bloomote', 25, L.tideway), // psychic: slack tide
     slot('coronip', 15, L.tideway), // psychic/poison
-    slot('crestwyrm', 5, L.tideway, { rarity: 'rare' }), // dragon, single stage
-    slot('aurapuff', 5, L.tideway, { rarity: 'rare' }), // light, single stage: sunny shallows (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
+    slot('crestel', 5, L.tideway, { rarity: 'rare' }), // dragon, single stage
+    slot('auraflit', 5, L.tideway, { rarity: 'rare' }), // light, single stage: sunny shallows (v0.77: a never-evolving final, moved off the legs to halls 1 and 2)
   ]),
   // --- Coast, underground: the sunken customs cellars ---
   hab(
@@ -186,7 +186,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
       slot('tanglewisp', 25, L.cellars), // electric/ghost: flooded tunnels
       slot('nimbdip', 20, L.cellars), // air/water: canal locks and river caves
       slot('bobspin', 20, L.cellars), // water/bug: flooded cisterns
-      slot('nivisnout', 4, L.cellars, { rarity: 'very-rare' }), // bug/ice, single stage
+      slot('nivipig', 4, L.cellars, { rarity: 'very-rare' }), // bug/ice, single stage
     ],
     true,
   ),
@@ -210,8 +210,8 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('revclick', 15, L.dunes), // electric/bug: dune grass
     slot('cogwhorl', 10, L.dunes, { rarity: 'uncommon' }), // metal/psychic: fossil shells
     slot('firnfinch', 10, L.dunes, { rarity: 'uncommon' }), // ice/air: winter dunes
-    slot('thrasaur', 4, L.dunes, { rarity: 'very-rare' }), // dragon, single stage
-    slot('conduray', 4, L.dunes, { rarity: 'very-rare', weather: ['heat', 'clear'] }), // electric, single stage
+    slot('thrashlet', 4, L.dunes, { rarity: 'very-rare' }), // dragon, single stage
+    slot('condlet', 4, L.dunes, { rarity: 'very-rare', weather: ['heat', 'clear'] }), // electric, single stage
     slot('jagscale', 35, L.dunes), // metal/rock: rock outcrops of the dunes
   ]),
   // --- Cold: Headwater Pass (route 6) ---
@@ -221,12 +221,12 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('cragpup', 20, L.headwater), // rock
     slot('loamsnout', 15, L.headwater), // terra
     slot('jamkit', 15, L.headwater), // ice/terra
-    slot('lockantler', 5, L.headwater, { rarity: 'rare' }), // metal, single stage
+    slot('lockcalf', 5, L.headwater, { rarity: 'rare' }), // metal, single stage
   ]),
   hab('headwater-meltwater', 'cold', 'meltwater tarn', 'water', [
     slot('icequill', 40, L.meltwater), // poison/ice
     slot('langlet', 30, L.meltwater), // water: glacier-fed heads
-    slot('cindrime', 5, L.meltwater, { rarity: 'rare' }), // ice/fire, single stage: snowy springs
+    slot('frostcoal', 5, L.meltwater, { rarity: 'rare' }), // ice/fire, single stage: snowy springs
   ]),
   // --- Hot: Cinderfen (route 7) ---
   hab('cinderfen-hotmud', 'hot', 'hot mud and mud volcanoes', 'walk', [
@@ -234,7 +234,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
     slot('ruckspur', 25, L.cinderfen), // fire/fighting
     slot('tektibun', 20, L.cinderfen), // astra/fire
     slot('clodskip', 10, L.cinderfen), // terra: mud-volcano fields
-    slot('roastork', 5, L.cinderfen, { rarity: 'rare' }), // fire, single stage
+    slot('roastpip', 5, L.cinderfen, { rarity: 'rare' }), // fire, single stage
   ]),
   hab('cinderfen-springs', 'hot', 'hot springs', 'water', [
     slot('brewdash', 45, L.springs), // fire/water
@@ -251,7 +251,7 @@ export const TIDEWATER_HABITATS: readonly HabitatDef[] = [
       slot('oasthatch', 30, L.steamvents), // fire: lava tubes
       slot('tektibun', 25, L.steamvents), // astra/fire
       slot('ruckspur', 20, L.steamvents), // fire/fighting
-      slot('cindrime', 5, L.steamvents, { rarity: 'rare' }), // ice/fire, single stage: vents
+      slot('frostcoal', 5, L.steamvents, { rarity: 'rare' }), // ice/fire, single stage: vents
     ],
     true,
   ),

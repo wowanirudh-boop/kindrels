@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -381,5 +382,5 @@ const lithmurk = form({
 
 export default {
   provenance: provenance('content/families/lithgaze/brief.ts', 'P08', 1),
-  arts: [lithgaze, lithglyph, lithmurk],
+  arts: growingStages([lithgaze, lithglyph, lithmurk], ['lithwatch', 0, 1, 1, 0, 'm']),
 } satisfies FormArtModule;

@@ -18,7 +18,16 @@ export const FAMILY = defineFamily(
     family: {
       id: 'twillow',
       root: 'twillow',
-      forms: ['twillow', 'tundrillow', 'trancillow', 'twyrmillow', 'typhillow', 'terrillow', 'taupillow'],
+      forms: [
+        'twillow',
+        'twibough',
+        'tundrillow',
+        'trancillow',
+        'twyrmillow',
+        'typhillow',
+        'terrillow',
+        'taupillow',
+      ],
       homeRegion: 'iron-capital',
       branching: true,
     },
@@ -32,12 +41,12 @@ export const FAMILY = defineFamily(
         name: 'Twillow',
         types: ['air'],
         base: {
-          hp: 51,
-          atk: 47,
-          def: 45,
-          spa: 53,
-          spd: 52,
-          spe: 108,
+          hp: 49,
+          atk: 42,
+          def: 43,
+          spa: 51,
+          spd: 50,
+          spe: 105,
         },
         anatomy: ['beak', 'wings', 'legs'],
         captureResistance: 30,
@@ -131,7 +140,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'furrow-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -167,7 +176,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'arc-lance',
           },
           {
             level: 232,
@@ -225,7 +234,7 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'furrow-charge',
+          'bile-spit',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
@@ -234,7 +243,251 @@ export const FAMILY = defineFamily(
           'echo-burst',
           'fault-line',
           'gale-call',
-          'skyfall-strike',
+          'arc-lance',
+          'bracing-stance',
+          'hoard-guard',
+          'all-in-rush',
+          'jetstream-burst',
+          'zenith-plunge',
+          'cataclysm-breath',
+          'grand-clamour',
+          'core-eruption',
+          'jagged-ground',
+          'titan-press',
+        ],
+        teachable: [
+          'beam',
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'twibough',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'twibough',
+        index: 1118,
+        familyId: 'twillow',
+        stage: 2,
+        final: false,
+        name: 'Twibough',
+        types: ['air'],
+        base: {
+          hp: 62,
+          atk: 54,
+          def: 55,
+          spa: 66,
+          spd: 65,
+          spe: 134,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'twillow-family-grit',
+            name: 'Twillow Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'twillow-family-focus',
+            name: 'Twillow Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 9,
+            moveId: 'mud-fling',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 23,
+            moveId: 'swoop',
+          },
+          {
+            level: 29,
+            moveId: 'dust-spiral',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'scaleflare',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 113,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 127,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 142,
+            moveId: 'bedrock-pulse',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 175,
+            moveId: 'fault-line',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 232,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 253,
+            moveId: 'hoard-guard',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 322,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 347,
+            moveId: 'cataclysm-breath',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'core-eruption',
+          },
+          {
+            level: 430,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'dig-in',
+          'shoulder-bump',
+          'buffeting-wind',
+          'mud-fling',
+          'stare-down',
+          'whistling-wind',
+          'swoop',
+          'dust-spiral',
+          'hold-fast',
+          'scaleflare',
+          'gale-slice',
+          'favouring-wind',
+          'rolling-charge',
+          'bile-spit',
+          'steady-breath',
+          'vortex-lance',
+          'talon-dive',
+          'ancestral-blast',
+          'bedrock-pulse',
+          'echo-burst',
+          'fault-line',
+          'gale-call',
+          'arc-lance',
           'bracing-stance',
           'hoard-guard',
           'all-in-rush',
@@ -261,12 +514,12 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'tundrillow',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
           {
             to: 'trancillow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'weather',
@@ -276,7 +529,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'twyrmillow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'weather',
@@ -286,7 +539,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'typhillow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'expertise',
@@ -297,7 +550,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'terrillow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'habitat',
@@ -307,7 +560,7 @@ export const FAMILY = defineFamily(
           },
           {
             to: 'taupillow',
-            ep: 160,
+            ep: 450,
             conditions: [
               {
                 kind: 'habitat',
@@ -316,23 +569,23 @@ export const FAMILY = defineFamily(
             ],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution', 'wild'],
       },
       {
         id: 'tundrillow',
         index: 455,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Tundrillow',
         types: ['ice'],
         base: {
-          hp: 74,
-          atk: 69,
+          hp: 75,
+          atk: 64,
           def: 65,
-          spa: 85,
-          spd: 80,
-          spe: 143,
+          spa: 86,
+          spd: 81,
+          spe: 145,
         },
         anatomy: ['beak', 'wings', 'legs', 'tail'],
         captureResistance: 65,
@@ -390,7 +643,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 13,
-            moveId: 'shoulder-bump',
+            moveId: 'cinder-flick',
           },
           {
             level: 18,
@@ -474,11 +727,11 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'sand-call',
+            moveId: 'ancestral-blast',
           },
           {
             level: 298,
-            moveId: 'whiteout',
+            moveId: 'sand-call',
           },
           {
             level: 322,
@@ -511,7 +764,7 @@ export const FAMILY = defineFamily(
           'frost-nip',
           'stare-down',
           'pebble-shot',
-          'shoulder-bump',
+          'cinder-flick',
           'rime-dart',
           'geode-glint',
           'glacier-glide',
@@ -532,8 +785,8 @@ export const FAMILY = defineFamily(
           'crystal-ward',
           'gale-call',
           'bracing-stance',
+          'ancestral-blast',
           'sand-call',
-          'whiteout',
           'glacier-drop',
           'grand-clamour',
           'jetstream-burst',
@@ -561,17 +814,17 @@ export const FAMILY = defineFamily(
         id: 'trancillow',
         index: 456,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Trancillow',
         types: ['psychic'],
         base: {
-          hp: 73,
-          atk: 68,
+          hp: 74,
+          atk: 63,
           def: 64,
-          spa: 93,
-          spd: 76,
-          spe: 142,
+          spa: 94,
+          spd: 77,
+          spe: 144,
         },
         anatomy: ['beak', 'wings', 'floating'],
         captureResistance: 65,
@@ -701,7 +954,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'telekinetic-slam',
+            moveId: 'ancestral-blast',
           },
           {
             level: 232,
@@ -768,7 +1021,7 @@ export const FAMILY = defineFamily(
           'vortex-lance',
           'fault-line',
           'clear-mind',
-          'telekinetic-slam',
+          'ancestral-blast',
           'bracing-stance',
           'skyfall-strike',
           'all-in-rush',
@@ -799,17 +1052,17 @@ export const FAMILY = defineFamily(
         id: 'twyrmillow',
         index: 457,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Twyrmillow',
         types: ['dragon', 'psychic'],
         base: {
-          hp: 71,
-          atk: 85,
-          def: 63,
-          spa: 86,
-          spd: 73,
-          spe: 138,
+          hp: 74,
+          atk: 65,
+          def: 66,
+          spa: 89,
+          spd: 76,
+          spe: 146,
         },
         anatomy: ['beak', 'wings', 'legs', 'tail', 'horns'],
         captureResistance: 65,
@@ -951,7 +1204,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 275,
-            moveId: 'telekinetic-slam',
+            moveId: 'arc-lance',
           },
           {
             level: 298,
@@ -1009,7 +1262,7 @@ export const FAMILY = defineFamily(
           'clear-mind',
           'skyrend-dive',
           'gale-call',
-          'telekinetic-slam',
+          'arc-lance',
           'grand-clamour',
           'cataclysm-breath',
           'core-eruption',
@@ -1039,17 +1292,17 @@ export const FAMILY = defineFamily(
         id: 'typhillow',
         index: 458,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Typhillow',
         types: ['air'],
         base: {
-          hp: 81,
-          atk: 67,
+          hp: 82,
+          atk: 63,
           def: 64,
-          spa: 79,
+          spa: 80,
           spd: 75,
-          spe: 150,
+          spe: 152,
         },
         anatomy: ['beak', 'wings', 'floating'],
         captureResistance: 65,
@@ -1143,7 +1396,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 77,
-            moveId: 'kinetic-shove',
+            moveId: 'bile-spit',
           },
           {
             level: 88,
@@ -1179,7 +1432,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'skyfall-strike',
+            moveId: 'arc-lance',
           },
           {
             level: 232,
@@ -1237,7 +1490,7 @@ export const FAMILY = defineFamily(
           'gale-slice',
           'favouring-wind',
           'rolling-charge',
-          'kinetic-shove',
+          'bile-spit',
           'steady-breath',
           'vortex-lance',
           'talon-dive',
@@ -1246,7 +1499,7 @@ export const FAMILY = defineFamily(
           'mind-spike',
           'mindfield-weave',
           'gale-call',
-          'skyfall-strike',
+          'arc-lance',
           'bracing-stance',
           'skyrend-dive',
           'all-in-rush',
@@ -1276,7 +1529,7 @@ export const FAMILY = defineFamily(
         id: 'terrillow',
         index: 459,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Terrillow',
         types: ['rock', 'terra'],
@@ -1503,17 +1756,17 @@ export const FAMILY = defineFamily(
         id: 'taupillow',
         index: 460,
         familyId: 'twillow',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Taupillow',
         types: ['dark', 'terra'],
         base: {
-          hp: 71,
-          atk: 88,
-          def: 67,
-          spa: 74,
-          spd: 73,
-          spe: 143,
+          hp: 72,
+          atk: 89,
+          def: 68,
+          spa: 67,
+          spd: 74,
+          spe: 146,
         },
         anatomy: ['beak', 'wings', 'legs', 'claws'],
         captureResistance: 65,
@@ -1623,7 +1876,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 127,
-            moveId: 'crag-crash',
+            moveId: 'fault-line',
           },
           {
             level: 142,
@@ -1705,7 +1958,7 @@ export const FAMILY = defineFamily(
           'quicksand-trap',
           'crushing-hug',
           'bedrock-pulse',
-          'crag-crash',
+          'fault-line',
           'ambush-maul',
           'umbral-wave',
           'favouring-wind',
@@ -1743,6 +1996,17 @@ export const FAMILY = defineFamily(
     habitats: [
       {
         formId: 'twillow',
+        habitats: [
+          'Iron Capital chimney stacks',
+          'Sky Shelf cliff faces',
+          'Fjord Isles ice ledges',
+          'Starwell observatory lofts',
+        ],
+        climates: ['cold'],
+        underground: false,
+      },
+      {
+        formId: 'twibough',
         habitats: [
           'Iron Capital chimney stacks',
           'Sky Shelf cliff faces',
@@ -1826,6 +2090,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   twillow:
     'A smokestack swift fledgling of the Iron Capital that nests in chimney pots and grows six ways depending on where it is raised: on ice, in a quiet loft, beside an old wyvern weather vane, in a storm, on a cliff or down a burrow.',
+  twibough: 'A developing crest and the emerging markings of Tundrillow.',
   tundrillow:
     'Perches upright in frosted pale plumage. Chimney sweeps leave one flue of every stack uncapped; the Twillow that nest there are said to carry the soot away.',
   trancillow:

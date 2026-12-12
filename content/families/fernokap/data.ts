@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'fernokap',
       root: 'fernokap',
-      forms: ['fernokap', 'fernspire'],
+      forms: ['fernokap', 'fernstride', 'fernspire'],
       homeRegion: 'canopy',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Fernokap',
         types: ['grass'],
         base: {
-          hp: 54,
-          atk: 72,
-          def: 51,
-          spa: 54,
-          spd: 70,
-          spe: 54,
+          hp: 53,
+          atk: 71,
+          def: 49,
+          spa: 48,
+          spd: 67,
+          spe: 52,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
         captureResistance: 30,
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -217,9 +217,253 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'glimmer',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
+          'quick-step',
+          'halo-strike',
+          'drowsy-pollen',
+          'rolling-charge',
+          'furrow-charge',
+          'steady-breath',
+          'gleam-lance',
+          'timber-fall',
+          'canopy-beam',
+          'silver-mist',
+          'crushing-hug',
+          'fault-line',
+          'echo-burst',
+          'wildwood-rite',
+          'verdant-siphon',
+          'radiant-rush',
+          'all-in-rush',
+          'jagged-ground',
+          'ironbark-ram',
+          'forest-fury',
+          'titan-press',
+          'daystar-smite',
+          'bracing-stance',
+          'tectonic-crush',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+        ],
+        evolutions: [
+          {
+            to: 'fernstride',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'fernstride',
+        index: 1232,
+        familyId: 'fernokap',
+        stage: 2,
+        final: false,
+        name: 'Fernstep',
+        types: ['grass'],
+        base: {
+          hp: 67,
+          atk: 91,
+          def: 63,
+          spa: 61,
+          spd: 86,
+          spe: 67,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'fernokap-family-grit',
+            name: 'Fernokap Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'fernokap-family-focus',
+            name: 'Fernokap Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'grass',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 1,
+            moveId: 'dig-in',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'sticky-sap',
+          },
+          {
+            level: 9,
+            moveId: 'glimmer',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'clod-hurl',
+          },
+          {
+            level: 23,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 50,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'furrow-charge',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 100,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 113,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 127,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'fault-line',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 212,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 232,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'jagged-ground',
+          },
+          {
+            level: 298,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 322,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'tectonic-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'thorn-flick',
+          'dig-in',
+          'shoulder-bump',
+          'sticky-sap',
+          'glimmer',
+          'stare-down',
+          'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'halo-strike',
           'drowsy-pollen',
@@ -261,27 +505,27 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'fernspire',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'fernspire',
         index: 836,
         familyId: 'fernokap',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Fernspire',
         types: ['grass', 'normal'],
         base: {
-          hp: 82,
-          atk: 104,
-          def: 73,
-          spa: 78,
-          spd: 100,
-          spe: 78,
+          hp: 83,
+          atk: 106,
+          def: 74,
+          spa: 72,
+          spd: 101,
+          spe: 79,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
         captureResistance: 65,
@@ -514,6 +758,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'fernstride',
+        habitats: ['fern understorey', 'canopy edges'],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
         formId: 'fernspire',
         habitats: ['fern understorey', 'canopy edges'],
         climates: ['forest'],
@@ -527,6 +777,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   fernokap:
     'A shy canopy browser, part okapi and part giraffe, whose ossicones bud into fern fiddleheads and then unfurl into a crown of fronds.',
+  fernstride: 'A developing crest and the emerging markings of Fernspire.',
   fernspire:
     'Very tall giraffe neck and long forelegs with a steep back. They say a Fernspire crown unrolls one frond for every year it has browsed the canopy.',
 };

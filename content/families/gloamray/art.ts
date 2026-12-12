@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -321,5 +322,5 @@ const gloamtide = form({
 
 export default {
   provenance: provenance('content/families/gloamray/brief.ts', 'P05', 1),
-  arts: [gloamray, gloamtide],
+  arts: growingStages([gloamray, gloamtide], ['gloamfin', 0, 1, 0, 22, 'm']),
 } satisfies FormArtModule;

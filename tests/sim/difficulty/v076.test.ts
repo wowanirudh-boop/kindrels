@@ -245,6 +245,35 @@ describe('more powerful moves (trained ahead)', () => {
     expect(trainedAheadKit(base, form, level, 0, CONTENT.moves)).toEqual(base);
   });
 
+  it('keeps a matching attack through Hard and Master upgrades', () => {
+    const barbwig = CONTENT.forms.get('barbwig' as FormId);
+    if (!barbwig) throw new Error('no Barbwig form');
+    const mandible = 'mandible-nip' as MoveId;
+    const shoulder = 'shoulder-bump' as MoveId;
+    const guard = 'hold-fast' as MoveId;
+    const echo = 'echo-burst' as MoveId;
+    const clamour = 'grand-clamour' as MoveId;
+    const hug = 'crushing-hug' as MoveId;
+    const form = {
+      ...barbwig,
+      learnset: [
+        { level: 142, moveId: echo },
+        { level: 158, moveId: clamour },
+      ],
+    };
+
+    expect(trainedAheadKit([mandible, guard], form, 128, trainedAheadMoves('hard'), CONTENT.moves)).toEqual([
+      mandible,
+      guard,
+    ]);
+    expect(
+      trainedAheadKit([mandible, shoulder, guard], form, 128, trainedAheadMoves('master'), CONTENT.moves),
+    ).toEqual([clamour, shoulder, guard]);
+
+    const physicalUpgrade = { ...form, learnset: [{ level: 142, moveId: hug }] };
+    expect(trainedAheadKit([mandible, guard], physicalUpgrade, 128, 1, CONTENT.moves)).toEqual([hug, guard]);
+  });
+
   it('visibly strengthens moves on Hard and more on Master (every region trainer at its k)', () => {
     // Before v0.76 (integ-w38): Hard changed moves for 11 of 708 trainers and Master 55, with the
     // members' best attack 1.0006× and 1.0009× Normal's.

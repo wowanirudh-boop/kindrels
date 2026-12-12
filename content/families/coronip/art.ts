@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'coronip';
@@ -304,5 +305,5 @@ const coronarch = form({
 
 export default {
   provenance: provenance('content/families/coronip/brief.ts', 'P02', 1),
-  arts: [coronip, coronarch],
+  arts: growingStages([coronip, coronarch], ['corosprig', 0, 0.9268, -3, -1, 'm']),
 } satisfies FormArtModule;

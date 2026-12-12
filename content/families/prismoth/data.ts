@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'prismoth',
-      root: 'prismoth',
-      forms: ['prismoth'],
+      root: 'prismite',
+      forms: ['prismite', 'glasswing', 'prismoth'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
     forms: [
       {
-        id: 'prismoth',
-        index: 273,
+        id: 'prismite',
+        index: 1029,
         familyId: 'prismoth',
         stage: 1,
-        final: true,
-        name: 'Prismoth',
+        final: false,
+        name: 'Chromamote',
         types: ['psychic', 'light'],
         base: {
-          hp: 94,
-          atk: 90,
-          def: 78,
-          spa: 170,
-          spd: 88,
-          spe: 100,
+          hp: 57,
+          atk: 47,
+          def: 48,
+          spa: 92,
+          spd: 54,
+          spe: 60,
         },
         anatomy: ['wings', 'floating', 'legs'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['mindweaver', 'flamekeeper', 'arcanist'],
         talentExtras: [
           {
             id: 'prismoth-family-grit',
-            name: 'Prismoth Grit',
+            name: 'Chromamote Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'prismoth-family-focus',
-            name: 'Prismoth Focus',
+            name: 'Chromamote Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,495 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'read-intent',
+          },
+          {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 50,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 88,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 175,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'buffeting-wind',
+          'mind-prod',
+          'shoulder-bump',
+          'dim-thoughts',
+          'breeze-cut',
+          'prism-dart',
+          'quick-step',
+          'read-intent',
+          'gravity-tug',
+          'thought-lance',
+          'calm-focus',
+          'rolling-charge',
+          'gale-slice',
+          'radiant-mend',
+          'gleam-lance',
+          'echo-burst',
+          'dawn-ray',
+          'nebula-ray',
+          'mindfield-weave',
+          'mind-spike',
+          'bolide-crash',
+          'clear-mind',
+          'bracing-stance',
+          'pulsar-burst',
+          'radiant-rush',
+          'lumen-ward',
+          'grand-clamour',
+          'mind-tempest',
+          'jetstream-burst',
+          'neural-tide',
+          'daystar-smite',
+          'nova-collapse',
+          'zenith-radiance',
+        ],
+        teachable: [
+          'beam',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'glasswing',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'glasswing',
+        index: 1030,
+        familyId: 'prismoth',
+        stage: 2,
+        final: false,
+        name: 'Dazzlewing',
+        types: ['psychic', 'light'],
+        base: {
+          hp: 75,
+          atk: 62,
+          def: 63,
+          spa: 121,
+          spd: 71,
+          spe: 80,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'flamekeeper', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'prismoth-family-grit',
+            name: 'Chromamote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'prismoth-family-focus',
+            name: 'Chromamote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 13,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'read-intent',
+          },
+          {
+            level: 35,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 42,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 50,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 88,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 100,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 142,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 158,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 175,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 400,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'buffeting-wind',
+          'mind-prod',
+          'shoulder-bump',
+          'dim-thoughts',
+          'breeze-cut',
+          'prism-dart',
+          'quick-step',
+          'read-intent',
+          'gravity-tug',
+          'thought-lance',
+          'calm-focus',
+          'rolling-charge',
+          'gale-slice',
+          'radiant-mend',
+          'gleam-lance',
+          'echo-burst',
+          'dawn-ray',
+          'nebula-ray',
+          'mindfield-weave',
+          'mind-spike',
+          'bolide-crash',
+          'clear-mind',
+          'bracing-stance',
+          'pulsar-burst',
+          'radiant-rush',
+          'lumen-ward',
+          'grand-clamour',
+          'mind-tempest',
+          'jetstream-burst',
+          'neural-tide',
+          'daystar-smite',
+          'nova-collapse',
+          'zenith-radiance',
+        ],
+        teachable: [
+          'beam',
+          'charge',
+          'contact',
+          'guard',
+          'heal',
+          'interrupt',
+          'powder',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'prismoth',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'prismoth',
+        index: 273,
+        familyId: 'prismoth',
+        stage: 3,
+        final: true,
+        name: 'Prismoth',
+        types: ['psychic', 'light'],
+        base: {
+          hp: 98,
+          atk: 80,
+          def: 82,
+          spa: 164,
+          spd: 92,
+          spe: 104,
+        },
+        anatomy: ['wings', 'floating', 'legs'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['mindweaver', 'flamekeeper', 'arcanist'],
+        talentExtras: [
+          {
+            id: 'prismoth-family-grit',
+            name: 'Chromamote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'prismoth-family-focus',
+            name: 'Chromamote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -257,11 +746,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'prismite',
+        habitats: ['the Halo Spire', 'high cold islands above the cloud line'],
+        climates: ['cold'],
+        underground: false,
+      },
+      {
+        formId: 'glasswing',
+        habitats: ['the Halo Spire', 'high cold islands above the cloud line'],
+        climates: ['cold'],
+        underground: false,
+      },
       {
         formId: 'prismoth',
         habitats: ['the Halo Spire', 'high cold islands above the cloud line'],
@@ -274,6 +775,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  prismoth:
+  prismite:
     'The legendary of the Halo Spire: a great pale moth whose forewings carry concentric ring eyespots and whose hindwing tails end in radial points of light; a single halo ring hangs over its head.',
+  glasswing: 'A developing crest and the emerging markings of Prismoth.',
+  prismoth:
+    'Single form: a hovering moth with spread eyespot forewings, star-tailed hindwings, a cream ruff and a halo ring. When a ring appears around the sun over the Sky Shelf, islanders say Prismoth has opened its wings above the Halo Spire.',
 };

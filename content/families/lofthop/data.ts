@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'lofthop',
       root: 'lofthop',
-      forms: ['lofthop', 'driftloft'],
+      forms: ['lofthop', 'loftbound', 'driftloft'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
@@ -32,11 +32,11 @@ export const FAMILY = defineFamily(
         name: 'Lofthop',
         types: ['normal'],
         base: {
-          hp: 83,
-          atk: 55,
-          def: 55,
-          spa: 47,
-          spd: 47,
+          hp: 82,
+          atk: 54,
+          def: 54,
+          spa: 45,
+          spd: 46,
           spe: 59,
         },
         anatomy: ['legs', 'tail', 'jaws'],
@@ -249,26 +249,259 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [
           {
-            to: 'driftloft',
-            ep: 160,
+            to: 'loftbound',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'loftbound',
+        index: 1235,
+        familyId: 'lofthop',
+        stage: 2,
+        final: false,
+        name: 'Loftbound',
+        types: ['normal'],
+        base: {
+          hp: 104,
+          atk: 68,
+          def: 68,
+          spa: 56,
+          spd: 57,
+          spe: 73,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'lofthop-family-grit',
+            name: 'Lofthop Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'lofthop-family-focus',
+            name: 'Lofthop Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 5,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 18,
+            moveId: 'quick-step',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 42,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 142,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 158,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 400,
+            moveId: 'sand-call',
+          },
+          {
+            level: 430,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'stare-down',
+          'pebble-shot',
+          'breeze-cut',
+          'snap-jab',
+          'quick-step',
+          'hold-fast',
+          'geode-glint',
+          'rubble-toss',
+          'sweep-kick',
+          'steady-breath',
+          'rolling-charge',
+          'gale-slice',
+          'boulder-roll',
+          'favouring-wind',
+          'crushing-hug',
+          'echo-burst',
+          'crag-crash',
+          'crystal-ray',
+          'guard-breaker',
+          'iron-stance',
+          'bracing-stance',
+          'all-in-rush',
+          'gale-call',
+          'monolith-drop',
+          'mountain-breaker',
+          'grand-clamour',
+          'titan-press',
+          'jetstream-burst',
+          'landslip-barrage',
+          'sand-call',
+          'vanguard-smash',
+          'zenith-plunge',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'driftloft',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'driftloft',
         index: 848,
         familyId: 'lofthop',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Driftloft',
         types: ['normal', 'air'],
         base: {
-          hp: 117,
+          hp: 118,
           atk: 78,
           def: 78,
-          spa: 67,
+          spa: 66,
           spd: 67,
           spe: 99,
         },
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'loftbound',
+        habitats: ['windy cliff shelves', 'high grass terraces'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'driftloft',
         habitats: ['windy cliff shelves', 'high grass terraces'],
         climates: ['plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   lofthop:
     'A cliff-top jerboa whose enormous ears work as wind sails; grown, it glides between shelves on skin flaps.',
+  loftbound: 'A developing crest and the emerging markings of Driftloft.',
   driftloft:
     'Leans into the wind with arms spread. Shelf herders read the wind by which way the Lofthops turn their ears.',
 };

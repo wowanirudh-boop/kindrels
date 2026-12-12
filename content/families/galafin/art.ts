@@ -1,4 +1,5 @@
 import type { FormArtModule, MarkingSpec } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -213,5 +214,5 @@ const galacomet = form({
 
 export default {
   provenance: provenance('content/families/galafin/brief.ts', 'P05', 1),
-  arts: [galafin, galacomet],
+  arts: growingStages([galafin, galacomet], ['galatail', 0, 0.9942, 7, 3, 'm']),
 } satisfies FormArtModule;

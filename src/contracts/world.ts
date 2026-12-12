@@ -85,6 +85,8 @@ export interface AreaMeta {
 export interface HabitatSlot {
   formId: FormId;
   weight: number;
+  /** Fixed share of eligible encounters out of 1,000. Ordinary slots share the rest by weight. */
+  chancePerMille?: number;
   relLevel: RelLevel;
   periods?: Period[];
   weather?: FieldWeather[];

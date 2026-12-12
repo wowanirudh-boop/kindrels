@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -420,5 +421,5 @@ const ruckpetal = form({
 
 export default {
   provenance: provenance('content/families/ruckspur/brief.ts', 'P12', 1),
-  arts: [ruckspur, ruckblaze, ruckpetal],
+  arts: growingStages([ruckspur, ruckblaze, ruckpetal], ['rucktalon', 0, 1, 0, -1, 'm']),
 } satisfies FormArtModule;

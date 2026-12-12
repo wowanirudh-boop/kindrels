@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, claws, form, lf, motion, pa, pc, provenance, px, rr, sub, tube } from '../../art/plans/kit';
 
 const family = 'obsipede';
@@ -166,5 +167,5 @@ const obsipede = form({
 
 export default {
   provenance: provenance('content/families/obsipede/brief.ts', 'P10', 1),
-  arts: [obsipede],
+  arts: growingStages([obsipede], ['glasspede', 0, 1, 4, 0, 'm'], ['obsichip', 0, 1, 4, -8, 'xs']),
 } satisfies FormArtModule;

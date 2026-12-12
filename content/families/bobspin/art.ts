@@ -1,4 +1,5 @@
 import type { FormArtModule, PaletteSlot, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, claws, el, form, lf, lw, motion, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'bobspin';
@@ -283,5 +284,5 @@ const bobwhirl = beetle({
 
 export default {
   provenance: provenance('content/families/bobspin/brief.ts', 'T23d', 2),
-  arts: [bobspin, bobwhirl],
+  arts: growingStages([bobspin, bobwhirl], ['bobtwist', 16, 1, -6, 1, 's']),
 } satisfies FormArtModule;

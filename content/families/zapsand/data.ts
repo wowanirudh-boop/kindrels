@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'zapsand',
       root: 'zapsand',
-      forms: ['zapsand', 'glasstorm'],
+      forms: ['zapsand', 'zapdune', 'glasstorm'],
       homeRegion: 'starwell',
       branching: false,
     },
@@ -32,17 +32,17 @@ export const FAMILY = defineFamily(
         name: 'Zapsand',
         types: ['rock', 'electric'],
         base: {
-          hp: 62,
-          atk: 74,
-          def: 83,
-          spa: 51,
-          spd: 43,
-          spe: 47,
+          hp: 60,
+          atk: 71,
+          def: 81,
+          spa: 41,
+          spd: 42,
+          spe: 45,
         },
         anatomy: ['legs', 'jaws', 'tail', 'claws'],
         captureResistance: 30,
         xpYield: 0.8,
-        talentPaths: ['stormcaller', 'stoneguard', 'arcanist'],
+        talentPaths: ['stormcaller', 'stoneguard', 'bruiser'],
         talentExtras: [
           {
             id: 'zapsand-family-static-sand',
@@ -251,33 +251,266 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
         evolutions: [
           {
-            to: 'glasstorm',
-            ep: 160,
+            to: 'zapdune',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'zapdune',
+        index: 1229,
+        familyId: 'zapsand',
+        stage: 2,
+        final: false,
+        name: 'Zapdune',
+        types: ['rock', 'electric'],
+        base: {
+          hp: 79,
+          atk: 88,
+          def: 107,
+          spa: 53,
+          spd: 54,
+          spe: 59,
+        },
+        anatomy: ['legs', 'jaws', 'tail', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stoneguard', 'stormcaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'zapsand-family-grit',
+            name: 'Zapsand Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'zapsand-family-focus',
+            name: 'Zapsand Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'kindle',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 13,
+            moveId: 'granite-set',
+          },
+          {
+            level: 18,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 50,
+            moveId: 'numbing-pulse',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'storm-call',
+          },
+          {
+            level: 158,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 175,
+            moveId: 'furnace-breath',
+          },
+          {
+            level: 193,
+            moveId: 'charged-field',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'surge-ram',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 347,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 373,
+            moveId: 'tempest-arc',
+          },
+          {
+            level: 400,
+            moveId: 'sand-call',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'overload-crash',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'kindle',
+          'static-nip',
+          'stare-down',
+          'cinder-flick',
+          'granite-set',
+          'jolt-dash',
+          'quick-step',
+          'geode-glint',
+          'cheap-shot',
+          'rubble-toss',
+          'numbing-pulse',
+          'rolling-charge',
+          'gloom-pulse',
+          'boulder-roll',
+          'shard-scatter',
+          'crushing-hug',
+          'arc-lance',
+          'ambush-maul',
+          'storm-call',
+          'crag-crash',
+          'furnace-breath',
+          'charged-field',
+          'all-in-rush',
+          'monolith-drop',
+          'dark-scheme',
+          'surge-ram',
+          'grand-clamour',
+          'landslip-barrage',
+          'grim-reckoning',
+          'tempest-arc',
+          'sand-call',
+          'titan-press',
+          'overload-crash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'sound', 'terrain', 'weather'],
+        evolutions: [
+          {
+            to: 'glasstorm',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'glasstorm',
         index: 830,
         familyId: 'zapsand',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Glasstorm',
         types: ['rock', 'electric'],
         base: {
-          hp: 90,
-          atk: 101,
-          def: 120,
-          spa: 79,
-          spd: 62,
-          spe: 68,
+          hp: 93,
+          atk: 104,
+          def: 126,
+          spa: 63,
+          spd: 64,
+          spe: 70,
         },
         anatomy: ['legs', 'jaws', 'tail', 'claws'],
         captureResistance: 65,
         xpYield: 1.25,
-        talentPaths: ['stormcaller', 'stoneguard', 'arcanist'],
+        talentPaths: ['stormcaller', 'stoneguard', 'bruiser'],
         talentExtras: [
           {
             id: 'zapsand-family-static-sand',
@@ -496,6 +729,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'zapdune',
+        habitats: ['the salt lake', 'storm flats'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'glasstorm',
         habitats: ['the salt lake', 'storm flats'],
         climates: ['plains'],
@@ -509,6 +748,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   zapsand:
     'A sandstone lizard born where lightning struck the salt flats and froze into glass along its back; it grows into a massive four-legged stone beast carrying a whole branching storm of glass.',
+  zapdune: 'A developing crest and the emerging markings of Glasstorm.',
   glasstorm:
     'Rears up into a massive high-shouldered stone ape-lizard on short hind legs and long knuckle-walking arms, its tail on the ground (a hunched knuckle stance, not the upright boxing pose of the pangolin boxer). After a storm on the salt lake, the flats are dotted with new Zapsand, each where a bolt came down.',
 };

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -355,5 +356,5 @@ const gelivolt = form({
 
 export default {
   provenance: provenance('content/families/gelmoth/brief.ts', 'P05', 1),
-  arts: [gelmoth, gelivolt],
+  arts: growingStages([gelmoth, gelivolt], ['gelsilk', 4, 0.9858, 7, 15, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -420,5 +421,5 @@ const xylodrake = form({
 
 export default {
   provenance: provenance('content/families/xylonip/brief.ts', 'p16', 2),
-  arts: [xylonip, xylostag, xylodrake],
+  arts: growingStages([xylonip, xylostag, xylodrake], ['xylobite', 1, 1, -2, 0, 'm']),
 } satisfies FormArtModule;

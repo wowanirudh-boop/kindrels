@@ -156,13 +156,16 @@ const pyramidMaster = trainer({
   // Three (GDD v0.72, hall 2): the slowing wall, a dragon that roars, and the sweeper.
   team: [
     m('marblenip', { moves: ['shard-scatter', 'crag-crash', 'granite-set', 'steady-breath'] }),
-    m('moxidart', { difficulties: EASY }),
+    m('moxidart', { difficulties: EASY, offset: -140 }),
     m('oldbrowse', { difficulties: HM }),
-    m('threnwhelp', { moves: ['steady-breath', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'] }),
+    m('threnwhelp', {
+      offset: -140,
+      moves: ['steady-breath', 'ancestral-blast', 'soul-siphon', 'wisp-bolt'],
+    }),
     m('mossnip', { difficulties: HM }),
-    m('jaspling', { form: 'jaspling', difficulties: HM }),
+    m('jaspling', { form: 'jasprout', difficulties: HM }),
     m('nacrab', { difficulties: HM }),
-    m('tuskpup', { form: 'tuskpup', difficulties: MO }),
+    m('tuskpup', { form: 'tuskruff', difficulties: MO }),
     m('outcrag', { difficulties: MO }),
   ],
   plan: {
@@ -265,7 +268,7 @@ const highboughMaster = trainer({
   // Speed control: Following Wind from the lead, paralysis and priority, so her storm always
   // moves first. Terra ignores Electric; Recover cures paralysis; the wind lasts four turns.
   team: [
-    m('micaflit', { moves: ['favouring-wind', 'gale-slice', 'crystal-ray', 'shard-scatter'] }),
+    m('micaflit', { moves: ['favouring-wind', 'swoop', 'crystal-ray', 'shard-scatter'] }),
     m('thrumbit', { moves: ['numbing-pulse', 'jolt-dash', 'arc-lance', 'husk-breaker'] }),
     m('riftspin', { moves: ['jolt-dash', 'numbing-pulse', 'arc-lance', 'crystal-ray'] }),
     m('noctkit', { difficulties: EASY }),
@@ -273,7 +276,7 @@ const highboughMaster = trainer({
     m('tinsbill'),
     m('mesmit', { moves: ['arc-lance', 'mind-spike', 'calm-focus', 'dawn-ray'] }),
     m('cirrip', { difficulties: MO }),
-    m('tanglewisp', { form: 'tanglewisp', difficulties: MO }),
+    m('tanglewisp', { form: 'tangleflare', difficulties: MO }),
   ],
   plan: {
     archetype: 'speedControl',
@@ -339,7 +342,12 @@ const highboughJuniors = [
     story: 345,
     cls: 'naturalist',
     ai: 'adaptive',
-    team: [m('noctkit', { moves: ['jolt-dash', 'arc-lance', 'gloom-pulse', 'crushing-hug'] }), m('riftspin')],
+    team: [
+      m('noctkit', { moves: ['jolt-dash', 'arc-lance', 'gloom-pulse', 'crushing-hug'] }),
+      m('riftspin'),
+      m('thrumbit', { difficulties: ['hard'] }),
+      m('tanglewisp', { difficulties: ['hard'] }),
+    ],
     plan: { archetype: 'speedControl', keyMoves: [mv('jolt-dash')], counter: 'Priority strikes first.' },
     intro: 'I count the seconds between flash and boom. Shall we count yours?',
     after: 'Fast Kindrels move first. Count speed, not just power.',
@@ -362,12 +370,12 @@ const reefmouthMaster = trainer({
   // (Recover, Clearwater Drops), switch the sleeper out, and hit between her guards.
   team: [
     m('icequill', { moves: ['hold-fast', 'blight-pulse', 'frost-lance', 'frost-armour'] }),
-    m('mizzlet', { moves: ['drowsy-pollen', 'deluge-beam', 'gale-slice', 'crushing-hug'] }),
+    m('mizzlet', { moves: ['drowsy-pollen', 'deluge-beam', 'current-ram', 'breaker-slam'] }),
     m('mortwig', { moves: ['goad', 'ambush-maul', 'drone-wave', 'gloom-pulse'] }),
     m('nettlepuff', { difficulties: EASY }),
     m('maltap', { difficulties: HM }),
     m('eeriefoal', { moves: ['steady-breath', 'soul-siphon', 'wraith-raid', 'lingering-dread'] }),
-    m('chasmole', { form: 'chasmseer', moves: ['steady-breath', 'mind-spike', 'umbral-wave', 'calm-focus'] }),
+    m('chasmole', { form: 'chasmdig', moves: ['steady-breath', 'mind-spike', 'umbral-wave', 'calm-focus'] }),
     m('cowlwhip', { difficulties: MO }),
     m('muckdrift', { difficulties: MO }),
   ],
@@ -396,7 +404,7 @@ const reefmouthJuniors = [
     ai: 'disruptor',
     team: [
       m('maltap'),
-      m('newtflick', { moves: ['deluge-beam', 'wraith-raid', 'fade-out', 'lingering-dread'] }),
+      m('newtflick', { moves: ['deluge-beam', 'wisp-bolt', 'fade-out', 'lingering-dread'] }),
     ],
     plan: { archetype: 'stall', keyMoves: [mv('fade-out')], counter: 'Never hit into a guard twice.' },
     intro: 'Quiet now. The tide is listening, and my Kindrels guard while it does.',
@@ -488,7 +496,7 @@ const sinkwardJuniors = [
     cls: 'warden',
     ai: 'defensive',
     team: [
-      m('onyxcoil', { moves: ['shard-scatter', 'crystal-ray', 'bedrock-pulse', 'steady-breath'] }),
+      m('onyxcoil', { moves: ['shard-scatter', 'crystal-ray', 'crag-crash', 'steady-breath'] }),
       m('loamsnout', { form: 'loamhulk' }),
     ],
     plan: {

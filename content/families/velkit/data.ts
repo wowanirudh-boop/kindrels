@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['dark'],
         base: {
           hp: 42,
-          atk: 79,
+          atk: 81,
           def: 46,
-          spa: 43,
+          spa: 41,
           spd: 43,
           spe: 52,
         },
@@ -119,7 +119,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 58,
@@ -127,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -222,9 +222,9 @@ export const FAMILY = defineFamily(
           'bile-spit',
           'hold-fast',
           'inner-force',
-          'gloom-pulse',
-          'goad',
           'rolling-charge',
+          'goad',
+          'gloom-pulse',
           'rising-knee',
           'miasma-wave',
           'ambush-maul',
@@ -266,11 +266,11 @@ export const FAMILY = defineFamily(
         types: ['dark'],
         base: {
           hp: 59,
-          atk: 110,
+          atk: 112,
           def: 63,
-          spa: 61,
+          spa: 58,
           spd: 60,
-          spe: 72,
+          spe: 73,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 50,
@@ -352,7 +352,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 58,
@@ -360,7 +360,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -455,9 +455,9 @@ export const FAMILY = defineFamily(
           'bile-spit',
           'hold-fast',
           'inner-force',
-          'gloom-pulse',
-          'goad',
           'rolling-charge',
+          'goad',
+          'gloom-pulse',
           'rising-knee',
           'miasma-wave',
           'ambush-maul',
@@ -499,11 +499,11 @@ export const FAMILY = defineFamily(
         types: ['dark'],
         base: {
           hp: 73,
-          atk: 135,
+          atk: 137,
           def: 78,
-          spa: 75,
+          spa: 72,
           spd: 75,
-          spe: 89,
+          spe: 90,
         },
         anatomy: ['legs', 'tail', 'jaws', 'claws'],
         captureResistance: 65,
@@ -585,7 +585,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 50,
-            moveId: 'gloom-pulse',
+            moveId: 'rolling-charge',
           },
           {
             level: 58,
@@ -593,7 +593,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'gloom-pulse',
           },
           {
             level: 77,
@@ -688,9 +688,9 @@ export const FAMILY = defineFamily(
           'bile-spit',
           'hold-fast',
           'inner-force',
-          'gloom-pulse',
-          'goad',
           'rolling-charge',
+          'goad',
+          'gloom-pulse',
           'rising-knee',
           'miasma-wave',
           'ambush-maul',

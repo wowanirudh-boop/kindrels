@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   el,
   form,
@@ -182,5 +183,5 @@ const tombcarp = form({
 
 export default {
   provenance: provenance('content/families/tombcarp/brief.ts', 'art2-d', 1),
-  arts: [tombcarp],
+  arts: growingStages([tombcarp], ['cryptfin', 0, 1, 4, 30, 'm'], ['tombfry', 4, 1, 4, 30, 'xs']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, form, hemBand, lf, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'halnip';
@@ -315,5 +316,5 @@ const halkeep = form({
 
 export default {
   provenance: provenance('content/families/halnip/brief.ts', 'P06', 1),
-  arts: [halnip, halkeep],
+  arts: growingStages([halnip, halkeep], ['halclaw', 14, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

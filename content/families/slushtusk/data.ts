@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'slushtusk',
-      root: 'slushtusk',
-      forms: ['slushtusk'],
+      root: 'slushcalf',
+      forms: ['slushcalf', 'snowtusk', 'slushtusk'],
       homeRegion: 'iron-capital',
       branching: false,
     },
     forms: [
       {
-        id: 'slushtusk',
-        index: 326,
+        id: 'slushcalf',
+        index: 1057,
         familyId: 'slushtusk',
         stage: 1,
-        final: true,
-        name: 'Slushtusk',
+        final: false,
+        name: 'Slushcalf',
         types: ['ice', 'water'],
         base: {
-          hp: 128,
-          atk: 119,
-          def: 86,
-          spa: 111,
-          spd: 104,
-          spe: 81,
+          hp: 76,
+          atk: 69,
+          def: 50,
+          spa: 46,
+          spd: 60,
+          spe: 47,
         },
         anatomy: ['legs', 'jaws', 'tail', 'claws', 'fins'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['tidecaller', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'slushtusk-family-grit',
-            name: 'Slushtusk Grit',
+            name: 'Slushcalf Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'slushtusk-family-focus',
-            name: 'Slushtusk Focus',
+            name: 'Slushcalf Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 158,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'maelstrom-crush',
+          },
+        ],
+        movePlan: [
+          'frost-nip',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'rime-dart',
+          'cheap-shot',
+          'glacier-glide',
+          'frost-armour',
+          'rolling-charge',
+          'gale-slice',
+          'breaker-slam',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'ambush-maul',
+          'fin-blade',
+          'frost-lance',
+          'favouring-wind',
+          'crystal-ward',
+          'all-in-rush',
+          'riptide-rush',
+          'dark-scheme',
+          'cold-snap',
+          'titan-press',
+          'glacier-drop',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'zenith-plunge',
+          'maelstrom-crush',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'snowtusk',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'snowtusk',
+        index: 1058,
+        familyId: 'slushtusk',
+        stage: 2,
+        final: false,
+        name: 'Snowtusk',
+        types: ['ice', 'water'],
+        base: {
+          hp: 99,
+          atk: 88,
+          def: 65,
+          spa: 60,
+          spd: 78,
+          spe: 61,
+        },
+        anatomy: ['legs', 'jaws', 'tail', 'claws', 'fins'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'slushtusk-family-grit',
+            name: 'Slushcalf Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'slushtusk-family-focus',
+            name: 'Slushcalf Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ice',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'frost-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'biting-chill',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'rime-dart',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'glacier-glide',
+          },
+          {
+            level: 50,
+            moveId: 'frost-armour',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'fin-blade',
+          },
+          {
+            level: 158,
+            moveId: 'frost-lance',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'crystal-ward',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'cold-snap',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'glacier-drop',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'maelstrom-crush',
+          },
+        ],
+        movePlan: [
+          'frost-nip',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'biting-chill',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'rime-dart',
+          'cheap-shot',
+          'glacier-glide',
+          'frost-armour',
+          'rolling-charge',
+          'gale-slice',
+          'breaker-slam',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'ambush-maul',
+          'fin-blade',
+          'frost-lance',
+          'favouring-wind',
+          'crystal-ward',
+          'all-in-rush',
+          'riptide-rush',
+          'dark-scheme',
+          'cold-snap',
+          'titan-press',
+          'glacier-drop',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'zenith-plunge',
+          'maelstrom-crush',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'slushtusk',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'slushtusk',
+        index: 326,
+        familyId: 'slushtusk',
+        stage: 3,
+        final: true,
+        name: 'Slushtusk',
+        types: ['ice', 'water'],
+        base: {
+          hp: 138,
+          atk: 124,
+          def: 90,
+          spa: 84,
+          spd: 108,
+          spe: 85,
+        },
+        anatomy: ['legs', 'jaws', 'tail', 'claws', 'fins'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['tidecaller', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'slushtusk-family-grit',
+            name: 'Slushcalf Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'slushtusk-family-focus',
+            name: 'Slushcalf Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ice',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'slushcalf',
+        habitats: ['port coast breakwaters in deep winter', 'the frozen outer harbour'],
+        climates: ['cold', 'coast'],
+        underground: false,
+      },
+      {
+        formId: 'snowtusk',
+        habitats: ['port coast breakwaters in deep winter', 'the frozen outer harbour'],
+        climates: ['cold', 'coast'],
+        underground: false,
+      },
       {
         formId: 'slushtusk',
         habitats: ['port coast breakwaters in deep winter', 'the frozen outer harbour'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  slushtusk:
+  slushcalf:
     "The port's icebreaker: a colossal ice-age beaver with deep steel-teal fur, a crown of frozen spray shards rising from its hunched shoulders, broad chisel incisors of faceted ice and a paddle tail tiled with hexagonal ice scales; when the harbour freezes it gnaws the winter channel open and slaps the pack ice to pieces with its tail.",
+  snowtusk: 'A developing crest and the emerging markings of Slushtusk.',
+  slushtusk:
+    'Single legendary form: a colossal giant beaver on all fours, long and low, the shoulder hunched under a crown of frozen spray, a big wedge head carried low and forward with ice incisors bared, and the ice-scaled paddle tail raised to strike. Dockers say the winter channel stays open only while Slushtusk sleeps on the breakwater; the crack of its tail carries across the whole port.',
 };

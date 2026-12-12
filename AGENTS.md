@@ -7,6 +7,7 @@ The rules in `CLAUDE.md` apply to every agent, whatever tool you run in. In shor
 - **Not allowed:** creature riding; individual-value or effort-value stats. There are 19 types; the chart is `content/types/chart.ts`.
 - **Tests are guardrails.** Never loosen a test, timeout, cap or baseline, and never skip a test to get green: fix the offender. Change a test only when an owner decision changes the rule, and keep the new rule exact. Re-record `tests/fixtures/difficulty/casual-normal.json` (`UPDATE_DIFFICULTY_SNAPSHOT=1`) only for an approved Casual/Normal change, and say why in the test's comment.
 - **Generated data:** `content/families/*/data.ts` comes from `npm run family:data` (`tools/family-data/build.ts`, overrides in `tools/family-data/overrides.ts`). Change the generator, not only the output; `tests/sim/families/data.test.ts` compares them.
+- **Kindrels Field Guide:** Whenever you change Kindrels, run `npm run field-guide`, verify the affected entries in the guide, and include any guide updates with the same change.
 - **Secrets:** never put keys, tokens or passwords in files or commits.
 - **Owner's preferences:** give times in IST. Be direct, label confidence, never flatter.
 
@@ -24,6 +25,7 @@ Some endgame sim tests can hit their 5 s timeout when the whole suite runs on a 
 ## Workflow
 
 Work on a branch, keep pull requests small, and merge into `main` only when CI is green.
+For an authorized release, monitor GitHub Actions through the merge and verify that the checks on the merged commit on `main` pass before reporting completion.
 
 ## Where things stand
 

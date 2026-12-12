@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, lf, ln, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'brackhaven';
@@ -145,5 +146,9 @@ const brackhaven = form({
 
 export default {
   provenance: provenance('content/families/brackhaven/brief.ts', 'P01', 1),
-  arts: [brackhaven],
+  arts: growingStages(
+    [brackhaven],
+    ['havensprig', 14, 0.9985, -5, 0, 'm'],
+    ['brackbud', 0, 0.9985, -5, -3, 'xs'],
+  ),
 } satisfies FormArtModule;

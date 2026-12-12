@@ -5,7 +5,9 @@
  * then the forest). Teams use only families of the region's catalog, mostly ones that live in
  * the same area. Classes are the six of trainers-competition §3.3; titles are cosmetic.
  */
-import { type PlacedTrainer, row } from './defs';
+import { type KitMember, type PlacedTrainer, row } from './defs';
+
+const onHard = (...families: string[]): KitMember[] => families.map((f) => ({ f, difficulties: ['hard'] }));
 
 export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
   // emberroot
@@ -76,7 +78,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 150,
     cls: 'tactician',
     ai: 'strategist',
-    team: ['hexember', 'rakulit', 'tektibun'],
+    team: ['hexember', 'rakulit', 'tektibun', ...onHard('crinoplume', 'zenorbit', 'voidhatch')],
     intro: 'Every Kindrel began somewhere near here. Mine know it.',
     defeat: 'The nest will remember you now.',
     at: ['first-nest', 7, 15, 'left'],
@@ -90,7 +92,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 150,
     cls: 'naturalist',
     ai: 'attrition',
-    team: ['charlug', 'wickwing', 'hexember'],
+    team: ['charlug', 'wickwing', 'hexember', ...onHard('vowpetal', 'vigilpod', 'zastrino')],
     intro: 'I climbed the twig-wall for this view. Earn it.',
     defeat: 'Fair. Enjoy the view.',
     at: ['first-nest', 13, 17, 'left'],
@@ -105,7 +107,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 120,
     cls: 'naturalist',
     ai: 'adaptive',
-    team: ['ryefawn', 'aerofuzz', 'rushpip'],
+    team: ['ryefawn', 'aerofuzz', 'rushpip', ...onHard('vowpetal', 'vigilpod', 'veerpip')],
     intro: 'Somebody is hiding in the meadow. I have seen nothing. Have you?',
     defeat: 'The wind was wrong.',
     at: ['dawnstep-plain', 15, 18, 'left'],
@@ -119,7 +121,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 120,
     cls: 'combat-specialist',
     ai: 'aggressor',
-    team: ['whambud', 'twigjab', 'nubhowl'],
+    team: ['whambud', 'twigjab', 'nubhowl', ...onHard('fifecada', 'zastrino')],
     intro: 'Fleet patrols ask for papers on this plain. I ask for a match.',
     defeat: 'Good grip. Good match.',
     at: ['dawnstep-plain', 30, 18, 'left'],
@@ -264,7 +266,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 280,
     cls: 'combat-specialist',
     ai: 'aggressor',
-    team: ['voidhatch', 'wallowmud', 'lunspur'],
+    team: ['voidhatch', 'wallowmud', 'lunspur', ...onHard('twigjab', 'whambud', 'velkit')],
     intro: 'A fleet cart sank in these dunes yesterday. My team floats. Watch.',
     defeat: 'Slowed down at last.',
     at: ['redrock-mesa', 14, 20, 'left'],
@@ -278,7 +280,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 280,
     cls: 'tactician',
     ai: 'opportunist',
-    team: ['rubbun', 'leadwart', 'vanacurl'],
+    team: ['rubbun', 'leadwart', 'vanacurl', ...onHard('rakulit', 'wickwing', 'voidhatch')],
     intro: 'I map the mesa. The fleet pays well for maps. I never sell to them.',
     defeat: 'Marked on the map: strong.',
     at: ['redrock-mesa', 28, 20, 'left'],
@@ -292,7 +294,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 280,
     cls: 'artificer',
     ai: 'attrition',
-    team: ['tuskpup', 'leadwart', 'jaspling'],
+    team: ['tuskpup', 'leadwart', 'jaspling', ...onHard('veerpip', 'vowpetal')],
     intro: 'The fleet’s spoil heaps hide the best finds. And the best Kindrels.',
     defeat: 'You found the better ones.',
     at: ['redrock-mesa', 42, 20, 'left'],
@@ -437,7 +439,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 520,
     cls: 'naturalist',
     ai: 'attrition',
-    team: ['nookfern', ['xylonip', 'xylodrake'], 'fifecada'],
+    team: ['nookfern', 'xylonip', 'fifecada'],
     intro: 'Every fern here is older than the towns. The fleet tramples them anyway.',
     defeat: 'Older is not stronger, I see.',
     at: ['greatroot-fringe', 24, 18, 'left'],
@@ -451,7 +453,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 520,
     cls: 'artificer',
     ai: 'opportunist',
-    team: [['xylonip', 'xylodrake'], 'oakshoot', 'exojab'],
+    team: ['xylonip', 'oakshoot', 'exojab'],
     intro: 'The fleet wants my deadwood for their dig. My Kindrels want it more.',
     defeat: 'Carved up. Fair enough.',
     at: ['greatroot-fringe', 36, 18, 'left'],
@@ -510,7 +512,7 @@ export const FIRST_WILDS_ROUTE_TRAINERS: readonly PlacedTrainer[] = [
     story: 650,
     cls: 'tactician',
     ai: 'opportunist',
-    team: ['noctkit', ['urslow', 'ursorbit'], 'wispaw'],
+    team: ['noctkit', 'wynmote', 'wispaw'],
     intro: 'A fleet column marched through at dawn. One of them never marched out.',
     defeat: 'Morning for you, then.',
     at: ['heartwood', 9, 19, 'left'],

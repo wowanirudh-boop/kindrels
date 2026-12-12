@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'sheafwyrm',
-      root: 'sheafwyrm',
-      forms: ['sheafwyrm'],
+      root: 'sheaflet',
+      forms: ['sheaflet', 'strawcoil', 'sheafwyrm'],
       homeRegion: 'iron-capital',
       branching: false,
     },
     forms: [
       {
-        id: 'sheafwyrm',
-        index: 328,
+        id: 'sheaflet',
+        index: 1061,
         familyId: 'sheafwyrm',
         stage: 1,
-        final: true,
-        name: 'Sheafwyrm',
+        final: false,
+        name: 'Sheafsprig',
         types: ['dragon', 'grass'],
         base: {
-          hp: 78,
-          atk: 157,
-          def: 97,
-          spa: 90,
-          spd: 88,
-          spe: 93,
+          hp: 52,
+          atk: 93,
+          def: 48,
+          spa: 46,
+          spd: 58,
+          spe: 62,
         },
         anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['skydancer', 'wildgrowth', 'bruiser'],
         talentExtras: [
           {
             id: 'sheafwyrm-family-grit',
-            name: 'Sheafwyrm Grit',
+            name: 'Sheafsprig Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'sheafwyrm-family-focus',
-            name: 'Sheafwyrm Focus',
+            name: 'Sheafsprig Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,499 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'scale-swipe',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'elder-gaze',
+          },
+          {
+            level: 18,
+            moveId: 'tail-sweep',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'current-ram',
+          },
+          {
+            level: 42,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 50,
+            moveId: 'bramble-swipe',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'talon-rend',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'horncrest-charge',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'hoard-guard',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'tyrant-crush',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'scale-swipe',
+          'buffeting-wind',
+          'thorn-flick',
+          'stare-down',
+          'breeze-cut',
+          'elder-gaze',
+          'tail-sweep',
+          'quick-step',
+          'leaf-dart',
+          'current-ram',
+          'sap-sip',
+          'bramble-swipe',
+          'steady-breath',
+          'talon-rend',
+          'breaker-slam',
+          'drowsy-pollen',
+          'crushing-hug',
+          'ancestral-blast',
+          'talon-dive',
+          'canopy-beam',
+          'horncrest-charge',
+          'favouring-wind',
+          'hoard-guard',
+          'all-in-rush',
+          'skyrend-dive',
+          'gale-call',
+          'verdant-siphon',
+          'titan-press',
+          'ironbark-ram',
+          'abyss-geyser',
+          'tyrant-crush',
+          'wildwood-rite',
+          'maelstrom-crush',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'strawcoil',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'strawcoil',
+        index: 1062,
+        familyId: 'sheafwyrm',
+        stage: 2,
+        final: false,
+        name: 'Strawwhorl',
+        types: ['dragon', 'grass'],
+        base: {
+          hp: 65,
+          atk: 117,
+          def: 60,
+          spa: 59,
+          spd: 73,
+          spe: 77,
+        },
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'wildgrowth', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'sheafwyrm-family-grit',
+            name: 'Sheafsprig Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'sheafwyrm-family-focus',
+            name: 'Sheafsprig Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dragon',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'scale-swipe',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'thorn-flick',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'elder-gaze',
+          },
+          {
+            level: 18,
+            moveId: 'tail-sweep',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'current-ram',
+          },
+          {
+            level: 42,
+            moveId: 'sap-sip',
+          },
+          {
+            level: 50,
+            moveId: 'bramble-swipe',
+          },
+          {
+            level: 58,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 67,
+            moveId: 'talon-rend',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'ancestral-blast',
+          },
+          {
+            level: 127,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 142,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 158,
+            moveId: 'horncrest-charge',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'hoard-guard',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'skyrend-dive',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'tyrant-crush',
+          },
+          {
+            level: 400,
+            moveId: 'wildwood-rite',
+          },
+          {
+            level: 430,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'scale-swipe',
+          'buffeting-wind',
+          'thorn-flick',
+          'stare-down',
+          'breeze-cut',
+          'elder-gaze',
+          'tail-sweep',
+          'quick-step',
+          'leaf-dart',
+          'current-ram',
+          'sap-sip',
+          'bramble-swipe',
+          'steady-breath',
+          'talon-rend',
+          'breaker-slam',
+          'drowsy-pollen',
+          'crushing-hug',
+          'ancestral-blast',
+          'talon-dive',
+          'canopy-beam',
+          'horncrest-charge',
+          'favouring-wind',
+          'hoard-guard',
+          'all-in-rush',
+          'skyrend-dive',
+          'gale-call',
+          'verdant-siphon',
+          'titan-press',
+          'ironbark-ram',
+          'abyss-geyser',
+          'tyrant-crush',
+          'wildwood-rite',
+          'maelstrom-crush',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'drain',
+          'guard',
+          'heal',
+          'powder',
+          'recoil',
+          'sound',
+          'terrain',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'sheafwyrm',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'sheafwyrm',
+        index: 328,
+        familyId: 'sheafwyrm',
+        stage: 3,
+        final: true,
+        name: 'Sheafwyrm',
+        types: ['dragon', 'grass'],
+        base: {
+          hp: 84,
+          atk: 157,
+          def: 87,
+          spa: 82,
+          spd: 94,
+          spe: 99,
+        },
+        anatomy: ['legs', 'wings', 'tail', 'jaws', 'claws', 'horns'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['skydancer', 'wildgrowth', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'sheafwyrm-family-grit',
+            name: 'Sheafsprig Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'sheafwyrm-family-focus',
+            name: 'Sheafsprig Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'dragon',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -259,11 +752,29 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'sheaflet',
+        habitats: [
+          'farm plains (hinterland), over ripe fields at harvest',
+          'the granary silos at the edge of the capital wards',
+        ],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'strawcoil',
+        habitats: [
+          'farm plains (hinterland), over ripe fields at harvest',
+          'the granary silos at the edge of the capital wards',
+        ],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'sheafwyrm',
         habitats: [
@@ -279,6 +790,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  sheafwyrm:
+  sheaflet:
     'The harvest dragon of the farm plains: a long-necked viridian dragon whose wings are fanned wheat sheaves, straw stalk ribs each tipped with a ripe grain head; it comes down on the fields once a year when the grain turns.',
+  strawcoil: 'A developing crest and the emerging markings of Sheafwyrm.',
+  sheafwyrm:
+    'Single legendary form: a four-legged viridian dragon with sheaf wings, a barley-awn mane, sickle horns and triangular back plates. Farmers leave the last sheaf of every harvest standing in the field; by morning a Sheafwyrm has taken it.',
 };

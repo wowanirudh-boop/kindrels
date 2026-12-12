@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'drossfount',
-      root: 'drossfount',
-      forms: ['drossfount'],
+      root: 'drossdrop',
+      forms: ['drossdrop', 'slagwell', 'drossfount'],
       homeRegion: 'terrace',
       branching: false,
     },
     forms: [
       {
-        id: 'drossfount',
-        index: 56,
+        id: 'drossdrop',
+        index: 907,
         familyId: 'drossfount',
         stage: 1,
-        final: true,
-        name: 'Drossfount',
+        final: false,
+        name: 'Drossdrop',
         types: ['metal', 'water'],
         base: {
-          hp: 136,
-          atk: 106,
-          def: 145,
-          spa: 90,
-          spd: 101,
-          spe: 77,
+          hp: 74,
+          atk: 58,
+          def: 82,
+          spa: 42,
+          spd: 56,
+          spe: 43,
         },
         anatomy: ['legs', 'tail', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stormcaller', 'tidecaller', 'bulwark'],
         talentExtras: [
           {
             id: 'drossfount-family-grit',
-            name: 'Drossfount Grit',
+            name: 'Drossdrop Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'drossfount-family-focus',
-            name: 'Drossfount Focus',
+            name: 'Drossdrop Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'burnish',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'forge-hammer',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'maelstrom-crush',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'burnish',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'chime-pulse',
+          'cheap-shot',
+          'gear-grind',
+          'plate-up',
+          'rolling-charge',
+          'gale-slice',
+          'alloy-lash',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'forge-hammer',
+          'umbral-wave',
+          'magnetic-lance',
+          'favouring-wind',
+          'piston-drive',
+          'bracing-stance',
+          'riptide-rush',
+          'eclipse-rend',
+          'bulwark-plating',
+          'titan-press',
+          'anvil-drop',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'zenith-plunge',
+          'maelstrom-crush',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'slagwell',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'slagwell',
+        index: 908,
+        familyId: 'drossfount',
+        stage: 2,
+        final: false,
+        name: 'Slagpool',
+        types: ['metal', 'water'],
+        base: {
+          hp: 96,
+          atk: 74,
+          def: 104,
+          spa: 53,
+          spd: 71,
+          spe: 54,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'tidecaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'drossfount-family-grit',
+            name: 'Drossdrop Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'drossfount-family-focus',
+            name: 'Drossdrop Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'metal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'burnish',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'alloy-lash',
+          },
+          {
+            level: 88,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 127,
+            moveId: 'forge-hammer',
+          },
+          {
+            level: 142,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 158,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 175,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 193,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 212,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 232,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'maelstrom-crush',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'buffeting-wind',
+          'spray-shot',
+          'shoulder-bump',
+          'burnish',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'chime-pulse',
+          'cheap-shot',
+          'gear-grind',
+          'plate-up',
+          'rolling-charge',
+          'gale-slice',
+          'alloy-lash',
+          'rain-chant',
+          'crushing-hug',
+          'deluge-beam',
+          'forge-hammer',
+          'umbral-wave',
+          'magnetic-lance',
+          'favouring-wind',
+          'piston-drive',
+          'bracing-stance',
+          'riptide-rush',
+          'eclipse-rend',
+          'bulwark-plating',
+          'titan-press',
+          'anvil-drop',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'zenith-plunge',
+          'maelstrom-crush',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'drossfount',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'drossfount',
+        index: 56,
+        familyId: 'drossfount',
+        stage: 3,
+        final: true,
+        name: 'Drossfount',
+        types: ['metal', 'water'],
+        base: {
+          hp: 138,
+          atk: 108,
+          def: 149,
+          spa: 78,
+          spd: 103,
+          spe: 79,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stormcaller', 'tidecaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'drossfount-family-grit',
+            name: 'Drossdrop Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'drossfount-family-focus',
+            name: 'Drossdrop Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'metal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,29 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'heal', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'drossdrop',
+        habitats: [
+          'the cold spring pools at the head of the terraces',
+          'the irrigation channels after the rains',
+        ],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'slagwell',
+        habitats: [
+          'the cold spring pools at the head of the terraces',
+          'the irrigation channels after the rains',
+        ],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
       {
         formId: 'drossfount',
         habitats: [
@@ -267,6 +754,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  drossfount:
+  drossdrop:
     'A giant mountain salamander clad in verdigris bronze, reared up on its forelegs under a flared dorsal crest of overlapping gate-plates, water spilling in streams from the channels between them; it brought water to the terraces.',
+  slagwell: 'A developing crest and the emerging markings of Drossfount.',
+  drossfount:
+    'Single form: a giant salamander reared on its forelegs with a gate-plate crest and spilling water. One of the trio of terrace builders: where Dalafleece ploughed and Dolmenhide laid the walls, Drossfount led the water down from the snow, and the first channels still follow its trail.',
 };

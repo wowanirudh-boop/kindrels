@@ -21,18 +21,13 @@ const def = (id: string): TrainerDef => {
 
 /** The leaders of halls 2–6 and the Order lieutenant (hall 1 is measured off the eased first leg). */
 const LEADERS = [
+  'tidewater-master-vane',
   'tidewater-master-pask',
   'tidewater-master-quayle',
   'tidewater-master-kerrow',
   'tidewater-master-wickett',
   'tidewater-teague',
 ] as const;
-
-/**
- * Leaders that miss the tier-4 target at their GDD v0.72 size, pinned as known misses (integrator,
- * 2026-12-09); rates in STATUS.md. Vane (three Kindrels, doubles): 33% over 40 runs at k 0.
- */
-const MISSES = ['tidewater-master-vane'] as const;
 
 function preparedRate(id: string): number {
   const r = skillGap(def(id), 'smart', { k: 0, runs: RUNS, seed: SEED, team: 'counter' });
@@ -44,14 +39,6 @@ function preparedRate(id: string): number {
 describe('Tidewater leaders against a prepared tier-4 player (k 0, Normal, band level)', () => {
   it.each(LEADERS)(
     '%s is beaten at least 70%% of the time with a counter-picked team',
-    (id) => {
-      expect(preparedRate(id)).toBeGreaterThanOrEqual(0.7);
-    },
-    120_000,
-  );
-
-  it.fails.each(MISSES)(
-    '%s is beaten at least 70%% of the time with a counter-picked team (known miss)',
     (id) => {
       expect(preparedRate(id)).toBeGreaterThanOrEqual(0.7);
     },

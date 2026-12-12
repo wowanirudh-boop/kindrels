@@ -13,6 +13,9 @@
  * Re-recorded on claude/thematic-learnsets (2026-12-10, owner-approved) after replacing
  * nonsensical off-type coverage moves across all 392 families and updating trainer kits to match.
  *
+ * v0.83 (GDD §12) changes every difficulty's trainer builds through the approved three-stage
+ * families, first-form caps, attack specialisation and matching move changes.
+ *
  * Re-record only when a deliberate Casual or Normal change is approved:
  * `UPDATE_DIFFICULTY_SNAPSHOT=1 npx vitest run tests/sim/difficulty/casual-normal.test.ts`.
  */

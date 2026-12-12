@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -231,5 +232,5 @@ const stashcheek = form({
 
 export default {
   provenance: provenance('content/families/snugcheek/brief.ts', 'P13', 3),
-  arts: [snugcheek, stashcheek],
+  arts: growingStages([snugcheek, stashcheek], ['snugruff', 4, 0.9975, 2, 0, 's']),
 } satisfies FormArtModule;

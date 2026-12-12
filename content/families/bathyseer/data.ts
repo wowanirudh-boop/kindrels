@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'bathyseer',
-      root: 'bathyseer',
-      forms: ['bathyseer'],
+      root: 'inklet',
+      forms: ['inklet', 'veilmind', 'bathyseer'],
       homeRegion: 'tidewater',
       branching: false,
     },
     forms: [
       {
-        id: 'bathyseer',
-        index: 1,
+        id: 'inklet',
+        index: 875,
         familyId: 'bathyseer',
         stage: 1,
-        final: true,
-        name: 'Bathyseer',
+        final: false,
+        name: 'Inklet',
         types: ['psychic'],
         base: {
-          hp: 105,
-          atk: 102,
-          def: 97,
-          spa: 157,
-          spd: 102,
-          spe: 92,
+          hp: 58,
+          atk: 49,
+          def: 53,
+          spa: 87,
+          spd: 56,
+          spe: 51,
         },
         anatomy: ['tentacles', 'noLegs', 'fins', 'floating'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['mindweaver', 'arcanist', 'marksman'],
         talentExtras: [
           {
             id: 'bathyseer-family-grit',
-            name: 'Bathyseer Grit',
+            name: 'Inklet Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'bathyseer-family-focus',
-            name: 'Bathyseer Focus',
+            name: 'Inklet Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -126,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 77,
@@ -223,7 +224,475 @@ export const FAMILY = defineFamily(
           'undertow',
           'kinetic-shove',
           'calm-focus',
-          'rolling-charge',
+          'bile-spit',
+          'rain-chant',
+          'breaker-slam',
+          'mind-spike',
+          'mindfield-weave',
+          'echo-burst',
+          'deluge-beam',
+          'nebula-ray',
+          'crushing-hug',
+          'clear-mind',
+          'telekinetic-slam',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'mind-tempest',
+          'neural-tide',
+          'abyss-geyser',
+          'grand-clamour',
+          'nova-collapse',
+          'starfall-rite',
+          'titan-press',
+        ],
+        teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
+        evolutions: [
+          {
+            to: 'veilmind',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'veilmind',
+        index: 876,
+        familyId: 'bathyseer',
+        stage: 2,
+        final: false,
+        name: 'Veilmind',
+        types: ['psychic'],
+        base: {
+          hp: 73,
+          atk: 63,
+          def: 67,
+          spa: 110,
+          spd: 71,
+          spe: 64,
+        },
+        anatomy: ['tentacles', 'noLegs', 'fins', 'floating'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'bathyseer-family-grit',
+            name: 'Inklet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bathyseer-family-focus',
+            name: 'Inklet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 23,
+            moveId: 'read-intent',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
+            level: 50,
+            moveId: 'kinetic-shove',
+          },
+          {
+            level: 58,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 113,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 322,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'orbit-shift',
+          'shoulder-bump',
+          'dim-thoughts',
+          'spray-shot',
+          'stare-down',
+          'thought-lance',
+          'read-intent',
+          'gravity-tug',
+          'quick-step',
+          'undertow',
+          'kinetic-shove',
+          'calm-focus',
+          'bile-spit',
+          'rain-chant',
+          'breaker-slam',
+          'mind-spike',
+          'mindfield-weave',
+          'echo-burst',
+          'deluge-beam',
+          'nebula-ray',
+          'crushing-hug',
+          'clear-mind',
+          'telekinetic-slam',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'mind-tempest',
+          'neural-tide',
+          'abyss-geyser',
+          'grand-clamour',
+          'nova-collapse',
+          'starfall-rite',
+          'titan-press',
+        ],
+        teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
+        evolutions: [
+          {
+            to: 'bathyseer',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'bathyseer',
+        index: 1,
+        familyId: 'bathyseer',
+        stage: 3,
+        final: true,
+        name: 'Bathyseer',
+        types: ['psychic'],
+        base: {
+          hp: 107,
+          atk: 92,
+          def: 98,
+          spa: 161,
+          spd: 104,
+          spe: 93,
+        },
+        anatomy: ['tentacles', 'noLegs', 'fins', 'floating'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['mindweaver', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'bathyseer-family-grit',
+            name: 'Inklet Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'bathyseer-family-focus',
+            name: 'Inklet Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'psychic',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'orbit-shift',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'dim-thoughts',
+          },
+          {
+            level: 9,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 23,
+            moveId: 'read-intent',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'undertow',
+          },
+          {
+            level: 50,
+            moveId: 'kinetic-shove',
+          },
+          {
+            level: 58,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 88,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 100,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 113,
+            moveId: 'mindfield-weave',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 193,
+            moveId: 'clear-mind',
+          },
+          {
+            level: 212,
+            moveId: 'telekinetic-slam',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 322,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'starfall-rite',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'mind-prod',
+          'orbit-shift',
+          'shoulder-bump',
+          'dim-thoughts',
+          'spray-shot',
+          'stare-down',
+          'thought-lance',
+          'read-intent',
+          'gravity-tug',
+          'quick-step',
+          'undertow',
+          'kinetic-shove',
+          'calm-focus',
+          'bile-spit',
           'rain-chant',
           'breaker-slam',
           'mind-spike',
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'contact', 'guard', 'interrupt', 'terrain'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'inklet',
+        habitats: ['the fogbound delta mouth', 'deep channels beside the tidal lighthouse'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'veilmind',
+        habitats: ['the fogbound delta mouth', 'deep channels beside the tidal lighthouse'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'bathyseer',
         habitats: ['the fogbound delta mouth', 'deep channels beside the tidal lighthouse'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  bathyseer:
+  inklet:
     'A legendary cuttlefish oracle that drifts in the fog at the delta mouth; rippling bands and a raised crown of eye-spots hypnotise anyone who meets its gaze.',
+  veilmind: 'A developing crest and the emerging markings of Bathyseer.',
+  bathyseer:
+    'Legendary final form: banded mantle with fin skirt, eye-spot crown, arms and two clubbed feeding tentacles. Ferry pilots who look too long into the fog at the delta mouth see bands of colour roll past, and wake on the far bank.',
 };

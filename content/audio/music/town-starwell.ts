@@ -1,87 +1,40 @@
-/** Starwell Desert town: a sparse, sinuous reed over a held drone and a slow hand drum, for the observatory city. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, KIT, MALLET, PAD } from '../voices';
-
-const E = 'E2+B2:16';
-const F = 'F2+C3:16';
-const Dm = 'D2+A2:16';
-const Am = 'A1+E2:16';
-
-const PE = 'E3+G#3+B3:16';
-const PF = 'F3+A3+C4:16';
-const PDm = 'D3+F3+A3:16';
-const PAm = 'A3+C4+E4:16';
-
-const HAND = 'k r r r r r t r k r r r t r h r';
-const TURN = 'k r r r r r t r k r t r t t h h';
+import { BASS, BELL, FLUTE, KEYS } from '../voices';
 
 export const TOWN_STARWELL: SongDef = {
   id: 'town-starwell',
   title: 'Lanterns at the Observatory',
-  bpm: 88,
+  bpm: 78,
   beatsPerBar: 4,
-  stepsPerBeat: 4,
+  stepsPerBeat: 2,
   voices: {
-    lead: {
-      wave: 'pulse',
-      duty: 0.125,
-      env: { a: 0.03, d: 0.2, s: 0.65, r: 0.18 },
-      gain: 0.17,
-      vibrato: { rate: 5.5, depth: 24, delay: 0.22 },
-      pan: 0.1,
-    },
-    bell: { ...MALLET, gain: 0.22, pan: -0.3 },
-    pad: { ...PAD, gain: 0.13, cutoff: 1000 },
-    drone: { ...BASS, gain: 0.42, env: { a: 0.15, d: 0.3, s: 0.85, r: 0.4 } },
-    drums: { ...KIT, gain: 0.3 },
+    lead: BELL,
+    harmony: { ...KEYS, gain: 0.073, pan: -0.18 },
+    bass: BASS,
+    answer: { ...FLUTE, gain: 0.105, pan: 0.21 },
   },
   sections: {
-    intro: {
-      bell: bars('r:8 E5:4 B4:4', 'r:8 G#4:4 E4:4'),
-      pad: bars(PE, PE),
-      drone: bars(E, E),
-      drums: bars(HAND, TURN),
-    },
     a: {
-      lead: bars(
-        'r:4 E5:2 F5:2 G#5:6 F5:2',
-        'E5:8 r:8',
-        'r:4 A5:2 G#5:2 F5:4 E5:2 F5:2',
-        'G#5:2 F5:2 E5:12',
-        'r:4 D5:2 F5:2 A5:6 G#5:2',
-        'A5:4 C6:4 A5:2 G#5:2 F5:4',
-        'G#5:2 F5:2 E5:2 D5:2 C5:2 D5:2 B4:4',
-        'E5:10 r:6',
-      ),
-      bell: bars('r:16', 'r:8 B4:2 G#4:2 E4:4', 'r:16', 'r:16', 'r:16', 'r:16', 'r:16', 'r:10 B4:2 E5:4'),
-      pad: bars(PE, PE, PF, PE, PDm, PF, PE, PE),
-      drone: bars(E, E, F, E, Dm, F, E, E),
-      drums: bars(HAND, HAND, HAND, TURN, HAND, HAND, HAND, TURN),
+      lead: 'E4:3 A4 C5:3 r | B4:2 G4:2 E4:3 r | A4:3 G4 F4:2 E4:2 | D4:4 r:4 | E4:3 G4 C5:2 B4:2 | A4:2 E4:2 C4:3 r | F4:3 A4 D5:2 C5:2 | B4:4 r:4',
+      harmony:
+        'A3+C4+E4:6 r:2 | G3:2 B3:2 E4:3 r | A3+C4+F4:6 r:2 | G3+B3+D4:8 | G3+C4+E4:6 r:2 | A3:2 C4:2 E4:3 r | A3+D4+F4:6 r:2 | Ab3+B3+E4:8',
+      bass: 'A2:5 r:3 | E2:5 r:3 | F2:5 r:3 | G2:3 r:5 | C3:5 r:3 | A2:5 r:3 | D3:5 r:3 | E2:3 r:5',
+      answer: 'r:8 | r:8 | r:8 | r:4 B4:2 G4 B3 | r:8 | r:8 | r:8 | r:4 B4:2 Ab4 B3',
     },
     b: {
-      lead: bars(
-        'r:4 C6:2 B5:2 A5:6 E5:2',
-        'A5:8 r:4 E5:2 F5:2',
-        'D5:4 F5:2 A5:2 D6:6 C6:2',
-        'B5:8 G#5:4 r:4',
-        'r:4 A5:2 C6:2 F6:6 E6:2',
-        'D6:4 C6:2 A5:2 F5:4 D5:4',
-        'r:2 E5:2 F5:2 G#5:2 B5:4 A5:2 G#5:2',
-        'F5:2 E5:14',
-      ),
-      bell: bars('r:16', 'r:8 C5:4 A4:4', 'r:16', 'r:12 E5:4', 'r:16', 'r:16', 'r:16', 'r:16'),
-      pad: bars(PAm, PAm, PDm, PE, PF, PDm, PE, PE),
-      drone: bars(Am, Am, Dm, E, F, Dm, E, E),
-      drums: bars(HAND, HAND, HAND, TURN, HAND, HAND, HAND, TURN),
+      lead: 'C5:2 A4:2 F4:3 A4 | G4:3 D4 B4:2 G4:2 | B4:2 G4:2 E4:2 D4:2 | C4:4 r:4 | D4 E4 F4:2 A4:3 C5 | A4:3 F4 C4:3 r | E4:2 B4:2 Ab4:2 E4:2 | A4:5 r:3',
+      harmony:
+        'C4+F4:4 r A3 C4 r | G3:2 B3:2 D4:3 B3 | B3+E4:4 r G3 B3 r | A3+C4+E4:8 | D4+F4:4 r A3 D4 r | A3:2 C4:2 F4:3 C4 | B3+E4:4 r Ab3 B3 r | A3+C4+E4:8',
+      bass: 'F2:4 C3:2 r C3 | G2:4 D3:2 r D3 | E2:4 B2:2 r B2 | A2:3 r:5 | D3:4 A3:2 r A3 | F2:4 C3:2 r C3 | E2:4 B2:2 r B2 | A2:3 r:5',
+      answer: 'F4:3 C4 A3:3 r | r:8 | r:8 | r:4 C5:2 A4 C4 | F4:3 D4 A3:3 r | r:8 | r:8 | r:4 C5:2 A4 C4',
     },
   },
-  order: ['intro', 'a', 'b'],
-  loopFrom: 1,
+  order: ['a', 'b'],
+  loopFrom: 0,
   meta: {
-    key: 'E Phrygian dominant over an E drone (B section through A minor), 4/4',
-    motif:
-      'A rest, then E–F rising to a held G sharp and sinking back by half step: the augmented second sighs over the drone.',
+    key: 'A minor, 4/4',
+    motif: 'A hanging C natural and a soft answering flute mark the slow turn of the observatory.',
     originality:
-      'Composed from scratch for this game around a held E drone, with the lead drawn from the Phrygian-dominant scale and each phrase opened by a rest to leave space. Not derived from any existing melody; it avoids the overused "snake charmer" desert riff by keeping the line slow and vocal rather than ornamented.',
+      'Original Kindrels score. The bell line was written over Am – Em – F – G, with a separate keys accompaniment.',
   },
 };

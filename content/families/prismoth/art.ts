@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -163,5 +164,5 @@ const prismoth = form({
 
 export default {
   provenance: provenance('content/families/prismoth/brief.ts', 'P11', 1),
-  arts: [prismoth],
+  arts: growingStages([prismoth], ['glasswing', 2, 0.9674, 0, 1, 'm'], ['prismite', 18, 1, 0, 1, 'xs']),
 } satisfies FormArtModule;

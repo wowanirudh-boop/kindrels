@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -180,5 +181,5 @@ const thrasaur = form({
 
 export default {
   provenance: provenance('content/families/thrasaur/brief.ts', 'P14', 1),
-  arts: [thrasaur],
+  arts: growingStages([thrasaur], ['thundertooth', 0, 1, -3, 1, 'm'], ['thrashlet', 0, 1, -3, 1, 'xs']),
 } satisfies FormArtModule;

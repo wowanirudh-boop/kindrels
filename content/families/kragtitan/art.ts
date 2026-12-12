@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -169,5 +170,5 @@ const kragtitan = form({
 
 export default {
   provenance: provenance('content/families/kragtitan/brief.ts', 'P07', 1),
-  arts: [kragtitan],
+  arts: growingStages([kragtitan], ['massrock', 22, 0.9979, 0, 1, 'm'], ['kraglet', 18, 0.9979, 0, 1, 'xs']),
 } satisfies FormArtModule;

@@ -34,8 +34,8 @@ export const FAMILY = defineFamily(
         base: {
           hp: 52,
           atk: 56,
-          def: 61,
-          spa: 42,
+          def: 62,
+          spa: 41,
           spd: 51,
           spe: 42,
         },
@@ -267,8 +267,8 @@ export const FAMILY = defineFamily(
         base: {
           hp: 72,
           atk: 79,
-          def: 86,
-          spa: 58,
+          def: 87,
+          spa: 57,
           spd: 71,
           spe: 58,
         },
@@ -499,9 +499,9 @@ export const FAMILY = defineFamily(
         types: ['water'],
         base: {
           hp: 87,
-          atk: 108,
+          atk: 110,
           def: 103,
-          spa: 71,
+          spa: 69,
           spd: 85,
           spe: 70,
         },

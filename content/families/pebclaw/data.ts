@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'pebclaw',
       root: 'pebclaw',
-      forms: ['pebclaw', 'pebtor'],
+      forms: ['pebclaw', 'pebgrip', 'pebtor'],
       homeRegion: 'tidewater',
       branching: false,
     },
@@ -34,10 +34,10 @@ export const FAMILY = defineFamily(
         base: {
           hp: 62,
           atk: 57,
-          def: 91,
-          spa: 45,
+          def: 93,
+          spa: 38,
           spd: 50,
-          spe: 39,
+          spe: 40,
         },
         anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 30,
@@ -249,28 +249,261 @@ export const FAMILY = defineFamily(
         teachable: ['charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
         evolutions: [
           {
-            to: 'pebtor',
-            ep: 160,
+            to: 'pebgrip',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'pebgrip',
+        index: 1237,
+        familyId: 'pebclaw',
+        stage: 2,
+        final: false,
+        name: 'Pebgrip',
+        types: ['rock', 'water'],
+        base: {
+          hp: 77,
+          atk: 71,
+          def: 116,
+          spa: 48,
+          spd: 63,
+          spe: 49,
+        },
+        anatomy: ['claws', 'legs', 'shell'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stoneguard', 'tidecaller', 'bulwark'],
+        talentExtras: [
+          {
+            id: 'pebclaw-family-grit',
+            name: 'Pebclaw Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'pebclaw-family-focus',
+            name: 'Pebclaw Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'rock',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'pebble-shot',
+          },
+          {
+            level: 1,
+            moveId: 'foul-mist',
+          },
+          {
+            level: 1,
+            moveId: 'spray-shot',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'granite-set',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'current-ram',
+          },
+          {
+            level: 23,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 29,
+            moveId: 'geode-glint',
+          },
+          {
+            level: 35,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 42,
+            moveId: 'rubble-toss',
+          },
+          {
+            level: 50,
+            moveId: 'rain-chant',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'boulder-roll',
+          },
+          {
+            level: 88,
+            moveId: 'shard-scatter',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'crystal-ray',
+          },
+          {
+            level: 127,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 142,
+            moveId: 'crag-crash',
+          },
+          {
+            level: 158,
+            moveId: 'deluge-beam',
+          },
+          {
+            level: 175,
+            moveId: 'goad',
+          },
+          {
+            level: 193,
+            moveId: 'sand-call',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'monolith-drop',
+          },
+          {
+            level: 253,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 275,
+            moveId: 'riptide-rush',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'landslip-barrage',
+          },
+          {
+            level: 347,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'tidal-mend',
+          },
+          {
+            level: 430,
+            moveId: 'titan-press',
+          },
+          {
+            level: 460,
+            moveId: 'maelstrom-crush',
+          },
+        ],
+        movePlan: [
+          'pebble-shot',
+          'foul-mist',
+          'spray-shot',
+          'shoulder-bump',
+          'granite-set',
+          'sly-nip',
+          'current-ram',
+          'hold-fast',
+          'geode-glint',
+          'cheap-shot',
+          'rubble-toss',
+          'rain-chant',
+          'rolling-charge',
+          'gloom-pulse',
+          'boulder-roll',
+          'shard-scatter',
+          'crushing-hug',
+          'crystal-ray',
+          'ambush-maul',
+          'crag-crash',
+          'deluge-beam',
+          'goad',
+          'sand-call',
+          'all-in-rush',
+          'monolith-drop',
+          'dark-scheme',
+          'riptide-rush',
+          'grand-clamour',
+          'landslip-barrage',
+          'abyss-geyser',
+          'grim-reckoning',
+          'tidal-mend',
+          'titan-press',
+          'maelstrom-crush',
+        ],
+        teachable: ['charge', 'contact', 'guard', 'hazard', 'heal', 'recoil', 'weather'],
+        evolutions: [
+          {
+            to: 'pebtor',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'pebtor',
         index: 858,
         familyId: 'pebclaw',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Pebtor',
         types: ['rock', 'water'],
         base: {
-          hp: 91,
-          atk: 83,
-          def: 134,
-          spa: 66,
-          spd: 73,
-          spe: 57,
+          hp: 93,
+          atk: 84,
+          def: 138,
+          spa: 57,
+          spd: 74,
+          spe: 58,
         },
         anatomy: ['claws', 'legs', 'shell'],
         captureResistance: 65,
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'pebgrip',
+        habitats: ['rocky tidewater shores', 'oyster beds'],
+        climates: ['coast'],
+        underground: false,
+      },
+      {
         formId: 'pebtor',
         habitats: ['rocky tidewater shores', 'oyster beds'],
         climates: ['coast'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   pebclaw:
     'A tidewater stone crab whose shell grows like granite: it cracks oysters with one huge crusher claw, and it sits low and wide on splayed legs; the adult is crusted with barnacles and it lifts the crusher high to threaten.',
+  pebgrip: 'A developing crest and the emerging markings of Pebtor.',
   pebtor:
     'The carapace grows broader and a crown of barnacle cones crusts its rim. Oyster farmers count the cracked shells on the rocks each morning to tell how many Pebclaw live on the bed.',
 };

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -266,5 +267,5 @@ const slinkshade = form({
 
 export default {
   provenance: provenance('content/families/slinkpaw/brief.ts', 'P13', 1),
-  arts: [slinkpaw, slinkshade],
+  arts: growingStages([slinkpaw, slinkshade], ['slinkstep', 1, 0.992, -3, 0, 'm']),
 } satisfies FormArtModule;

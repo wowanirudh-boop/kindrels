@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, limb, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'slushtusk';
@@ -195,5 +196,5 @@ const slushtusk = form({
 
 export default {
   provenance: provenance('content/families/slushtusk/brief.ts', 'P13', 2),
-  arts: [slushtusk],
+  arts: growingStages([slushtusk], ['snowtusk', 19, 1, -9, 0, 'm'], ['slushcalf', 18, 0.9768, -1, 0, 'xs']),
 } satisfies FormArtModule;

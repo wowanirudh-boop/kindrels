@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -171,5 +172,5 @@ const beaconbill = form({
 
 export default {
   provenance: provenance('content/families/puffwick/brief.ts', 'pilot-a-v3', 3),
-  arts: [puffwick, beaconbill],
+  arts: growingStages([puffwick, beaconbill], ['puffflame', 4, 0.8694, -1, 0, 'm']),
 } satisfies FormArtModule;

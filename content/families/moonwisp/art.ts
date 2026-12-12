@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -193,5 +194,5 @@ const moonwisp = form({
 
 export default {
   provenance: provenance('content/families/moonwisp/brief.ts', 'P09', 1),
-  arts: [moonwisp],
+  arts: growingStages([moonwisp], ['wanelight', 4, 0.9953, -2, 19, 'm'], ['moonfleck', 14, 1, -2, 19, 'xs']),
 } satisfies FormArtModule;

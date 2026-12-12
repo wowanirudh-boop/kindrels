@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -182,5 +183,5 @@ const oxsickle = form({
 
 export default {
   provenance: provenance('content/families/oxsickle/brief.ts', 'P10', 1),
-  arts: [oxsickle],
+  arts: growingStages([oxsickle], ['scythorn', 0, 1, -3, -1, 'm'], ['oxbud', 1, 1, -3, -1, 'xs']),
 } satisfies FormArtModule;

@@ -22,10 +22,6 @@ const LEADERS = [
 const MISSES: Readonly<Record<string, readonly ('masher' | 'master')[]>> = {
   // Three Kindrels (GDD v0.72) against a party of eight: masher 100% here and at 24 battles.
   'canopy-hall-rootfall-master': ['masher'],
-  // Three Kindrels: masher 92% here, 96% at 24 battles.
-  'canopy-hall-pyramid-master': ['masher'],
-  // Six: masher 33% at this sample after thematic learnsets (highbough & reefmouth now pass).
-  'canopy-hall-sinkward-master': ['masher'],
 };
 
 describe('Canopy leaders: the skill gap at k = 4', () => {

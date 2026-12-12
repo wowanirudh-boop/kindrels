@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -194,5 +195,5 @@ const jemscope = form({
 
 export default {
   provenance: provenance('content/families/jemscope/brief.ts', 'P06', 1),
-  arts: [jemscope],
+  arts: growingStages([jemscope], ['farspark', 1, 0.9852, 1, 0, 'm'], ['jemblink', 18, 1, 4, 0, 'xs']),
 } satisfies FormArtModule;

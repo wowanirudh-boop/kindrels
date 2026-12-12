@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -317,5 +318,5 @@ const brewstrider = form({
 
 export default {
   provenance: provenance('content/families/brewdash/brief.ts', 'P01', 1),
-  arts: [brewdash, brewstrider],
+  arts: growingStages([brewdash, brewstrider], ['brewstride', 0, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

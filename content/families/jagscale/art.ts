@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -487,5 +488,5 @@ const jagsurge = form({
 
 export default {
   provenance: provenance('content/families/jagscale/brief.ts', 'P06', 1),
-  arts: [jagscale, jagbastion, jagsurge],
+  arts: growingStages([jagscale, jagbastion, jagsurge], ['jagcrest', 0, 1, 0, 1, 'm']),
 } satisfies FormArtModule;

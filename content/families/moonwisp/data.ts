@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'moonwisp',
-      root: 'moonwisp',
-      forms: ['moonwisp'],
+      root: 'moonfleck',
+      forms: ['moonfleck', 'wanelight', 'moonwisp'],
       homeRegion: 'canopy',
       branching: false,
     },
     forms: [
       {
-        id: 'moonwisp',
-        index: 221,
+        id: 'moonfleck',
+        index: 1003,
         familyId: 'moonwisp',
         stage: 1,
-        final: true,
-        name: 'Moonwisp',
+        final: false,
+        name: 'Moonfleck',
         types: ['ghost'],
         base: {
-          hp: 119,
-          atk: 106,
-          def: 84,
-          spa: 157,
-          spd: 112,
-          spe: 81,
+          hp: 62,
+          atk: 41,
+          def: 44,
+          spa: 82,
+          spd: 58,
+          spe: 43,
         },
         anatomy: ['legs', 'jaws', 'hands', 'tail', 'floating'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['duskstalker', 'arcanist', 'marksman'],
         talentExtras: [
           {
             id: 'moonwisp-family-grit',
-            name: 'Moonwisp Grit',
+            name: 'Moonfleck Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'moonwisp-family-focus',
-            name: 'Moonwisp Focus',
+            name: 'Moonfleck Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,7 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -126,7 +127,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 67,
-            moveId: 'rolling-charge',
+            moveId: 'bile-spit',
           },
           {
             level: 77,
@@ -223,7 +224,475 @@ export const FAMILY = defineFamily(
           'thought-lance',
           'grave-grasp',
           'lingering-dread',
-          'rolling-charge',
+          'bile-spit',
+          'calm-focus',
+          'ecliptic-swing',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'mind-spike',
+          'nebula-ray',
+          'steady-breath',
+          'phantom-surge',
+          'hollowing-gaze',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'wailing-tide',
+          'spectre-crash',
+          'mind-tempest',
+          'grand-clamour',
+          'neural-tide',
+          'nova-collapse',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'sound'],
+        evolutions: [
+          {
+            to: 'wanelight',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'wanelight',
+        index: 1004,
+        familyId: 'moonwisp',
+        stage: 2,
+        final: false,
+        name: 'Wanelight',
+        types: ['ghost'],
+        base: {
+          hp: 87,
+          atk: 58,
+          def: 62,
+          spa: 116,
+          spd: 82,
+          spe: 59,
+        },
+        anatomy: ['legs', 'jaws', 'hands', 'tail', 'floating'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['duskstalker', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'moonwisp-family-grit',
+            name: 'Moonfleck Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'moonwisp-family-focus',
+            name: 'Moonfleck Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ghost',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'spectral-tap',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 13,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 18,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 23,
+            moveId: 'fade-out',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 50,
+            moveId: 'grave-grasp',
+          },
+          {
+            level: 58,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 113,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 193,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 212,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 322,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'eerie-whisper',
+          'mind-prod',
+          'spectral-tap',
+          'stare-down',
+          'stardust-flick',
+          'shoulder-bump',
+          'wisp-bolt',
+          'fade-out',
+          'gravity-tug',
+          'hold-fast',
+          'thought-lance',
+          'grave-grasp',
+          'lingering-dread',
+          'bile-spit',
+          'calm-focus',
+          'ecliptic-swing',
+          'soul-siphon',
+          'wraith-raid',
+          'echo-burst',
+          'mind-spike',
+          'nebula-ray',
+          'steady-breath',
+          'phantom-surge',
+          'hollowing-gaze',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'wailing-tide',
+          'spectre-crash',
+          'mind-tempest',
+          'grand-clamour',
+          'neural-tide',
+          'nova-collapse',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'sound'],
+        evolutions: [
+          {
+            to: 'moonwisp',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'moonwisp',
+        index: 221,
+        familyId: 'moonwisp',
+        stage: 3,
+        final: true,
+        name: 'Moonwisp',
+        types: ['ghost'],
+        base: {
+          hp: 123,
+          atk: 83,
+          def: 88,
+          spa: 165,
+          spd: 116,
+          spe: 84,
+        },
+        anatomy: ['legs', 'jaws', 'hands', 'tail', 'floating'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['duskstalker', 'arcanist', 'marksman'],
+        talentExtras: [
+          {
+            id: 'moonwisp-family-grit',
+            name: 'Moonfleck Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'moonwisp-family-focus',
+            name: 'Moonfleck Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'ghost',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'eerie-whisper',
+          },
+          {
+            level: 1,
+            moveId: 'mind-prod',
+          },
+          {
+            level: 1,
+            moveId: 'spectral-tap',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'stardust-flick',
+          },
+          {
+            level: 13,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 18,
+            moveId: 'wisp-bolt',
+          },
+          {
+            level: 23,
+            moveId: 'fade-out',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'thought-lance',
+          },
+          {
+            level: 50,
+            moveId: 'grave-grasp',
+          },
+          {
+            level: 58,
+            moveId: 'lingering-dread',
+          },
+          {
+            level: 67,
+            moveId: 'bile-spit',
+          },
+          {
+            level: 77,
+            moveId: 'calm-focus',
+          },
+          {
+            level: 88,
+            moveId: 'ecliptic-swing',
+          },
+          {
+            level: 100,
+            moveId: 'soul-siphon',
+          },
+          {
+            level: 113,
+            moveId: 'wraith-raid',
+          },
+          {
+            level: 127,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 142,
+            moveId: 'mind-spike',
+          },
+          {
+            level: 158,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 175,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 193,
+            moveId: 'phantom-surge',
+          },
+          {
+            level: 212,
+            moveId: 'hollowing-gaze',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'wailing-tide',
+          },
+          {
+            level: 322,
+            moveId: 'spectre-crash',
+          },
+          {
+            level: 347,
+            moveId: 'mind-tempest',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'neural-tide',
+          },
+          {
+            level: 430,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'eerie-whisper',
+          'mind-prod',
+          'spectral-tap',
+          'stare-down',
+          'stardust-flick',
+          'shoulder-bump',
+          'wisp-bolt',
+          'fade-out',
+          'gravity-tug',
+          'hold-fast',
+          'thought-lance',
+          'grave-grasp',
+          'lingering-dread',
+          'bile-spit',
           'calm-focus',
           'ecliptic-swing',
           'soul-siphon',
@@ -247,11 +716,29 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'drain', 'guard', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'moonfleck',
+        habitats: [
+          'the ruin pillars of the step-pyramid plaza at night',
+          'the canopy crown under a full moon',
+        ],
+        climates: ['forest'],
+        underground: false,
+      },
+      {
+        formId: 'wanelight',
+        habitats: [
+          'the ruin pillars of the step-pyramid plaza at night',
+          'the canopy crown under a full moon',
+        ],
+        climates: ['forest'],
+        underground: false,
+      },
       {
         formId: 'moonwisp',
         habitats: [
@@ -267,6 +754,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  moonwisp:
+  moonfleck:
     'A colossal spectral tarsier that leaps between the ruin pillars by moonlight: enormous moon eyes ringed in glow, bat-like ears, long fingers with disc pads, and lower legs and tail that fade into mist tatters.',
+  wanelight: 'A developing crest and the emerging markings of Moonwisp.',
+  moonwisp:
+    'Single legendary form: an upright furred tarsier with moon eyes, hovering on mist-tattered legs. Pillar-keepers leave the plaza lamps unlit on full-moon nights so Moonwisp can find its way between the pillars by its own eyes.',
 };

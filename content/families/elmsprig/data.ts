@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['grass'],
         base: {
           hp: 45,
-          atk: 58,
+          atk: 59,
           def: 56,
-          spa: 42,
+          spa: 41,
           spd: 54,
           spe: 42,
         },
@@ -99,7 +99,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -107,7 +107,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -217,9 +217,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'glimmer',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'halo-strike',
           'bramble-swipe',
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['grass'],
         base: {
           hp: 62,
-          atk: 86,
+          atk: 87,
           def: 78,
-          spa: 58,
+          spa: 57,
           spd: 75,
           spe: 58,
         },
@@ -332,7 +332,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -340,7 +340,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -450,9 +450,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'glimmer',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'halo-strike',
           'bramble-swipe',
@@ -498,11 +498,11 @@ export const FAMILY = defineFamily(
         name: 'Elmbastion',
         types: ['grass'],
         base: {
-          hp: 87,
-          atk: 101,
-          def: 96,
-          spa: 72,
-          spd: 93,
+          hp: 88,
+          atk: 103,
+          def: 97,
+          spa: 67,
+          spd: 94,
           spe: 68,
         },
         anatomy: ['legs', 'jaws', 'claws'],
@@ -565,7 +565,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 18,
-            moveId: 'leaf-dart',
+            moveId: 'clod-hurl',
           },
           {
             level: 23,
@@ -573,7 +573,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 29,
-            moveId: 'clod-hurl',
+            moveId: 'leaf-dart',
           },
           {
             level: 35,
@@ -683,9 +683,9 @@ export const FAMILY = defineFamily(
           'sticky-sap',
           'glimmer',
           'stare-down',
-          'leaf-dart',
-          'sap-sip',
           'clod-hurl',
+          'sap-sip',
+          'leaf-dart',
           'quick-step',
           'halo-strike',
           'bramble-swipe',

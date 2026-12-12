@@ -1,4 +1,5 @@
 import type { FormArtModule, PaletteSlot } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -306,9 +307,12 @@ function adult(o: Adult) {
 
 export default {
   provenance: provenance('content/families/folihop/brief.ts', 'p04', 1),
-  arts: [
-    folihop,
-    adult({ id: 'foliscythe', pal: palette, ghosted: false }),
-    adult({ id: 'folighast', pal: ghost, ghosted: true }),
-  ],
+  arts: growingStages(
+    [
+      folihop,
+      adult({ id: 'foliscythe', pal: palette, ghosted: false }),
+      adult({ id: 'folighast', pal: ghost, ghosted: true }),
+    ],
+    ['folispring', 4, 0.9995, 2, -1, 'm'],
+  ),
 } satisfies FormArtModule;

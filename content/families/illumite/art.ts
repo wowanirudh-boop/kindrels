@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -292,5 +293,5 @@ const illumipede = form({
 
 export default {
   provenance: provenance('content/families/illumite/brief.ts', 'p04', 1),
-  arts: [illumite, illumipede],
+  arts: growingStages([illumite, illumipede], ['illusheen', 16, 1, -4, -1, 'm']),
 } satisfies FormArtModule;

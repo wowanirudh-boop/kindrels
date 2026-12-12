@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'dalafleece',
-      root: 'dalafleece',
-      forms: ['dalafleece'],
+      root: 'dalatuft',
+      forms: ['dalatuft', 'fleecurl', 'dalafleece'],
       homeRegion: 'terrace',
       branching: false,
     },
     forms: [
       {
-        id: 'dalafleece',
-        index: 58,
+        id: 'dalatuft',
+        index: 911,
         familyId: 'dalafleece',
         stage: 1,
-        final: true,
-        name: 'Dalafleece',
+        final: false,
+        name: 'Dalatuft',
         types: ['normal'],
         base: {
-          hp: 165,
-          atk: 118,
-          def: 106,
-          spa: 90,
-          spd: 91,
-          spe: 76,
+          hp: 87,
+          atk: 61,
+          def: 54,
+          spa: 38,
+          spd: 47,
+          spe: 39,
         },
         anatomy: ['legs', 'tail', 'jaws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['ironfist', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'dalafleece-family-grit',
-            name: 'Dalafleece Grit',
+            name: 'Dalatuft Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'dalafleece-family-focus',
-            name: 'Dalafleece Focus',
+            name: 'Dalatuft Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 5,
+            moveId: 'mandible-nip',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 18,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'chitter',
+          },
+          {
+            level: 35,
+            moveId: 'inner-force',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'goad',
+          },
+          {
+            level: 88,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'stare-down',
+          'mandible-nip',
+          'sly-nip',
+          'snap-jab',
+          'hold-fast',
+          'quick-step',
+          'chitter',
+          'inner-force',
+          'cheap-shot',
+          'steady-breath',
+          'rolling-charge',
+          'gloom-pulse',
+          'goad',
+          'rising-knee',
+          'crushing-hug',
+          'echo-burst',
+          'guard-breaker',
+          'drone-wave',
+          'husk-breaker',
+          'iron-stance',
+          'bracing-stance',
+          'all-in-rush',
+          'dark-scheme',
+          'eclipse-rend',
+          'mountain-breaker',
+          'grand-clamour',
+          'titan-press',
+          'chrysalis-flare',
+          'grim-reckoning',
+          'second-wind',
+          'hive-onslaught',
+          'vanguard-smash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'fleecurl',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'fleecurl',
+        index: 912,
+        familyId: 'dalafleece',
+        stage: 2,
+        final: false,
+        name: 'Fleecurl',
+        types: ['normal'],
+        base: {
+          hp: 126,
+          atk: 90,
+          def: 80,
+          spa: 56,
+          spd: 69,
+          spe: 57,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'dalafleece-family-grit',
+            name: 'Dalatuft Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dalafleece-family-focus',
+            name: 'Dalatuft Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'stare-down',
+          },
+          {
+            level: 5,
+            moveId: 'mandible-nip',
+          },
+          {
+            level: 9,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 13,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 18,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'chitter',
+          },
+          {
+            level: 35,
+            moveId: 'inner-force',
+          },
+          {
+            level: 42,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 50,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'goad',
+          },
+          {
+            level: 88,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 158,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 175,
+            moveId: 'iron-stance',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 253,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'titan-press',
+          },
+          {
+            level: 347,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 373,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 400,
+            moveId: 'second-wind',
+          },
+          {
+            level: 430,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 460,
+            moveId: 'vanguard-smash',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'stare-down',
+          'mandible-nip',
+          'sly-nip',
+          'snap-jab',
+          'hold-fast',
+          'quick-step',
+          'chitter',
+          'inner-force',
+          'cheap-shot',
+          'steady-breath',
+          'rolling-charge',
+          'gloom-pulse',
+          'goad',
+          'rising-knee',
+          'crushing-hug',
+          'echo-burst',
+          'guard-breaker',
+          'drone-wave',
+          'husk-breaker',
+          'iron-stance',
+          'bracing-stance',
+          'all-in-rush',
+          'dark-scheme',
+          'eclipse-rend',
+          'mountain-breaker',
+          'grand-clamour',
+          'titan-press',
+          'chrysalis-flare',
+          'grim-reckoning',
+          'second-wind',
+          'hive-onslaught',
+          'vanguard-smash',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
+        evolutions: [
+          {
+            to: 'dalafleece',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'dalafleece',
+        index: 58,
+        familyId: 'dalafleece',
+        stage: 3,
+        final: true,
+        name: 'Dalafleece',
+        types: ['normal'],
+        base: {
+          hp: 170,
+          atk: 120,
+          def: 108,
+          spa: 77,
+          spd: 93,
+          spe: 78,
+        },
+        anatomy: ['legs', 'tail', 'jaws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['ironfist', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'dalafleece-family-grit',
+            name: 'Dalatuft Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dalafleece-family-focus',
+            name: 'Dalatuft Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'normal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'dalatuft',
+        habitats: ['the highest grazing terraces', 'the mist meadows below the pass'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'fleecurl',
+        habitats: ['the highest grazing terraces', 'the mist meadows below the pass'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'dalafleece',
         habitats: ['the highest grazing terraces', 'the mist meadows below the pass'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  dalafleece:
+  dalatuft:
     'The herd-mother: a vast long-necked camelid whose cream fleece hangs in long locks and gathers into a heavy ruff on her chest and neck; she ploughed the first terraces.',
+  fleecurl: 'A developing crest and the emerging markings of Dalafleece.',
+  dalafleece:
+    'Single form: a towering long-necked camelid, head held high, with a fleece train to the ground. One of the trio of terrace builders: Dalafleece ploughed the first terraces with her forefeet while her herd trod the soil firm; herders still leave her the first shearing.',
 };

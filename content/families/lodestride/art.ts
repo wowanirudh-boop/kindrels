@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -200,5 +201,9 @@ const lodestride = form({
 
 export default {
   provenance: provenance('content/families/lodestride/brief.ts', batch, 1),
-  arts: [lodestride],
+  arts: growingStages(
+    [lodestride],
+    ['magnetrot', 0, 0.9927, -2, -1, 'm'],
+    ['lodeling', 1, 0.9927, -2, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

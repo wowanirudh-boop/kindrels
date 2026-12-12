@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   claws,
   el,
@@ -341,5 +342,5 @@ const draftwyrm = form({
 
 export default {
   provenance: provenance('content/families/draftkite/brief.ts', 'p03', 1),
-  arts: [draftkite, draftwyrm],
+  arts: growingStages([draftkite, draftwyrm], ['driftkite', 16, 1, 1, -1, 'm']),
 } satisfies FormArtModule;

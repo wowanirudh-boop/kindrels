@@ -7,10 +7,47 @@
     <style>
       html, body { margin: 0; height: 100%; background: #10141c; overflow: hidden; }
       #game { width: 100vw; height: 100vh; }
+      #title-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(20, 26, 44, .22) 0%, transparent 35%, transparent 65%, rgba(16, 22, 34, .45) 100%),
+          url('/art/title/horizons.webp') center 55% / cover no-repeat,
+          linear-gradient(180deg, #28345a 0%, #7b6c9a 48%, #f2a98a 78%, #ffd9a0 100%);
+      }
+      html[data-kr-title] #title-backdrop { display: block; }
+      #title-loading {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        margin: -10px;
+        box-sizing: border-box;
+        border: 2px solid #fff7e850;
+        border-top-color: #fff7e8;
+        border-radius: 50%;
+        animation: kr-loading-spin 1.2s linear infinite;
+      }
+      html[data-kr-title="ready"] #title-loading { display: none; }
+      @keyframes kr-loading-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        #title-loading { animation: none; }
+      }
     </style>
+    <script>
+      const scene = new URLSearchParams(location.search).get('scene');
+      if (scene === null || scene === 'play') document.documentElement.dataset.krTitle = 'loading';
+    </script>
   </head>
   <body>
     <div id="game"></div>
+    <div id="title-backdrop">
+      <div id="title-loading" role="status" aria-label="Loading"></div>
+    </div>
     <script type="module" src="/src/game/boot/main.ts"></script>
   </body>
 </html>

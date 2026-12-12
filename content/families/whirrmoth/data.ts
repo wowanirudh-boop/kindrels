@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'whirrmoth',
       root: 'whirrmoth',
-      forms: ['whirrmoth', 'tempestmoth'],
+      forms: ['whirrmoth', 'whirrsilk', 'tempestmoth'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Whirrmoth',
         types: ['air', 'bug'],
         base: {
-          hp: 46,
-          atk: 53,
-          def: 46,
-          spa: 55,
-          spd: 48,
-          spe: 87,
+          hp: 47,
+          atk: 46,
+          def: 47,
+          spa: 56,
+          spd: 49,
+          spe: 90,
         },
         anatomy: ['wings', 'floating'],
         captureResistance: 30,
@@ -83,7 +83,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 5,
@@ -213,7 +213,240 @@ export const FAMILY = defineFamily(
         movePlan: [
           'breeze-cut',
           'sneer',
-          'mandible-nip',
+          'cinder-flick',
+          'stare-down',
+          'buffeting-wind',
+          'sly-nip',
+          'chitter',
+          'whistling-wind',
+          'leaf-dart',
+          'hold-fast',
+          'swarm-darts',
+          'gale-slice',
+          'gloom-pulse',
+          'steady-breath',
+          'favouring-wind',
+          'rolling-charge',
+          'drone-wave',
+          'vortex-lance',
+          'canopy-beam',
+          'husk-breaker',
+          'umbral-wave',
+          'echo-burst',
+          'gale-call',
+          'locust-storm',
+          'thread-trap',
+          'verdant-siphon',
+          'skyfall-strike',
+          'grand-clamour',
+          'chrysalis-flare',
+          'forest-fury',
+          'hive-onslaught',
+          'jetstream-burst',
+          'bracing-stance',
+          'zenith-plunge',
+        ],
+        teachable: ['beam', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'priority', 'weather'],
+        evolutions: [
+          {
+            to: 'whirrsilk',
+            ep: 100,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+      },
+      {
+        id: 'whirrsilk',
+        index: 1234,
+        familyId: 'whirrmoth',
+        stage: 2,
+        final: false,
+        name: 'Whirrsilk',
+        types: ['air', 'bug'],
+        base: {
+          hp: 58,
+          atk: 57,
+          def: 58,
+          spa: 69,
+          spd: 61,
+          spe: 112,
+        },
+        anatomy: ['wings', 'floating'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'wildgrowth', 'tempo'],
+        talentExtras: [
+          {
+            id: 'whirrmoth-family-grit',
+            name: 'Whirrmoth Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'whirrmoth-family-focus',
+            name: 'Whirrmoth Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 1,
+            moveId: 'sneer',
+          },
+          {
+            level: 1,
+            moveId: 'cinder-flick',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 13,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 18,
+            moveId: 'chitter',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'leaf-dart',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'swarm-darts',
+          },
+          {
+            level: 50,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 58,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 67,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 100,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 113,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 127,
+            moveId: 'canopy-beam',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'umbral-wave',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'locust-storm',
+          },
+          {
+            level: 232,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 253,
+            moveId: 'verdant-siphon',
+          },
+          {
+            level: 275,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'hive-onslaught',
+          },
+          {
+            level: 400,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 430,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-plunge',
+          },
+        ],
+        movePlan: [
+          'breeze-cut',
+          'sneer',
+          'cinder-flick',
           'stare-down',
           'buffeting-wind',
           'sly-nip',
@@ -250,27 +483,27 @@ export const FAMILY = defineFamily(
         evolutions: [
           {
             to: 'tempestmoth',
-            ep: 160,
+            ep: 450,
             conditions: [],
           },
         ],
-        obtain: ['wild'],
+        obtain: ['evolution'],
       },
       {
         id: 'tempestmoth',
         index: 846,
         familyId: 'whirrmoth',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Tempestmoth',
         types: ['air', 'bug'],
         base: {
-          hp: 73,
-          atk: 83,
-          def: 73,
-          spa: 87,
-          spd: 76,
-          spe: 139,
+          hp: 74,
+          atk: 73,
+          def: 74,
+          spa: 89,
+          spd: 78,
+          spe: 143,
         },
         anatomy: ['wings', 'floating'],
         captureResistance: 65,
@@ -316,7 +549,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 1,
-            moveId: 'mandible-nip',
+            moveId: 'cinder-flick',
           },
           {
             level: 5,
@@ -446,7 +679,7 @@ export const FAMILY = defineFamily(
         movePlan: [
           'breeze-cut',
           'sneer',
-          'mandible-nip',
+          'cinder-flick',
           'stare-down',
           'buffeting-wind',
           'sly-nip',
@@ -492,6 +725,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'whirrsilk',
+        habitats: ['flowering cliff ledges', 'wind-scoured meadows on the shelves'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'tempestmoth',
         habitats: ['flowering cliff ledges', 'wind-scoured meadows on the shelves'],
         climates: ['plains'],
@@ -505,6 +744,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   whirrmoth:
     'A hummingbird hawk-moth of the high shelves: a plump furry body that hovers on swept crescent wings and sips with a long proboscis.',
+  whirrsilk: 'A developing crest and the emerging markings of Tempestmoth.',
   tempestmoth:
     'Longer swept wings raised high, a larger tail fan, and the proboscis uncoiled into a long sipping arc. Its wings hum so fast that shelf herders use a Whirrmoth to find which way the wind will turn.',
 };

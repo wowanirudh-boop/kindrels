@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -188,5 +189,5 @@ const hopleaf = form({
 
 export default {
   provenance: provenance('content/families/hopleaf/brief.ts', 'P06', 1),
-  arts: [hopleaf],
+  arts: growingStages([hopleaf], ['springfrond', 1, 1, -5, -1, 'm'], ['hopseed', 14, 1, -5, -1, 'xs']),
 } satisfies FormArtModule;

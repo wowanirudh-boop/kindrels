@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ci, el, form, lw, motion, pa, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'crinoplume';
@@ -192,5 +193,5 @@ const crinoplume = form({
 
 export default {
   provenance: provenance('content/families/crinoplume/brief.ts', 'p16', 3),
-  arts: [crinoplume],
+  arts: growingStages([crinoplume], ['silkplume', 0, 1, 0, 11, 'm'], ['crinlet', 14, 1, 0, 11, 'xs']),
 } satisfies FormArtModule;

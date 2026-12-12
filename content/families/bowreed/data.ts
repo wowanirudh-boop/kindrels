@@ -33,9 +33,9 @@ export const FAMILY = defineFamily(
         types: ['bug'],
         base: {
           hp: 42,
-          atk: 73,
+          atk: 74,
           def: 48,
-          spa: 41,
+          spa: 40,
           spd: 41,
           spe: 50,
         },
@@ -167,7 +167,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -175,7 +175,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -234,9 +234,9 @@ export const FAMILY = defineFamily(
           'canopy-beam',
           'echo-burst',
           'thread-trap',
-          'locust-storm',
-          'dark-scheme',
           'all-in-rush',
+          'dark-scheme',
+          'locust-storm',
           'eclipse-rend',
           'hive-onslaught',
           'chrysalis-flare',
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['bug'],
         base: {
           hp: 58,
-          atk: 101,
+          atk: 102,
           def: 66,
-          spa: 57,
+          spa: 56,
           spd: 57,
           spe: 76,
         },
@@ -400,7 +400,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -408,7 +408,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -467,9 +467,9 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'echo-burst',
           'thread-trap',
-          'locust-storm',
-          'gale-call',
           'all-in-rush',
+          'gale-call',
+          'locust-storm',
           'skyfall-strike',
           'hive-onslaught',
           'chrysalis-flare',
@@ -499,9 +499,9 @@ export const FAMILY = defineFamily(
         types: ['bug'],
         base: {
           hp: 71,
-          atk: 125,
+          atk: 126,
           def: 83,
-          spa: 71,
+          spa: 70,
           spd: 71,
           spe: 94,
         },
@@ -633,7 +633,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 212,
-            moveId: 'locust-storm',
+            moveId: 'all-in-rush',
           },
           {
             level: 232,
@@ -641,7 +641,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 253,
-            moveId: 'all-in-rush',
+            moveId: 'locust-storm',
           },
           {
             level: 275,
@@ -700,9 +700,9 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'echo-burst',
           'thread-trap',
-          'locust-storm',
-          'gale-call',
           'all-in-rush',
+          'gale-call',
+          'locust-storm',
           'skyfall-strike',
           'hive-onslaught',
           'chrysalis-flare',

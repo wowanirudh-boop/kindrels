@@ -340,7 +340,7 @@ export const TIDEWATER_ROUTE_TRAINERS: readonly TrainerSpot[] = [
     rel: [420, 450],
     story: 500,
     ai: 'defensive',
-    team: ['cogwhorl', 'jagscale>jagbastion', 'hauntmite'],
+    team: ['cogwhorl', 'jagscale', 'hauntmite'],
     intro: 'The dunes are full of shells. Some of them still bite.',
     defeat: 'Another fossil for the collection: my pride.',
     after: 'Old channel markers under the sand. The delta mouth was here, once.',

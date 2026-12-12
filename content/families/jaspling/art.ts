@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -475,5 +476,5 @@ const jaspernight = form({
 
 export default {
   provenance: provenance('content/families/jaspling/brief.ts', 'P06', 1),
-  arts: [jaspling, jaspermaw, jaspernight],
+  arts: growingStages([jaspling, jaspermaw, jaspernight], ['jasprout', 18, 1, 7, 0, 'm']),
 } satisfies FormArtModule;

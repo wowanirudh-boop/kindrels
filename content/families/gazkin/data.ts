@@ -32,10 +32,10 @@ export const FAMILY = defineFamily(
         name: 'Gazkin',
         types: ['normal', 'grass'],
         base: {
-          hp: 63,
+          hp: 64,
           atk: 59,
           def: 48,
-          spa: 46,
+          spa: 45,
           spd: 55,
           spe: 46,
         },
@@ -155,7 +155,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
@@ -231,7 +231,7 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'echo-burst',
+          'blaze-rush',
           'favouring-wind',
           'all-in-rush',
           'eclipse-rend',
@@ -266,9 +266,9 @@ export const FAMILY = defineFamily(
         types: ['normal', 'grass'],
         base: {
           hp: 85,
-          atk: 90,
+          atk: 91,
           def: 64,
-          spa: 62,
+          spa: 61,
           spd: 74,
           spe: 62,
         },
@@ -388,7 +388,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
@@ -464,7 +464,7 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'echo-burst',
+          'blaze-rush',
           'favouring-wind',
           'all-in-rush',
           'eclipse-rend',
@@ -510,9 +510,9 @@ export const FAMILY = defineFamily(
         types: ['normal', 'grass'],
         base: {
           hp: 104,
-          atk: 111,
+          atk: 112,
           def: 79,
-          spa: 76,
+          spa: 75,
           spd: 91,
           spe: 76,
         },
@@ -632,7 +632,7 @@ export const FAMILY = defineFamily(
           },
           {
             level: 158,
-            moveId: 'echo-burst',
+            moveId: 'blaze-rush',
           },
           {
             level: 175,
@@ -708,7 +708,7 @@ export const FAMILY = defineFamily(
           'timber-fall',
           'deluge-beam',
           'canopy-beam',
-          'echo-burst',
+          'blaze-rush',
           'favouring-wind',
           'all-in-rush',
           'eclipse-rend',

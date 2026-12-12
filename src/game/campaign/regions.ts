@@ -16,11 +16,13 @@
  *   track STARTERS-CORE; species by track STARTERS-DATA). Every region must have one.
  */
 
+import { YOUNG_LEGENDARY_HABITATS } from '../../../content/catalog/youngLegendaries';
 import { CONTENT } from '../../../content/index';
 import { withCouncilPlan } from '../../../content/story/councilPlans';
 import type { ContentDb } from '../../contracts/content';
 import type { FamilyData } from '../../contracts/form';
 import {
+  type FamilyId,
   type FormId,
   type HabitatId,
   REGION_IDS,
@@ -29,7 +31,7 @@ import {
   type TypeId,
 } from '../../contracts/ids';
 import { type Difficulty, type HallDef, type TrainerDef, trainerOnDifficulty } from '../../contracts/trainer';
-import type { Climate, HabitatDef, RegionCatalog, RegionDef } from '../../contracts/world';
+import type { Climate, HabitatDef, HabitatSlot, RegionCatalog, RegionDef } from '../../contracts/world';
 import { championOfEight, championSpread } from '../../engine/competition/championTeam';
 import { hallMasterTeamSize } from '../../engine/halls';
 import { EVOLVED_SPAWN_RULES, withEvolvedSlots } from '../../engine/world/encounters/evolved';
@@ -164,7 +166,45 @@ export function formClimates(): ReadonlyMap<FormId, readonly Climate[]> {
  */
 export function evolvedCatalog(catalog: RegionCatalog): Set<FormId> {
   const c = CONTENT.catalogs.get(catalog.regionId) ?? catalog;
-  return new Set<FormId>([...c.exclusive, ...c.shared]);
+  return new Set<FormId>(
+    [...c.exclusive, ...c.shared].filter((id) => {
+      const form = CONTENT.forms.get(id);
+      // The former single-form families retain their original family ID on the final form.
+      return !form?.final || String(form.id) !== String(form.familyId);
+    }),
+  );
+}
+
+/** Add fixed-odds young legendary slots after ordinary evolved slots have been chosen. */
+function withYoungLegendaries(region: RegionId, habitats: readonly HabitatDef[]): HabitatDef[] {
+  const pools = new Map(habitats.map((h) => [h.id as string, h]));
+  const extra = new Map<string, HabitatSlot[]>();
+  for (const [familyId, first, middle] of YOUNG_LEGENDARY_HABITATS[region]) {
+    const family = CONTENT.families.get(familyId as FamilyId);
+    for (const [stage, pool, chancePerMille] of [
+      [1, first, 5],
+      [2, middle, 1],
+    ] as const) {
+      const form = family?.forms.map((id) => CONTENT.forms.get(id)).find((f) => f?.stage === stage);
+      const levels = pools.get(pool)?.slots[0]?.relLevel;
+      if (!levels || !form?.legendary || form.final || !form.obtain.includes('wild'))
+        throw new Error(`invalid young legendary stage ${stage} for ${familyId} in ${pool}`);
+      const [lo, hi] = levels;
+      const mid = Math.floor((lo + hi) / 2);
+      const slot: HabitatSlot = {
+        formId: form.id,
+        weight: 1,
+        chancePerMille,
+        relLevel: stage === 1 ? [lo, mid] : [mid, hi],
+        rarity: 'very-rare',
+      };
+      extra.set(pool, [...(extra.get(pool) ?? []), slot]);
+    }
+  }
+  return habitats.map((h) => {
+    const slots = extra.get(h.id);
+    return slots ? { ...h, slots: [...h.slots, ...slots] } : h;
+  });
 }
 
 /** The region folder a glob path names. */
@@ -308,7 +348,7 @@ function buildPack(folder: string): RegionPack | null {
   return {
     id: def.id,
     def: { ...def, hallIds: t.hallOrder },
-    habitats,
+    habitats: withYoungLegendaries(def.id, habitats),
     triggers,
     quests,
     beats,

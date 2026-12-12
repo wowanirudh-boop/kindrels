@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'yorelume',
-      root: 'yorelume',
-      forms: ['yorelume'],
+      root: 'yorelit',
+      forms: ['yorelit', 'relicglow', 'yorelume'],
       homeRegion: 'first-wilds',
       branching: false,
     },
     forms: [
       {
-        id: 'yorelume',
-        index: 379,
+        id: 'yorelit',
+        index: 1085,
         familyId: 'yorelume',
         stage: 1,
-        final: true,
-        name: 'Yorelume',
+        final: false,
+        name: 'Yorelit',
         types: ['light', 'normal'],
         base: {
-          hp: 131,
-          atk: 124,
-          def: 89,
-          spa: 114,
-          spd: 105,
-          spe: 74,
+          hp: 54,
+          atk: 69,
+          def: 48,
+          spa: 46,
+          spd: 57,
+          spe: 47,
         },
         anatomy: ['legs', 'tail', 'jaws', 'horns'],
-        captureResistance: 90,
-        xpYield: 1.5,
-        talentPaths: ['flamekeeper', 'ironfist', 'marathoner'],
+        captureResistance: 30,
+        xpYield: 0.8,
+        talentPaths: ['flamekeeper', 'ironfist', 'bruiser'],
         talentExtras: [
           {
             id: 'yorelume-family-grit',
-            name: 'Yorelume Grit',
+            name: 'Yorelit Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'yorelume-family-focus',
-            name: 'Yorelume Focus',
+            name: 'Yorelit Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 29,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 175,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 430,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'glimmer',
+          'snap-jab',
+          'gentle-glow',
+          'stare-down',
+          'halo-strike',
+          'sweep-kick',
+          'prism-dart',
+          'quick-step',
+          'swoop',
+          'radiant-mend',
+          'gale-slice',
+          'gleam-lance',
+          'rolling-charge',
+          'drowsy-pollen',
+          'crushing-hug',
+          'dawn-ray',
+          'guard-breaker',
+          'silver-mist',
+          'echo-burst',
+          'timber-fall',
+          'bracing-stance',
+          'all-in-rush',
+          'gale-call',
+          'radiant-rush',
+          'mountain-breaker',
+          'grand-clamour',
+          'daystar-smite',
+          'forest-fury',
+          'titan-press',
+          'lumen-ward',
+          'ironbark-ram',
+          'zenith-radiance',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
+        evolutions: [
+          {
+            to: 'relicglow',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'relicglow',
+        index: 1086,
+        familyId: 'yorelume',
+        stage: 2,
+        final: false,
+        name: 'Relicglow',
+        types: ['light', 'normal'],
+        base: {
+          hp: 81,
+          atk: 105,
+          def: 73,
+          spa: 71,
+          spd: 86,
+          spe: 72,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'ironfist', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'yorelume-family-grit',
+            name: 'Yorelit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'yorelume-family-focus',
+            name: 'Yorelit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'light',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 5,
+            moveId: 'snap-jab',
+          },
+          {
+            level: 9,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 23,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 29,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'drowsy-pollen',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 127,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 142,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 158,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 175,
+            moveId: 'timber-fall',
+          },
+          {
+            level: 193,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 275,
+            moveId: 'mountain-breaker',
+          },
+          {
+            level: 298,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 322,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 347,
+            moveId: 'forest-fury',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 430,
+            moveId: 'ironbark-ram',
+          },
+          {
+            level: 460,
+            moveId: 'zenith-radiance',
+          },
+        ],
+        movePlan: [
+          'shoulder-bump',
+          'battle-cry',
+          'glimmer',
+          'snap-jab',
+          'gentle-glow',
+          'stare-down',
+          'halo-strike',
+          'sweep-kick',
+          'prism-dart',
+          'quick-step',
+          'swoop',
+          'radiant-mend',
+          'gale-slice',
+          'gleam-lance',
+          'rolling-charge',
+          'drowsy-pollen',
+          'crushing-hug',
+          'dawn-ray',
+          'guard-breaker',
+          'silver-mist',
+          'echo-burst',
+          'timber-fall',
+          'bracing-stance',
+          'all-in-rush',
+          'gale-call',
+          'radiant-rush',
+          'mountain-breaker',
+          'grand-clamour',
+          'daystar-smite',
+          'forest-fury',
+          'titan-press',
+          'lumen-ward',
+          'ironbark-ram',
+          'zenith-radiance',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
+        evolutions: [
+          {
+            to: 'yorelume',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'yorelume',
+        index: 379,
+        familyId: 'yorelume',
+        stage: 3,
+        final: true,
+        name: 'Yorelume',
+        types: ['light', 'normal'],
+        base: {
+          hp: 119,
+          atk: 136,
+          def: 96,
+          spa: 86,
+          spd: 112,
+          spe: 88,
+        },
+        anatomy: ['legs', 'tail', 'jaws', 'horns'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['flamekeeper', 'ironfist', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'yorelume-family-grit',
+            name: 'Yorelit Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'yorelume-family-focus',
+            name: 'Yorelit Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'light',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'heal', 'recoil', 'sound'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'yorelit',
+        habitats: ['the first nest', 'the ancient grassland at dawn'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'relicglow',
+        habitats: ['the first nest', 'the ancient grassland at dawn'],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'yorelume',
         habitats: ['the first nest', 'the ancient grassland at dawn'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  yorelume:
+  yorelit:
     'The Firstborn: the first Kindrel, a vast and gentle long-necked grazer of ivory hide marked with dawn gold, its small head crowned by a halo of pale living antler. It sleeps beneath the first nest, and no force can make it change.',
+  relicglow: 'A developing crest and the emerging markings of Yorelume.',
+  yorelume:
+    'Single legendary form: a towering grazer with a halo of pale antler. Every Kindrel that has ever hatched carries a little of the Firstborn; when it wakes, all of them turn to face the first nest.',
 };

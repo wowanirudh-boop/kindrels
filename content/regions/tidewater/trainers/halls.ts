@@ -55,9 +55,9 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
       // away. The first leg cut (curve1) keeps the ace and the water Kindrels: Bullfry and Langlet.
       archetype: 'tide-pull',
       team: [
-        'bullfry@water-charm:tide-pull,spray-shot,mandible-nip,shoulder-bump',
+        'bullfry@water-charm:tide-pull,spray-shot,frost-nip,shoulder-bump',
         'nookfern:sticky-sap,dig-in,thorn-flick,shoulder-bump',
-        'bobspin:spray-shot,mandible-nip,battle-cry,shoulder-bump',
+        'bobspin:spray-shot,mandible-nip,buffeting-wind,shoulder-bump',
       ],
       intro: 'The tide turns twice a day here. Let us see if you can turn with it.',
       defeat: 'You stepped out of the pull and came back fresh. Take the Tide Crest.',
@@ -124,7 +124,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
       archetype: 'guard-and-strike',
       format: 'doubles',
       team: [
-        'bullfry@water-charm:hold-fast,biting-chill,tide-pull,spray-shot',
+        'bullfry@water-charm:hold-fast,biting-chill,tide-pull,frost-nip',
         'charlug~-30:kindle,cinder-flick,shoulder-bump,sly-nip',
         'bilgewig~60:hold-fast,stare-down,silk-snare,mandible-nip',
       ],
@@ -196,10 +196,10 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
       archetype: 'spark-tempo',
       team: [
         'cymbolt@electric-charm:hold-fast,jolt-dash,scale-swipe,static-nip',
-        'tanglewisp>tanglevolt:dim-thoughts,spectral-tap,sly-nip,eerie-whisper',
+        'tanglewisp:dim-thoughts,spectral-tap,mind-prod,eerie-whisper',
         'tinsbill:static-nip,glimmer,breeze-cut,gentle-glow',
         'revclick:static-nip,mandible-nip,mind-prod,silk-snare',
-        'cablefry:static-hum,static-nip,pebble-shot,shoulder-bump',
+        'cablefry:static-hum,static-nip,cinder-flick,breeze-cut',
         'flitglow',
       ],
       intro: 'The barges move between rounds. So do my Kindrels. Keep up.',
@@ -267,7 +267,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
       archetype: 'salt-and-sting',
       team: [
         'spurbrawl@bug-charm:venom-prick,gall-strike,hold-fast,snap-jab',
-        'chimarrow:venom-prick,bile-spit,hold-fast,spectral-tap',
+        'chimarrow:stare-down,bile-spit,hold-fast,spectral-tap',
         'bowreed:silk-snare,hold-fast,chitter,mandible-nip',
         'coronip:bile-spit,mind-prod,hold-fast,dim-thoughts',
         'nettlepuff:venom-prick,buffeting-wind,hold-fast,breeze-cut',
@@ -340,7 +340,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
         'nivisnout:hold-fast,stare-down,glacier-glide,mandible-nip',
         'firnfinch>firnlammer:hold-fast,stare-down,whistling-wind,rime-dart',
         'cindrime:hold-fast,stare-down,rime-dart,cinder-flick',
-        'crysflit:hold-fast,biting-chill,static-nip,rime-dart',
+        'crysflit:hold-fast,biting-chill,breeze-cut,rime-dart',
         'icequill:hold-fast,biting-chill,frost-nip,bile-spit',
         'chillcurl',
         'cobblecalf',
@@ -409,7 +409,7 @@ export const TIDEWATER_HALL_TRAINERS: readonly TrainerSpot[] = (
       classId: 'artificer',
       archetype: 'slow-boil',
       team: [
-        'oasthatch>oastcrown@fire-charm:hold-fast,ash-cloud,hot-paw,halo-strike',
+        'oasthatch>oastcrown@fire-charm:hold-fast,ash-cloud,hot-paw,cinder-flick',
         'ruckspur>ruckblaze:battle-cry,hot-paw,snap-jab,hold-fast',
         'ignitad>ignaugur:hold-fast,dim-thoughts,thought-lance,cinder-flick',
         'brewdash:hold-fast,tide-pull,current-ram,cinder-flick',

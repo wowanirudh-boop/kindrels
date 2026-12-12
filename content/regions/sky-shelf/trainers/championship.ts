@@ -10,6 +10,7 @@
  * final stage. Councillors field seven Kindrels and the champion eight, from the region's
  * catalog; each councillor has a theme, and together they cover the shelf's climates.
  */
+import type { FormId } from '../../../../src/contracts/ids';
 import type { TrainerDef } from '../../../../src/contracts/trainer';
 import { type EntrantTierName, fam, kitted, member, mv, trainer } from './common';
 import { SKY_SHELF_HALL_JUNIORS, SKY_SHELF_HALL_MASTERS } from './halls';
@@ -140,15 +141,31 @@ export const SKY_SHELF_CHAMPION: TrainerDef = trainer({
   defeat: 'The shelf has a new name to remember. Well fought, champion.',
 });
 
+const aldo = SKY_SHELF_HALL_MASTERS.find((t) => t.id === 'sky-shelf-master-aldo');
+if (!aldo) throw new Error('Mindforge is missing its hall master');
+const aldoEntrant: TrainerDef = {
+  ...aldo,
+  team: {
+    ...aldo.team,
+    members: aldo.team.members.map((m) =>
+      m.familyId === 'humdrom' ? { ...m, formOverride: 'humseer' as FormId } : m,
+    ),
+  },
+};
+
 /**
  * Authored trainers who return as championship entrants (about twelve, §3.8), with their tier.
  * Hall masters return as A or B; route and hall trainers as B to D, by where they stood in the
  * region. Their teams are their authored ones, built at championship levels and stage.
  */
-export const SKY_SHELF_RETURNING: readonly { trainerId: string; tier: EntrantTierName }[] = [
+export const SKY_SHELF_RETURNING: readonly {
+  trainerId: string;
+  tier: EntrantTierName;
+  trainer?: TrainerDef;
+}[] = [
   { trainerId: 'sky-shelf-master-wyn', tier: 'A' },
   { trainerId: 'sky-shelf-master-marit', tier: 'A' },
-  { trainerId: 'sky-shelf-master-aldo', tier: 'B' },
+  { trainerId: aldo.id, tier: 'B', trainer: aldoEntrant },
   { trainerId: 'sky-shelf-hall5-sefa', tier: 'B' },
   { trainerId: 'sky-shelf-shatter-bastian', tier: 'B' },
   { trainerId: 'sky-shelf-shatter-alder', tier: 'B' },

@@ -193,7 +193,7 @@ td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height
     moves: 'level-up moves',
     types: 'types',
   };
-  $('subtitle').textContent = `Every Kindrel in the current build (main ${meta.commit}, design doc ${meta.version}). Data and art exported from the game's content.`;
+  $('subtitle').textContent = `Every Kindrel in the current build (based on ${meta.commit}, design doc ${meta.version}). Data and art exported from the game's content.`;
   $('summary').innerHTML = Object.entries(meta.counts)
     .map(([k, v]) => `<span class="summary">${v} ${esc(summaryLabels[k] || k)}</span>`)
     .join('');
@@ -270,8 +270,8 @@ td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height
       ? table(
           ['Region', 'Habitat', 'Chance', 'Rarity', 'Conditions'],
           f.habitats.map((h) => `<tr><td>${esc(h.region)}</td><td>${esc(h.habitat)}</td><td>${esc(h.chance)}</td><td>${esc(cap(h.rarity))}</td><td>${esc(h.conditions)}</td></tr>`),
-        ) + '<p class="note">Chance is the share of listed habitat weights; encounter conditions can change the available pool.</p>'
-      : `<p class="about">${f.legendary ? 'Seek this legendary during endgame content.' : f.obtainMethods.includes('evolution') ? 'Obtain through evolution.' : `Obtained by: ${f.obtainMethods.map(cap).join(', ')}.`}</p>`;
+        ) + '<p class="note">Young legendary odds are fixed. Other odds depend on which encounters are available.</p>'
+      : `<p class="about">${f.legendary ? 'Evolve its middle form or seek this legendary during its special encounter.' : f.obtainMethods.includes('evolution') ? 'Obtain through evolution.' : `Obtained by: ${f.obtainMethods.map(cap).join(', ')}.`}</p>`;
     const learn = table(
       ['Lv', 'Move', 'Type', 'Cat.', 'Pow', 'Acc'],
       f.learnset.map((l) => {

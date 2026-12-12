@@ -1,4 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import type { PieceOpts } from '../../art/plans/kit';
 import {
   ca,
@@ -433,5 +434,5 @@ const nacrebrawl = form({
 
 export default {
   provenance: provenance('content/families/nacrab/brief.ts', 'ART2-C', 2),
-  arts: [eyeCap(nacrab), eyeCap(nacrestone), nacrebrawl],
+  arts: growingStages([eyeCap(nacrab), eyeCap(nacrestone), nacrebrawl], ['naclamp', 14, 0.9762, 1, 0, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { el, form, lf, lw, mk, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'sepiro';
@@ -256,5 +257,5 @@ const sepiomind = form({
 
 export default {
   provenance: provenance('content/families/sepiro/brief.ts', 'pilot-b', 1),
-  arts: [sepiro, sepiomind],
+  arts: growingStages([sepiro, sepiomind], ['seprill', 0, 1, -2, 3, 'm']),
 } satisfies FormArtModule;

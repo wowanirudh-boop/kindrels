@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lw, motion, pa, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'nectwade';
@@ -314,5 +315,5 @@ const nectopond = form({
 
 export default {
   provenance: provenance('content/families/nectwade/brief.ts', 'P10', 2),
-  arts: [nectwade, nectopond],
+  arts: growingStages([nectwade, nectopond], ['nectstride', 0, 1, 0, 2, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -337,5 +338,5 @@ const wynclipse = form({
 
 export default {
   provenance: provenance('content/families/wynmote/brief.ts', batch, 2),
-  arts: [wynmote, wynclipse],
+  arts: growingStages([wynmote, wynclipse], ['wynspark', 3, 1, 0, 0, 'm']),
 } satisfies FormArtModule;

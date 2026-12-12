@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -258,5 +259,5 @@ const wallowquake = form({
 
 export default {
   provenance: provenance('content/families/wallowmud/brief.ts', 'p15', 1),
-  arts: [wallowmud, wallowquake],
+  arts: growingStages([wallowmud, wallowquake], ['wallowbank', 3, 1, -16, 0, 'm']),
 } satisfies FormArtModule;

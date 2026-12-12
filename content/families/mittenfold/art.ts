@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -269,5 +270,5 @@ const mittenglow = form({
 
 export default {
   provenance: provenance('content/families/mittenfold/brief.ts', 'P09', 3),
-  arts: [mittenfold, mittenglow],
+  arts: growingStages([mittenfold, mittenglow], ['mittencurl', 0, 0.9118, 14, 0, 'm']),
 } satisfies FormArtModule;

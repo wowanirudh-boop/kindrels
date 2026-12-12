@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -250,5 +251,5 @@ const pyrescythe = form({
 
 export default {
   provenance: provenance('content/families/pyrepray/brief.ts', 'P11', 1),
-  arts: [pyrepray, pyrescythe],
+  arts: growingStages([pyrepray, pyrescythe], ['pyrefan', 0, 1, 5, 1, 'm']),
 } satisfies FormArtModule;

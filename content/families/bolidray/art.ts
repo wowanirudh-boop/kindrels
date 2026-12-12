@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   el,
@@ -155,5 +156,5 @@ const bolidray = form({
 
 export default {
   provenance: provenance('content/families/bolidray/brief.ts', 'P01', 1),
-  arts: [bolidray],
+  arts: growingStages([bolidray], ['streakfin', 1, 0.9797, 4, 0, 'm'], ['coalskip', 18, 0.9868, 4, 0, 'xs']),
 } satisfies FormArtModule;

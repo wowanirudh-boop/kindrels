@@ -1,4 +1,5 @@
 import type { FormArt, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -218,5 +219,9 @@ function eyeCap(a: FormArt): FormArt {
 
 export default {
   provenance: provenance('content/families/cuspecter/brief.ts', 'T23d', 2),
-  arts: [eyeCap(cuspecter)],
+  arts: growingStages(
+    [eyeCap(cuspecter)],
+    ['crescentveil', 4, 0.9761, 2, -1, 'm'],
+    ['cuspirit', 14, 1, 2, -1, 'xs'],
+  ),
 } satisfies FormArtModule;

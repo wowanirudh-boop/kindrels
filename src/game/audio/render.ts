@@ -4,8 +4,9 @@
  */
 import { MUSIC } from '../../../content/audio/music';
 import { SFX, type SfxId } from '../../../content/audio/sfx';
-import { compileSong, playLayer, playVoice, SongCursor } from '../../platform/audio';
+import { compileSong, playLayer, SongCursor } from '../../platform/audio';
 import { Mixer } from '../../platform/audio/mixer';
+import { playMusicNote } from '../../platform/audio/music';
 
 export interface RenderStats {
   seconds: number;
@@ -77,8 +78,7 @@ export async function renderOffline(id: string, seconds: number, withWav = false
       if (!voice || !out) continue;
       notes++;
       if (starts.length < 32 && !starts.includes(n.time)) starts.push(n.time);
-      if (n.drum) playVoice(ctx, out, voice, { drum: n.drum }, n.time, n.dur);
-      else for (const m of n.midi) playVoice(ctx, out, voice, { midi: m }, n.time, n.dur);
+      playMusicNote(ctx, out, voice, n, n.time);
     }
   }
   const data = (await ctx.startRendering()).getChannelData(0);

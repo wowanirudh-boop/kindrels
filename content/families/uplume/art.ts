@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -148,5 +149,5 @@ const uplume = form({
 
 export default {
   provenance: provenance('content/families/uplume/brief.ts', 'P12', 1),
-  arts: [uplume],
+  arts: growingStages([uplume], ['airplume', 2, 0.9458, 9, 7, 'm'], ['updown', 18, 0.9864, 11, 7, 'xs']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, jointLeg, lw, motion, pc, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'rimspark';
@@ -256,5 +257,5 @@ const rimspark = form({
 
 export default {
   provenance: provenance('content/families/rimspark/brief.ts', 'P12', 1),
-  arts: [rimspark],
+  arts: growingStages([rimspark], ['flashrim', 18, 0.9707, 1, 0, 'm'], ['rimvolt', 4, 1, -3, 0, 'xs']),
 } satisfies FormArtModule;

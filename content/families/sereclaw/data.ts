@@ -18,7 +18,7 @@ export const FAMILY = defineFamily(
     family: {
       id: 'sereclaw',
       root: 'sereclaw',
-      forms: ['sereclaw', 'sereblade'],
+      forms: ['sereclaw', 'sereslash', 'sereblade'],
       homeRegion: 'canopy',
       branching: false,
     },
@@ -32,12 +32,12 @@ export const FAMILY = defineFamily(
         name: 'Sereclaw',
         types: ['bug', 'dark'],
         base: {
-          hp: 51,
-          atk: 89,
-          def: 49,
-          spa: 51,
-          spd: 51,
-          spe: 67,
+          hp: 49,
+          atk: 87,
+          def: 46,
+          spa: 45,
+          spd: 48,
+          spe: 65,
         },
         anatomy: ['legs', 'claws', 'jaws'],
         captureResistance: 30,
@@ -249,28 +249,261 @@ export const FAMILY = defineFamily(
         teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
         evolutions: [
           {
-            to: 'sereblade',
-            ep: 160,
+            to: 'sereslash',
+            ep: 100,
             conditions: [],
           },
         ],
         obtain: ['wild'],
       },
       {
+        id: 'sereslash',
+        index: 1239,
+        familyId: 'sereclaw',
+        stage: 2,
+        final: false,
+        name: 'Sereslash',
+        types: ['bug', 'dark'],
+        base: {
+          hp: 63,
+          atk: 111,
+          def: 60,
+          spa: 59,
+          spd: 62,
+          spe: 83,
+        },
+        anatomy: ['legs', 'claws', 'jaws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['wildgrowth', 'duskstalker', 'bruiser'],
+        talentExtras: [
+          {
+            id: 'sereclaw-family-grit',
+            name: 'Sereclaw Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'sereclaw-family-focus',
+            name: 'Sereclaw Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'bug',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'mandible-nip',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'sly-nip',
+          },
+          {
+            level: 5,
+            moveId: 'stare-down',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'silk-snare',
+          },
+          {
+            level: 18,
+            moveId: 'cheap-shot',
+          },
+          {
+            level: 23,
+            moveId: 'quick-step',
+          },
+          {
+            level: 29,
+            moveId: 'chitter',
+          },
+          {
+            level: 35,
+            moveId: 'gall-strike',
+          },
+          {
+            level: 42,
+            moveId: 'shade-swipe',
+          },
+          {
+            level: 50,
+            moveId: 'goad',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gloom-pulse',
+          },
+          {
+            level: 77,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 88,
+            moveId: 'swarm-signal',
+          },
+          {
+            level: 100,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 113,
+            moveId: 'ambush-maul',
+          },
+          {
+            level: 127,
+            moveId: 'blight-pulse',
+          },
+          {
+            level: 142,
+            moveId: 'husk-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'drone-wave',
+          },
+          {
+            level: 175,
+            moveId: 'corroding-claw',
+          },
+          {
+            level: 193,
+            moveId: 'dark-scheme',
+          },
+          {
+            level: 212,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 232,
+            moveId: 'eclipse-rend',
+          },
+          {
+            level: 253,
+            moveId: 'gale-call',
+          },
+          {
+            level: 275,
+            moveId: 'locust-storm',
+          },
+          {
+            level: 298,
+            moveId: 'titan-press',
+          },
+          {
+            level: 322,
+            moveId: 'grim-reckoning',
+          },
+          {
+            level: 347,
+            moveId: 'acid-maw',
+          },
+          {
+            level: 373,
+            moveId: 'chrysalis-flare',
+          },
+          {
+            level: 400,
+            moveId: 'thread-trap',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'hive-onslaught',
+          },
+        ],
+        movePlan: [
+          'mandible-nip',
+          'buffeting-wind',
+          'sly-nip',
+          'stare-down',
+          'breeze-cut',
+          'silk-snare',
+          'cheap-shot',
+          'quick-step',
+          'chitter',
+          'gall-strike',
+          'shade-swipe',
+          'goad',
+          'rolling-charge',
+          'gloom-pulse',
+          'favouring-wind',
+          'swarm-signal',
+          'crushing-hug',
+          'ambush-maul',
+          'blight-pulse',
+          'husk-breaker',
+          'drone-wave',
+          'corroding-claw',
+          'dark-scheme',
+          'all-in-rush',
+          'eclipse-rend',
+          'gale-call',
+          'locust-storm',
+          'titan-press',
+          'grim-reckoning',
+          'acid-maw',
+          'chrysalis-flare',
+          'thread-trap',
+          'zenith-plunge',
+          'hive-onslaught',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'drain', 'guard', 'hazard', 'interrupt', 'powder', 'sound'],
+        evolutions: [
+          {
+            to: 'sereblade',
+            ep: 450,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution'],
+      },
+      {
         id: 'sereblade',
         index: 862,
         familyId: 'sereclaw',
-        stage: 2,
+        stage: 3,
         final: true,
         name: 'Sereblade',
         types: ['bug', 'dark'],
         base: {
-          hp: 74,
-          atk: 128,
+          hp: 75,
+          atk: 130,
           def: 69,
-          spa: 73,
-          spd: 72,
-          spe: 102,
+          spa: 68,
+          spd: 73,
+          spe: 103,
         },
         anatomy: ['legs', 'claws', 'jaws', 'wings'],
         captureResistance: 65,
@@ -503,6 +736,12 @@ export const FAMILY = defineFamily(
         underground: false,
       },
       {
+        formId: 'sereslash',
+        habitats: ['leaf litter on high branches', 'withered vines over the ruins'],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
         formId: 'sereblade',
         habitats: ['leaf litter on high branches', 'withered vines over the ruins'],
         climates: ['plains'],
@@ -516,6 +755,7 @@ export const FAMILY = defineFamily(
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
   sereclaw:
     'A dead-leaf mantis that hides as a withered wine-red leaf in the canopy and strikes with crescent raptorial forelegs.',
+  sereslash: 'A developing crest and the emerging markings of Sereblade.',
   sereblade:
     'Adult: the neck shield grows into a tall hooded leaf crest, leaf-veined wings fold over the abdomen, and the blades are raised to strike. In autumn the canopy holds more Sereclaws than leaves; nobody can tell which until one moves.',
 };

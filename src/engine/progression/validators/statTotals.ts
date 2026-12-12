@@ -1,21 +1,13 @@
-/**
- * Base stat bands (creatures-progression draft §3.1; design document §12 v0.26). Confidence
- * medium: the ranges are validator bands the pacing simulation may retune.
- *
- * A form's kind comes from its line: the stage count of the longest line through it (its
- * stage plus the most stages below it), or `legendary`. Each stat is 20–180 (legendary up
- * to 200), each total lies in its stage's range, and every evolution adds at least 60 to
- * the total (individual stats may fall).
- */
+/** Base stat bands and evolution gains (design document §12). */
 import type { ContentDb } from '../../../contracts/content';
-import { STAT_KEYS } from '../../../contracts/form';
+import { type FormDef, STAT_KEYS } from '../../../contracts/form';
 import { baseTotal } from '../stats/stats';
 import { stagesBelow } from './evolutionGraph';
 import type { CatalogIssue } from './issues';
 
 export type LineKind = 'single' | 'two-stage' | 'three-stage' | 'legendary';
 
-/** Inclusive [min, max] base stat totals per stage, by line kind. */
+/** Legacy generation bands, kept to reproduce existing forms' totals. */
 export const STAT_TOTAL_BANDS: Readonly<Record<LineKind, readonly (readonly [number, number])[]>> =
   Object.freeze({
     single: [[450, 540]],
@@ -30,6 +22,20 @@ export const STAT_TOTAL_BANDS: Readonly<Record<LineKind, readonly (readonly [num
     ],
     legendary: [[580, 680]],
   });
+
+/** Inclusive base stat totals for each stage (v0.83). */
+export const V083_STAT_TOTAL_BANDS = {
+  regular: [
+    [280, 340],
+    [400, 460],
+    [500, 549],
+  ],
+  legendary: [
+    [320, 360],
+    [440, 490],
+    [580, 680],
+  ],
+} as const;
 
 export const MIN_BASE_STAT = 20;
 export const MAX_BASE_STAT = 180;
@@ -54,7 +60,18 @@ export const MIN_EVOLUTION_TOTAL_GAIN = 60;
 
 const LINE_KINDS: readonly LineKind[] = ['single', 'two-stage', 'three-stage'];
 
-export function validateStatTotals(db: Pick<ContentDb, 'forms'>): CatalogIssue[] {
+function legacyBand(form: FormDef, forms: Pick<ContentDb, 'forms'>['forms']) {
+  const lineLength = form.stage + stagesBelow(forms, form.id);
+  const kind = form.legendary ? 'legendary' : LINE_KINDS[lineLength - 1];
+  const range = kind ? STAT_TOTAL_BANDS[kind][form.legendary ? 0 : form.stage - 1] : undefined;
+  if (!range || form.legendary || form.evolutions.length !== 0) return range;
+  return [Math.max(range[0], FINAL_TOTAL_BAND[0]), Math.min(range[1], FINAL_TOTAL_BAND[1])] as const;
+}
+
+export function validateStatTotals(
+  db: Pick<ContentDb, 'forms'>,
+  threeStageProgression = true,
+): CatalogIssue[] {
   const issues: CatalogIssue[] = [];
   for (const form of db.forms.values()) {
     const max = form.legendary ? MAX_LEGENDARY_BASE_STAT : MAX_BASE_STAT;
@@ -69,31 +86,30 @@ export function validateStatTotals(db: Pick<ContentDb, 'forms'>): CatalogIssue[]
     }
 
     const total = baseTotal(form.base);
-    const lineLength = form.stage + stagesBelow(db.forms, form.id);
-    const kind: LineKind | undefined = form.legendary ? 'legendary' : LINE_KINDS[lineLength - 1];
-    const range = kind ? STAT_TOTAL_BANDS[kind][kind === 'legendary' ? 0 : form.stage - 1] : undefined;
+    const kind = form.legendary ? 'legendary' : 'regular';
+    const range = threeStageProgression
+      ? V083_STAT_TOTAL_BANDS[kind][form.stage - 1]
+      : legacyBand(form, db.forms);
     if (!range)
       issues.push({
         code: 'total-out-of-band',
         formId: form.id,
-        message: `${form.id} is stage ${form.stage} of a ${lineLength}-stage line, which has no stat band`,
+        message: `${form.id} has no base stat band for ${kind} stage ${form.stage}`,
       });
-    const outOfStageBand = !range || total < range[0] || total > range[1];
-    if (range && outOfStageBand)
+    else if (total < range[0] || total > range[1])
       issues.push({
         code: 'total-out-of-band',
         formId: form.id,
         message: `${form.id} base total ${total} is outside ${range[0]}–${range[1]} (${kind}, stage ${form.stage})`,
       });
 
-    // One issue per form: a total already outside its stage band is not reported twice.
-    if (!outOfStageBand && !form.legendary && form.evolutions.length === 0) {
-      const [lo, hi] = FINAL_TOTAL_BAND;
-      if (total < lo || total > hi)
+    if (threeStageProgression) {
+      const weakAttack = form.base.atk <= form.base.spa ? 'atk' : 'spa';
+      if (STAT_KEYS.some((key) => key !== weakAttack && form.base[weakAttack] >= form.base[key]))
         issues.push({
-          code: 'total-out-of-band',
+          code: 'attack-not-specialised',
           formId: form.id,
-          message: `${form.id} is a final form with base total ${total}, outside ${lo}–${hi} (v0.77)`,
+          message: `${form.id} base ${weakAttack} must be strictly below every other base stat`,
         });
     }
 

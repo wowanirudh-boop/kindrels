@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -286,5 +287,5 @@ const murkshroud = form({
 
 export default {
   provenance: provenance('content/families/murkshroud/brief.ts', 'P09', 1),
-  arts: [murkshroud],
+  arts: growingStages([murkshroud], ['dimcloak', 3, 0.9531, 4, 1, 'm'], ['murkmote', 19, 0.94, -3, 1, 'xs']),
 } satisfies FormArtModule;

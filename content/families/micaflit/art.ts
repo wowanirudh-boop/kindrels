@@ -1,4 +1,5 @@
 import type { FormArtModule, MarkingSpec, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, claws, el, form, lw, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'micaflit';
@@ -344,5 +345,5 @@ const micaglide = form({
 
 export default {
   provenance: provenance('content/families/micaflit/brief.ts', 'P09', 2),
-  arts: [micaflit, micaglide],
+  arts: growingStages([micaflit, micaglide], ['micaglint', 0, 1, -4, 5, 'm']),
 } satisfies FormArtModule;

@@ -1,10 +1,18 @@
-﻿import { execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync, writeFileSync } from 'node:fs';
 import { BRIEF_LOADERS, CONTENT } from '../../content/index';
 import { TYPE_IDS } from '../../src/contracts/ids';
+import type { HabitatSlot } from '../../src/contracts/world';
 import { STAMINA_COST } from '../../src/engine/battle/core/constants';
 import { regionPacks } from '../../src/game/campaign/regions';
 import { TYPE_STYLES } from '../../src/game/ui/types/typeStyle';
+
+function encounterChance(slots: readonly HabitatSlot[], slot: HabitatSlot): string {
+  if (slot.chancePerMille !== undefined) return `${slot.chancePerMille / 10}%`;
+  const reserved = slots.reduce((sum, s) => sum + (s.chancePerMille ?? 0), 0);
+  const total = slots.reduce((sum, s) => sum + (s.chancePerMille ? 0 : s.weight), 0);
+  return `${Math.round((slot.weight / total) * (1000 - reserved)) / 10}%`;
+}
 
 export async function buildGuide() {
   const packs = [...regionPacks().values()];
@@ -58,7 +66,7 @@ export async function buildGuide() {
             .map((s) => ({
               region: p.def.name,
               habitat: h.biome,
-              chance: `${Math.round((s.weight / h.slots.reduce((n, slot) => n + slot.weight, 0)) * 1000) / 10}%`,
+              chance: encounterChance(h.slots, s),
               rarity: s.rarity,
               conditions: [
                 h.method,
@@ -87,11 +95,28 @@ export async function buildGuide() {
         catalogRegions: [...CONTENT.catalogs.values()]
           .filter((c) => [...c.exclusive, ...c.shared].includes(f.id))
           .map((c) => c.regionId),
-        obtainedBy: f.legendary ? 'legendary' : f.obtain.includes('wild') ? 'wild' : 'evolution',
+        obtainedBy: f.obtain.includes('legendary')
+          ? 'legendary'
+          : f.obtain.includes('wild')
+            ? 'wild'
+            : 'evolution',
         obtainMethods: f.obtain,
         captureResistance: f.captureResistance,
         talentPaths: f.talentPaths,
-        about: briefs.get(f.familyId) ?? '',
+        about: [
+          f.final
+            ? ''
+            : f.stage === 1
+              ? `${f.name} grows into ${members.find((m) => m.stage === 2)?.name}.`
+              : `${f.name} evolves from ${members.find((m) => m.stage === 1)?.name} and can become ${members
+                  .filter((m) => m.final)
+                  .map((m) => m.name)
+                  .join(' or ')}.`,
+          `${f.name} favours ${f.base.atk > f.base.spa ? 'physical' : 'special'} attacks.`,
+          briefs.get(f.familyId),
+        ]
+          .filter(Boolean)
+          .join(' '),
         evolutions,
         habitats,
         learnset: f.learnset.map((l) => ({ lv: l.level, moveId: l.moveId })),
@@ -117,13 +142,13 @@ export async function buildGuide() {
   );
   const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
   const meta = {
-    version: 'v0.82',
+    version: 'v0.84',
     commit,
     counts: {
       forms: forms.length,
       families: CONTENT.families.size,
       finals: forms.filter((f) => f.isFinal).length,
-      legendaries: forms.filter((f) => f.legendary).length,
+      legendaries: forms.filter((f) => f.legendary && f.isFinal).length,
       moves: CONTENT.moves.size,
       types: types.length,
     },

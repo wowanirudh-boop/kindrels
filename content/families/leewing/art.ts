@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -239,5 +240,5 @@ const leewing = form({
 
 export default {
   provenance: provenance('content/families/leewing/brief.ts', 'P08', 1),
-  arts: [leewing],
+  arts: growingStages([leewing], ['breezepin', 0, 0.9962, -2, 0, 'm'], ['leepuff', 2, 0.9962, -2, 0, 'xs']),
 } satisfies FormArtModule;

@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'quillumen',
-      root: 'quillumen',
-      forms: ['quillumen'],
+      root: 'quillip',
+      forms: ['quillip', 'gleamquill', 'quillumen'],
       homeRegion: 'fjord',
       branching: false,
     },
     forms: [
       {
-        id: 'quillumen',
-        index: 166,
+        id: 'quillip',
+        index: 971,
         familyId: 'quillumen',
         stage: 1,
-        final: true,
-        name: 'Quillumen',
+        final: false,
+        name: 'Quillmote',
         types: ['light'],
         base: {
-          hp: 126,
-          atk: 98,
-          def: 94,
-          spa: 114,
-          spd: 105,
-          spe: 95,
+          hp: 67,
+          atk: 48,
+          def: 49,
+          spa: 60,
+          spd: 54,
+          spe: 50,
         },
         anatomy: ['beak', 'wings', 'legs'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['flamekeeper', 'marathoner', 'medic'],
         talentExtras: [
           {
             id: 'quillumen-family-grit',
-            name: 'Quillumen Grit',
+            name: 'Quillmote Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'quillumen-family-focus',
-            name: 'Quillumen Focus',
+            name: 'Quillmote Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 113,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 127,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 193,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 212,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 322,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'gale-call',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'buffeting-wind',
+          'shoulder-bump',
+          'gentle-glow',
+          'breeze-cut',
+          'stare-down',
+          'prism-dart',
+          'halo-strike',
+          'gravity-tug',
+          'hold-fast',
+          'whistling-wind',
+          'gleam-lance',
+          'radiant-mend',
+          'gale-slice',
+          'rolling-charge',
+          'steady-breath',
+          'dawn-ray',
+          'silver-mist',
+          'nebula-ray',
+          'echo-burst',
+          'vortex-lance',
+          'bolide-crash',
+          'lumen-ward',
+          'radiant-rush',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'zenith-radiance',
+          'daystar-smite',
+          'jetstream-burst',
+          'grand-clamour',
+          'nova-collapse',
+          'gale-call',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'gleamquill',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'gleamquill',
+        index: 972,
+        familyId: 'quillumen',
+        stage: 2,
+        final: false,
+        name: 'Gleamquill',
+        types: ['light'],
+        base: {
+          hp: 93,
+          atk: 67,
+          def: 68,
+          spa: 84,
+          spd: 77,
+          spe: 69,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['flamekeeper', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'quillumen-family-grit',
+            name: 'Quillmote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'quillumen-family-focus',
+            name: 'Quillmote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'light',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'glimmer',
+          },
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'gentle-glow',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'prism-dart',
+          },
+          {
+            level: 23,
+            moveId: 'halo-strike',
+          },
+          {
+            level: 29,
+            moveId: 'gravity-tug',
+          },
+          {
+            level: 35,
+            moveId: 'hold-fast',
+          },
+          {
+            level: 42,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 50,
+            moveId: 'gleam-lance',
+          },
+          {
+            level: 58,
+            moveId: 'radiant-mend',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'dawn-ray',
+          },
+          {
+            level: 113,
+            moveId: 'silver-mist',
+          },
+          {
+            level: 127,
+            moveId: 'nebula-ray',
+          },
+          {
+            level: 142,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'bolide-crash',
+          },
+          {
+            level: 193,
+            moveId: 'lumen-ward',
+          },
+          {
+            level: 212,
+            moveId: 'radiant-rush',
+          },
+          {
+            level: 232,
+            moveId: 'pulsar-burst',
+          },
+          {
+            level: 253,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 275,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-radiance',
+          },
+          {
+            level: 322,
+            moveId: 'daystar-smite',
+          },
+          {
+            level: 347,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 373,
+            moveId: 'grand-clamour',
+          },
+          {
+            level: 400,
+            moveId: 'nova-collapse',
+          },
+          {
+            level: 430,
+            moveId: 'gale-call',
+          },
+          {
+            level: 460,
+            moveId: 'titan-press',
+          },
+        ],
+        movePlan: [
+          'glimmer',
+          'buffeting-wind',
+          'shoulder-bump',
+          'gentle-glow',
+          'breeze-cut',
+          'stare-down',
+          'prism-dart',
+          'halo-strike',
+          'gravity-tug',
+          'hold-fast',
+          'whistling-wind',
+          'gleam-lance',
+          'radiant-mend',
+          'gale-slice',
+          'rolling-charge',
+          'steady-breath',
+          'dawn-ray',
+          'silver-mist',
+          'nebula-ray',
+          'echo-burst',
+          'vortex-lance',
+          'bolide-crash',
+          'lumen-ward',
+          'radiant-rush',
+          'pulsar-burst',
+          'bracing-stance',
+          'all-in-rush',
+          'zenith-radiance',
+          'daystar-smite',
+          'jetstream-burst',
+          'grand-clamour',
+          'nova-collapse',
+          'gale-call',
+          'titan-press',
+        ],
+        teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'quillumen',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'quillumen',
+        index: 166,
+        familyId: 'quillumen',
+        stage: 3,
+        final: true,
+        name: 'Quillumen',
+        types: ['light'],
+        base: {
+          hp: 128,
+          atk: 93,
+          def: 94,
+          spa: 115,
+          spd: 106,
+          spe: 96,
+        },
+        anatomy: ['beak', 'wings', 'legs'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['flamekeeper', 'marathoner', 'medic'],
+        talentExtras: [
+          {
+            id: 'quillumen-family-grit',
+            name: 'Quillmote Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'spa',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'quillumen-family-focus',
+            name: 'Quillmote Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'light',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['beam', 'bite', 'charge', 'contact', 'guard', 'heal', 'powder', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'quillip',
+        habitats: ['Beaconholm lighthouse', 'sea cliffs', 'fjords'],
+        climates: ['cold', 'coast'],
+        underground: false,
+      },
+      {
+        formId: 'gleamquill',
+        habitats: ['Beaconholm lighthouse', 'sea cliffs', 'fjords'],
+        climates: ['cold', 'coast'],
+        underground: false,
+      },
       {
         formId: 'quillumen',
         habitats: ['Beaconholm lighthouse', 'sea cliffs', 'fjords'],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  quillumen:
+  quillip:
     'The ancient lighthouse heron of Beaconholm: a towering heron whose crest of long plumes fans out like a lighthouse lens and carries the light itself.',
+  gleamquill: 'A developing crest and the emerging markings of Quillumen.',
+  quillumen:
+    'Single form (legendary): the story anchor of the Fjord Isles. When Quillumen leaves its perch, Beaconholm’s lighthouse goes dark, and every keeper on the Isles knows the old heron has gone to look for something.',
 };

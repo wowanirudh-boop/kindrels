@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -276,5 +277,5 @@ const wakemane = form({
 
 export default {
   provenance: provenance('content/families/wakefoal/brief.ts', 'p15', 1),
-  arts: [wakefoal, wakemane],
+  arts: growingStages([wakefoal, wakemane], ['wakecolt', 0, 1, -10, -1, 'm']),
 } satisfies FormArtModule;

@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'pewtalon',
-      root: 'pewtalon',
-      forms: ['pewtalon'],
+      root: 'pewpeep',
+      forms: ['pewpeep', 'steepleclaw', 'pewtalon'],
       homeRegion: 'sky-shelf',
       branching: false,
     },
     forms: [
       {
-        id: 'pewtalon',
-        index: 275,
+        id: 'pewpeep',
+        index: 1033,
         familyId: 'pewtalon',
         stage: 1,
-        final: true,
-        name: 'Pewtalon',
+        final: false,
+        name: 'Pewpeep',
         types: ['metal'],
         base: {
-          hp: 111,
-          atk: 117,
-          def: 114,
-          spa: 84,
-          spd: 84,
-          spe: 93,
+          hp: 65,
+          atk: 70,
+          def: 67,
+          spa: 48,
+          spd: 49,
+          spe: 54,
         },
         anatomy: ['beak', 'wings', 'legs', 'claws'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['stormcaller', 'bruiser', 'predator'],
         talentExtras: [
           {
             id: 'pewtalon-family-grit',
-            name: 'Pewtalon Grit',
+            name: 'Pewpeep Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'pewtalon-family-focus',
-            name: 'Pewtalon Focus',
+            name: 'Pewpeep Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,475 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'burnish',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 23,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 29,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 100,
+            moveId: 'forge-hammer',
+          },
+          {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 212,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'second-wind',
+          },
+          {
+            level: 298,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 322,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'battle-cry',
+          'shoulder-bump',
+          'burnish',
+          'breeze-cut',
+          'stare-down',
+          'gear-grind',
+          'chime-pulse',
+          'sweep-kick',
+          'quick-step',
+          'swoop',
+          'plate-up',
+          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
+          'rising-knee',
+          'forge-hammer',
+          'magnetic-lance',
+          'crushing-hug',
+          'guard-breaker',
+          'vortex-lance',
+          'echo-burst',
+          'bulwark-plating',
+          'piston-drive',
+          'gale-call',
+          'all-in-rush',
+          'second-wind',
+          'anvil-drop',
+          'coilgun-blast',
+          'titan-press',
+          'vanguard-smash',
+          'bracing-stance',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'steepleclaw',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'steepleclaw',
+        index: 1034,
+        familyId: 'pewtalon',
+        stage: 2,
+        final: false,
+        name: 'Steepleclaw',
+        types: ['metal'],
+        base: {
+          hp: 82,
+          atk: 87,
+          def: 85,
+          spa: 62,
+          spd: 63,
+          spe: 69,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['stormcaller', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'pewtalon-family-grit',
+            name: 'Pewpeep Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'pewtalon-family-focus',
+            name: 'Pewpeep Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'metal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'rivet-tap',
+          },
+          {
+            level: 1,
+            moveId: 'battle-cry',
+          },
+          {
+            level: 1,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 5,
+            moveId: 'burnish',
+          },
+          {
+            level: 9,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'gear-grind',
+          },
+          {
+            level: 23,
+            moveId: 'chime-pulse',
+          },
+          {
+            level: 29,
+            moveId: 'sweep-kick',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'swoop',
+          },
+          {
+            level: 50,
+            moveId: 'plate-up',
+          },
+          {
+            level: 58,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 67,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 77,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 88,
+            moveId: 'rising-knee',
+          },
+          {
+            level: 100,
+            moveId: 'forge-hammer',
+          },
+          {
+            level: 113,
+            moveId: 'magnetic-lance',
+          },
+          {
+            level: 127,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 142,
+            moveId: 'guard-breaker',
+          },
+          {
+            level: 158,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 175,
+            moveId: 'echo-burst',
+          },
+          {
+            level: 193,
+            moveId: 'bulwark-plating',
+          },
+          {
+            level: 212,
+            moveId: 'piston-drive',
+          },
+          {
+            level: 232,
+            moveId: 'gale-call',
+          },
+          {
+            level: 253,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 275,
+            moveId: 'second-wind',
+          },
+          {
+            level: 298,
+            moveId: 'anvil-drop',
+          },
+          {
+            level: 322,
+            moveId: 'coilgun-blast',
+          },
+          {
+            level: 347,
+            moveId: 'titan-press',
+          },
+          {
+            level: 373,
+            moveId: 'vanguard-smash',
+          },
+          {
+            level: 400,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 430,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'rivet-tap',
+          'battle-cry',
+          'shoulder-bump',
+          'burnish',
+          'breeze-cut',
+          'stare-down',
+          'gear-grind',
+          'chime-pulse',
+          'sweep-kick',
+          'quick-step',
+          'swoop',
+          'plate-up',
+          'rolling-charge',
+          'gale-slice',
+          'steady-breath',
+          'rising-knee',
+          'forge-hammer',
+          'magnetic-lance',
+          'crushing-hug',
+          'guard-breaker',
+          'vortex-lance',
+          'echo-burst',
+          'bulwark-plating',
+          'piston-drive',
+          'gale-call',
+          'all-in-rush',
+          'second-wind',
+          'anvil-drop',
+          'coilgun-blast',
+          'titan-press',
+          'vanguard-smash',
+          'bracing-stance',
+          'zenith-plunge',
+          'grand-clamour',
+        ],
+        teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],
+        evolutions: [
+          {
+            to: 'pewtalon',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'pewtalon',
+        index: 275,
+        familyId: 'pewtalon',
+        stage: 3,
+        final: true,
+        name: 'Pewtalon',
+        types: ['metal'],
+        base: {
+          hp: 111,
+          atk: 118,
+          def: 114,
+          spa: 83,
+          spd: 84,
+          spe: 93,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['stormcaller', 'bruiser', 'predator'],
+        talentExtras: [
+          {
+            id: 'pewtalon-family-grit',
+            name: 'Pewpeep Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'atk',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'pewtalon-family-focus',
+            name: 'Pewpeep Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'metal',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -247,11 +716,23 @@ export const FAMILY = defineFamily(
         ],
         teachable: ['bite', 'charge', 'contact', 'guard', 'hazard', 'powder', 'sound', 'weather'],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'pewpeep',
+        habitats: ['gondola pylons between islands', "the Ascendancy's forced-evolution labs"],
+        climates: ['plains'],
+        underground: false,
+      },
+      {
+        formId: 'steepleclaw',
+        habitats: ['gondola pylons between islands', "the Ascendancy's forced-evolution labs"],
+        climates: ['plains'],
+        underground: false,
+      },
       {
         formId: 'pewtalon',
         habitats: ['gondola pylons between islands', "the Ascendancy's forced-evolution labs"],
@@ -264,6 +745,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  pewtalon:
+  pewpeep:
     'A lab legendary of the Ascendancy: a great crested eagle that nests on gondola pylons, its primaries grown into bevelled steel blades, a double crest of steel blade feathers ringed in brass, a heavy hooked beak with a brass cere, grapnel talons and a banded steel tail.',
+  steepleclaw: 'A developing crest and the emerging markings of Pewtalon.',
+  pewtalon:
+    'Single form: an upright eagle with one steel-bladed wing raised, a double crest of steel blades ringed in brass, a hooked beak with a cere, and grapnel talons. Gondola crews tie a brass ring to the first pylon of a new line; if it is gone by morning, a Pewtalon has accepted the line and will guard it.',
 };

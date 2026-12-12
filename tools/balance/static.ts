@@ -8,23 +8,12 @@ import type { FormDef } from '../../src/contracts/form';
 import type { MoveId, TypeId } from '../../src/contracts/ids';
 import type { MoveDef } from '../../src/contracts/move';
 import { levelMovesetFor } from '../../src/engine/progression/learnsets';
-import {
-  type LineKind,
-  STAT_TOTAL_BANDS,
-  stagesBelow,
-  validateStatTotals,
-} from '../../src/engine/progression/validators';
+import { V083_STAT_TOTAL_BANDS, validateStatTotals } from '../../src/engine/progression/validators';
 import { baseTotal, CATALOG_FORMS, poolOf } from './teams';
-
-export function lineKindOf(f: FormDef): LineKind {
-  if (f.legendary) return 'legendary';
-  const n = f.stage + stagesBelow(CONTENT.forms, f.id);
-  return n === 1 ? 'single' : n === 2 ? 'two-stage' : 'three-stage';
-}
 
 /** Where the form's base total sits in its band: 0 at the floor, 1 at the ceiling. */
 export function bandPosition(f: FormDef): number {
-  const band = STAT_TOTAL_BANDS[lineKindOf(f)][f.stage - 1];
+  const band = V083_STAT_TOTAL_BANDS[f.legendary ? 'legendary' : 'regular'][f.stage - 1];
   if (!band) return Number.NaN;
   return (baseTotal(f) - band[0]) / Math.max(1, band[1] - band[0]);
 }

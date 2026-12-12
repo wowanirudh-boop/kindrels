@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -236,5 +237,9 @@ const sheafwyrm = form({
 
 export default {
   provenance: provenance('content/families/sheafwyrm/brief.ts', 'P13', 1),
-  arts: [sheafwyrm],
+  arts: growingStages(
+    [sheafwyrm],
+    ['strawcoil', 22, 0.9609, 4, 0, 'm'],
+    ['sheaflet', 18, 0.9474, 6, 0, 'xs'],
+  ),
 } satisfies FormArtModule;

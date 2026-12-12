@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -246,5 +247,5 @@ const kizzbristle = form({
 
 export default {
   provenance: provenance('content/families/kizzgrub/brief.ts', 'T23d', 3),
-  arts: [kizzgrub, kizzbristle],
+  arts: growingStages([kizzgrub, kizzbristle], ['kizzloom', 0, 0.9971, 0, -1, 'm']),
 } satisfies FormArtModule;

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -255,5 +256,5 @@ const thumpjaw = form({
 
 export default {
   provenance: provenance('content/families/thumpot/brief.ts', 'pilot-b', 1),
-  arts: [thumpot, thumpjaw],
+  arts: growingStages([thumpot, thumpjaw], ['thumpjar', 0, 1, -4, -1, 'm']),
 } satisfies FormArtModule;

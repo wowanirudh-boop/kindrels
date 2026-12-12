@@ -1,4 +1,5 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -362,5 +363,5 @@ const noctvolt = form({
 
 export default {
   provenance: provenance('content/families/noctkit/brief.ts', 'P10', 2),
-  arts: [noctkit, noctvolt],
+  arts: growingStages([noctkit, noctvolt], ['noctpaw', 4, 0.9765, 13, 0, 'm']),
 } satisfies FormArtModule;

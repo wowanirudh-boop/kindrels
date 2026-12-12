@@ -80,6 +80,34 @@ describe('the form roll', () => {
     expect(Math.abs(frequencies(slots, 'day', 'storm', 4)('form-storm') - 0.5)).toBeLessThan(TOL);
   });
 
+  it('reserves exact young legendary rolls and keeps the ordinary weights proportional', () => {
+    const first = slot('first-legend', 1, { chancePerMille: 5 });
+    const middle = slot('middle-legend', 1, { chancePerMille: 1, periods: ['night'] });
+    const slots = [...EXAMPLE, first, middle];
+    const roll = (fixed: number, weighted: number, period: Period = 'night') =>
+      rollSlot(slots, period, 'clear', {
+        ...createRng(1),
+        int: (_, hi) => (hi === 999 ? fixed : weighted),
+      });
+    expect(roll(0, 0)).toBe(first);
+    expect(roll(4, 0)).toBe(first);
+    expect(roll(5, 0)).toBe(middle);
+    expect(roll(6, 39)).toBe(EXAMPLE[0]);
+    expect(roll(999, 40)).toBe(EXAMPLE[1]);
+    expect(roll(5, 0, 'day')).toBe(EXAMPLE[0]);
+
+    const odds = slotOdds(slots, 'night', 'clear');
+    expect(odds.find((o) => o.slot === first)?.p).toBe(0.005);
+    expect(odds.find((o) => o.slot === middle)?.p).toBe(0.001);
+    expect(odds[0]?.p).toBeCloseTo((40 / 125) * 0.994, 12);
+    expect(odds[1]?.p).toBeCloseTo((30 / 125) * 0.994, 12);
+    expect(odds.reduce((sum, o) => sum + o.p, 0)).toBeCloseTo(1, 12);
+    expect(slotOdds(EXAMPLE, 'night', 'clear').some((o) => o.slot === first || o.slot === middle)).toBe(
+      false,
+    );
+    expect(rollSlot([middle], 'night', 'clear', createRng(1))).toBeNull();
+  });
+
   it('returns null when no slot is open', () => {
     expect(rollSlot([slot('form-e', 5, { periods: ['night'] })], 'day', 'clear', createRng(1))).toBeNull();
   });

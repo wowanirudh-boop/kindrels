@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import type { FormDef } from '../../../contracts/form';
 import { formId, itemId, moveId, type RegionId } from '../../../contracts/ids';
 import { CATALOG16_RULES, type Catalog16, catalog16, evenBase } from './catalog16.fixture';
-import { FULL_CATALOG_RULES, validateCatalogCounts } from './catalogCounts';
-import { evolutionCycles } from './evolutionGraph';
+import { FULL_CATALOG_RULES, sharedCountFor, validateCatalogCounts } from './catalogCounts';
+import { evolutionCycles, validateEvolutionGraph } from './evolutionGraph';
 import type { CatalogIssueCode } from './issues';
 import { learnsetIssues } from './learnsets';
 import { obtainableIn } from './obtainability';
+import { validateStatTotals } from './statTotals';
 import { validateCatalog } from './validateCatalog';
 
 const run = (c: Catalog16) => validateCatalog(c, { rules: CATALOG16_RULES, sources: c.sources });
@@ -29,23 +30,24 @@ describe('catalog validator: the 16-form fixture', () => {
     expect(run(catalog16())).toEqual([]);
   });
 
-  it('scales the full rules down with the same shape', () => {
+  it('agrees with the regional and global targets for the full game', () => {
     expect(FULL_CATALOG_RULES).toMatchObject({
-      formsPerRegion: 200,
-      exclusivePerRegion: 60,
-      sharedPerRegion: 140,
-      totalForms: 800,
-      totalExclusive: 480,
-      totalShared: 320,
-      sharedEntries: 1120,
+      exclusivePerRegion: 90,
+      totalForms: 1148,
+      totalExclusive: 720,
+      totalShared: 428,
+      sharedEntries: 1512,
       minSharedRegions: 2,
+      threeStageProgression: true,
     });
     expect(FULL_CATALOG_RULES.regions).toHaveLength(8);
+    expect(FULL_CATALOG_RULES.regions.map((r) => sharedCountFor(FULL_CATALOG_RULES, r))).toEqual([
+      188, 193, 187, 188, 185, 191, 193, 187,
+    ]);
     for (const rules of [FULL_CATALOG_RULES, CATALOG16_RULES]) {
-      expect(rules.exclusivePerRegion + rules.sharedPerRegion).toBe(rules.formsPerRegion);
       expect(rules.totalExclusive + rules.totalShared).toBe(rules.totalForms);
       expect(rules.totalExclusive).toBe(rules.exclusivePerRegion * rules.regions.length);
-      expect(rules.sharedEntries).toBe(rules.sharedPerRegion * rules.regions.length);
+      expect(rules.sharedEntries).toBe(rules.regions.reduce((sum, r) => sum + sharedCountFor(rules, r), 0));
     }
   });
 
@@ -55,6 +57,95 @@ describe('catalog validator: the 16-form fixture', () => {
     expect([...obtainableIn(c.forms, tide as NonNullable<typeof tide>)].sort()).toEqual(
       ['fx-a1', 'fx-a2', 'fx-g1', 'fx-g2', 'fx-g3', 'fx-i1'].map(formId),
     );
+  });
+});
+
+describe('v0.83 three-stage progression', () => {
+  function line(legendary: boolean) {
+    const c = catalog16();
+    const root = form(c, 'fx-g1');
+    const middle = form(c, 'fx-g2');
+    const final = form(c, 'fx-g3');
+    const family = c.families.get(root.familyId);
+    if (!family) throw new Error(`no fixture family ${root.familyId}`);
+    for (const [f, total] of [
+      [root, legendary ? 360 : 340],
+      [middle, legendary ? 450 : 460],
+      [final, legendary ? 580 : 520],
+    ] as const) {
+      const spread = evenBase(total - 20);
+      f.base = { ...spread, hp: spread.hp + spread.spa, spa: 20 };
+      if (legendary) f.legendary = true;
+    }
+    return {
+      root,
+      middle,
+      final,
+      forms: new Map([root, middle, final].map((f) => [f.id, f])),
+      families: new Map([[family.id, family]]),
+    };
+  }
+
+  it.each([false, true])('accepts all three stages with legendary lineage %s', (legendary) => {
+    const db = line(legendary);
+    expect(validateEvolutionGraph(db, true)).toEqual([]);
+    expect(validateStatTotals(db, true)).toEqual([]);
+  });
+
+  it('rejects a regular first form at 341 and a branch that gains only 59', () => {
+    const db = line(false);
+    db.root.base = { ...db.root.base, hp: db.root.base.hp + 1 };
+    const branch = {
+      ...db.final,
+      id: formId('fx-g3-branch'),
+      base: { ...db.final.base, hp: db.final.base.hp - 1 },
+    };
+    db.forms.set(branch.id, branch);
+    db.middle.evolutions.push({ to: branch.id, ep: 160, conditions: [] });
+    expect(validateStatTotals(db, true).map((i) => [i.code, i.formId])).toEqual([
+      ['total-out-of-band', db.root.id],
+      ['evolution-total-gain', branch.id],
+    ]);
+  });
+
+  it('rejects a tied weakest attack and a stat set to zero', () => {
+    const db = line(false);
+    db.root.base = {
+      ...db.root.base,
+      def: db.root.base.spa,
+      spe: db.root.base.spe + db.root.base.def - db.root.base.spa,
+    };
+    expect(validateStatTotals(db, true).map((i) => i.code)).toEqual(['attack-not-specialised']);
+    db.root.base = { ...db.root.base, spa: 0, spe: db.root.base.spe + 20 };
+    expect(validateStatTotals(db, true).map((i) => i.code)).toEqual(['stat-out-of-range']);
+  });
+
+  it('rejects a skipped stage, an underage final and disconnected stage 1', () => {
+    const db = line(false);
+    db.root.evolutions = [{ to: db.final.id, ep: 160, conditions: [] }];
+    db.middle.evolutions = [];
+    db.middle.final = true;
+    const extraRoot = { ...db.root, id: formId('fx-another-root'), evolutions: [], final: true };
+    db.forms.set(extraRoot.id, extraRoot);
+    db.families.get(db.root.familyId)?.forms.push(extraRoot.id);
+    const issues = validateEvolutionGraph(db, true).map((i) => [i.code, i.formId]);
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        ['stage-mismatch', db.final.id],
+        ['final-mismatch', db.middle.id],
+        ['orphan-form', extraRoot.id],
+      ]),
+    );
+  });
+
+  it('reserves special encounters for legendary finals and checks lineage on every edge', () => {
+    const db = line(true);
+    db.final.legendary = false;
+    db.middle.obtain = ['wild', 'legendary'];
+    expect(validateEvolutionGraph(db, true).map((i) => [i.code, i.formId])).toEqual([
+      ['legendary-lineage-mismatch', db.final.id],
+      ['legendary-obtain-mismatch', db.middle.id],
+    ]);
   });
 });
 

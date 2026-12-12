@@ -17,36 +17,36 @@ export const FAMILY = defineFamily(
   {
     family: {
       id: 'dirgewind',
-      root: 'dirgewind',
-      forms: ['dirgewind'],
+      root: 'keening',
+      forms: ['keening', 'gustdirge', 'dirgewind'],
       homeRegion: 'terrace',
       branching: false,
     },
     forms: [
       {
-        id: 'dirgewind',
-        index: 57,
+        id: 'keening',
+        index: 909,
         familyId: 'dirgewind',
         stage: 1,
-        final: true,
-        name: 'Dirgewind',
+        final: false,
+        name: 'Dirgequill',
         types: ['air'],
         base: {
-          hp: 114,
-          atk: 102,
-          def: 109,
-          spa: 81,
-          spd: 81,
-          spe: 162,
+          hp: 58,
+          atk: 53,
+          def: 56,
+          spa: 41,
+          spd: 42,
+          spe: 85,
         },
         anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
-        captureResistance: 90,
-        xpYield: 1.5,
+        captureResistance: 30,
+        xpYield: 0.8,
         talentPaths: ['skydancer', 'tempo', 'skirmisher'],
         talentExtras: [
           {
             id: 'dirgewind-family-grit',
-            name: 'Dirgewind Grit',
+            name: 'Dirgequill Grit',
             tier: 1,
             cost: 5,
             effects: [
@@ -59,7 +59,7 @@ export const FAMILY = defineFamily(
           },
           {
             id: 'dirgewind-family-focus',
-            name: 'Dirgewind Focus',
+            name: 'Dirgequill Focus',
             tier: 2,
             cost: 15,
             effects: [
@@ -69,6 +69,495 @@ export const FAMILY = defineFamily(
                 mul: 1.05,
               },
             ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'static-hum',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'swoop',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 50,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 113,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 175,
+            moveId: 'coil-lash',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'charged-field',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 430,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'buffeting-wind',
+          'static-nip',
+          'breeze-cut',
+          'shoulder-bump',
+          'static-hum',
+          'stare-down',
+          'swoop',
+          'whistling-wind',
+          'current-ram',
+          'quick-step',
+          'jolt-dash',
+          'favouring-wind',
+          'gale-slice',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'talon-dive',
+          'vortex-lance',
+          'storm-call',
+          'crushing-hug',
+          'arc-lance',
+          'coil-lash',
+          'gale-call',
+          'skyfall-strike',
+          'all-in-rush',
+          'charged-field',
+          'bracing-stance',
+          'zenith-plunge',
+          'jetstream-burst',
+          'maelstrom-crush',
+          'titan-press',
+          'abyss-geyser',
+          'overload-crash',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'gustdirge',
+            ep: 125,
+            conditions: [],
+          },
+        ],
+        obtain: ['wild'],
+        legendary: true,
+      },
+      {
+        id: 'gustdirge',
+        index: 910,
+        familyId: 'dirgewind',
+        stage: 2,
+        final: false,
+        name: 'Gustdirge',
+        types: ['air'],
+        base: {
+          hp: 77,
+          atk: 70,
+          def: 74,
+          spa: 54,
+          spd: 55,
+          spe: 111,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+        captureResistance: 50,
+        xpYield: 1,
+        talentPaths: ['skydancer', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'dirgewind-family-grit',
+            name: 'Dirgequill Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dirgewind-family-focus',
+            name: 'Dirgequill Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
+          },
+        ],
+        learnset: [
+          {
+            level: 1,
+            moveId: 'buffeting-wind',
+          },
+          {
+            level: 1,
+            moveId: 'static-nip',
+          },
+          {
+            level: 1,
+            moveId: 'breeze-cut',
+          },
+          {
+            level: 5,
+            moveId: 'shoulder-bump',
+          },
+          {
+            level: 9,
+            moveId: 'static-hum',
+          },
+          {
+            level: 13,
+            moveId: 'stare-down',
+          },
+          {
+            level: 18,
+            moveId: 'swoop',
+          },
+          {
+            level: 23,
+            moveId: 'whistling-wind',
+          },
+          {
+            level: 29,
+            moveId: 'current-ram',
+          },
+          {
+            level: 35,
+            moveId: 'quick-step',
+          },
+          {
+            level: 42,
+            moveId: 'jolt-dash',
+          },
+          {
+            level: 50,
+            moveId: 'favouring-wind',
+          },
+          {
+            level: 58,
+            moveId: 'gale-slice',
+          },
+          {
+            level: 67,
+            moveId: 'rolling-charge',
+          },
+          {
+            level: 77,
+            moveId: 'breaker-slam',
+          },
+          {
+            level: 88,
+            moveId: 'steady-breath',
+          },
+          {
+            level: 100,
+            moveId: 'talon-dive',
+          },
+          {
+            level: 113,
+            moveId: 'vortex-lance',
+          },
+          {
+            level: 127,
+            moveId: 'storm-call',
+          },
+          {
+            level: 142,
+            moveId: 'crushing-hug',
+          },
+          {
+            level: 158,
+            moveId: 'arc-lance',
+          },
+          {
+            level: 175,
+            moveId: 'coil-lash',
+          },
+          {
+            level: 193,
+            moveId: 'gale-call',
+          },
+          {
+            level: 212,
+            moveId: 'skyfall-strike',
+          },
+          {
+            level: 232,
+            moveId: 'all-in-rush',
+          },
+          {
+            level: 253,
+            moveId: 'charged-field',
+          },
+          {
+            level: 275,
+            moveId: 'bracing-stance',
+          },
+          {
+            level: 298,
+            moveId: 'zenith-plunge',
+          },
+          {
+            level: 322,
+            moveId: 'jetstream-burst',
+          },
+          {
+            level: 347,
+            moveId: 'maelstrom-crush',
+          },
+          {
+            level: 373,
+            moveId: 'titan-press',
+          },
+          {
+            level: 400,
+            moveId: 'abyss-geyser',
+          },
+          {
+            level: 430,
+            moveId: 'overload-crash',
+          },
+          {
+            level: 460,
+            moveId: 'grand-clamour',
+          },
+        ],
+        movePlan: [
+          'buffeting-wind',
+          'static-nip',
+          'breeze-cut',
+          'shoulder-bump',
+          'static-hum',
+          'stare-down',
+          'swoop',
+          'whistling-wind',
+          'current-ram',
+          'quick-step',
+          'jolt-dash',
+          'favouring-wind',
+          'gale-slice',
+          'rolling-charge',
+          'breaker-slam',
+          'steady-breath',
+          'talon-dive',
+          'vortex-lance',
+          'storm-call',
+          'crushing-hug',
+          'arc-lance',
+          'coil-lash',
+          'gale-call',
+          'skyfall-strike',
+          'all-in-rush',
+          'charged-field',
+          'bracing-stance',
+          'zenith-plunge',
+          'jetstream-burst',
+          'maelstrom-crush',
+          'titan-press',
+          'abyss-geyser',
+          'overload-crash',
+          'grand-clamour',
+        ],
+        teachable: [
+          'bite',
+          'charge',
+          'contact',
+          'guard',
+          'interrupt',
+          'powder',
+          'priority',
+          'sound',
+          'weather',
+        ],
+        evolutions: [
+          {
+            to: 'dirgewind',
+            ep: 563,
+            conditions: [],
+          },
+        ],
+        obtain: ['evolution', 'wild'],
+        legendary: true,
+      },
+      {
+        id: 'dirgewind',
+        index: 57,
+        familyId: 'dirgewind',
+        stage: 3,
+        final: true,
+        name: 'Dirgewind',
+        types: ['air'],
+        base: {
+          hp: 114,
+          atk: 102,
+          def: 109,
+          spa: 80,
+          spd: 81,
+          spe: 163,
+        },
+        anatomy: ['beak', 'wings', 'legs', 'claws', 'tail'],
+        captureResistance: 90,
+        xpYield: 1.5,
+        talentPaths: ['skydancer', 'tempo', 'skirmisher'],
+        talentExtras: [
+          {
+            id: 'dirgewind-family-grit',
+            name: 'Dirgequill Grit',
+            tier: 1,
+            cost: 5,
+            effects: [
+              {
+                kind: 'statBoost',
+                stat: 'def',
+                mul: 1.04,
+              },
+            ],
+          },
+          {
+            id: 'dirgewind-family-focus',
+            name: 'Dirgequill Focus',
+            tier: 2,
+            cost: 15,
+            effects: [
+              {
+                kind: 'typeBoost',
+                type: 'air',
+                mul: 1.05,
+              },
+            ],
+            minStage: 2,
           },
         ],
         learnset: [
@@ -257,11 +746,23 @@ export const FAMILY = defineFamily(
           'weather',
         ],
         evolutions: [],
-        obtain: ['legendary'],
+        obtain: ['legendary', 'evolution'],
         legendary: true,
       },
     ],
     habitats: [
+      {
+        formId: 'keening',
+        habitats: ['the high pass and the cliffs above the terraces', 'never twice in the same place'],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
+      {
+        formId: 'gustdirge',
+        habitats: ['the high pass and the cliffs above the terraces', 'never twice in the same place'],
+        climates: ['cold', 'plains'],
+        underground: false,
+      },
       {
         formId: 'dirgewind',
         habitats: ['the high pass and the cliffs above the terraces', 'never twice in the same place'],
@@ -274,6 +775,9 @@ export const FAMILY = defineFamily(
 
 /** Catalog entries, one per form (no contract field yet; the catalog UI reads these later). */
 export const CATALOG_TEXT: Readonly<Record<string, string>> = {
-  dirgewind:
+  keening:
     'A huge bearded vulture that never nests: a rust-breasted wanderer of the high winds whose wing tips are torn into trailing streamers.',
+  gustdirge: 'A developing crest and the emerging markings of Dirgewind.',
+  dirgewind:
+    'Single form: a bearded vulture soaring with both wings spread wide, streamers trailing. The wanderer: Dirgewind is not one of the terrace builders and keeps no home; it crosses the region with the seasons, and herders read the weather from where its streamers point.',
 };

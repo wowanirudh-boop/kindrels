@@ -20,7 +20,13 @@ import { buildNpcTeam } from '../../../../src/engine/trainers';
 import { hallOfTrainer } from '../../../../src/game/campaign/regions';
 import { REGION_BY_K } from '../../../../tools/balance/difficulty';
 import { outcome, play, Tally } from '../../../../tools/balance/sims';
-import { agent, balanceSetup, battleRoster, npcTeam } from '../../../../tools/balance/teams';
+import {
+  agent,
+  balanceSetup,
+  battleRoster,
+  CATALOG_FORM_IDS,
+  npcTeam,
+} from '../../../../tools/balance/teams';
 
 /** The masher and the smart player (the brief's "tier-4 smart player"). */
 export const MASHER: AiTier = 1;
@@ -30,7 +36,7 @@ export const IRON_CAPITAL_K = 6;
 
 const FAMILIES = [...CONTENT.families.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 const isLegendary = (f: FamilyDef) => f.forms.some((id) => CONTENT.forms.get(id)?.legendary);
-const catalogFamily = (f: FamilyDef) => f.forms.every((id) => (CONTENT.forms.get(id)?.index ?? 9999) <= 800);
+const catalogFamily = (f: FamilyDef) => f.forms.every((id) => CATALOG_FORM_IDS.has(id));
 
 function playerPool(k: number): FamilyDef[] {
   const seen = new Set(REGION_BY_K.slice(0, k + 1));

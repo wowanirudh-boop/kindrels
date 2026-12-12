@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   claws,
@@ -363,5 +364,5 @@ const sunsabre = form({
 
 export default {
   provenance: provenance('content/families/sunpray/brief.ts', batch, 1),
-  arts: [sunpray, sunsabre],
+  arts: growingStages([sunpray, sunsabre], ['sunflare', 12, 1, -6, 0, 'm']),
 } satisfies FormArtModule;

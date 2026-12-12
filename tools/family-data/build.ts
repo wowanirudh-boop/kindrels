@@ -1,3 +1,4 @@
+import { addedIndexes } from './addedIndexes';
 /**
  * The family data kit (track D0): turns a family brief (and, for production families, its
  * catalog slot) into one `FamilyData`. Pure and deterministic: the same brief, slot and move
@@ -32,7 +33,13 @@ import {
   chooseCoverageTypes,
   DEFAULT_COVERAGE_TYPES,
   generatePlan,
+  HIGH_TIER,
+  HIGH_TIER_BY_LEVEL,
+  inTierWindow,
+  layPlan,
 } from '../../src/engine/progression/learnsets';
+import { canUse } from '../../src/engine/progression/library/library';
+import { LOADOUT_SLOTS } from '../../src/engine/progression/library/loadout';
 import {
   liftFinalTotal,
   MAX_BASE_STAT,
@@ -40,6 +47,7 @@ import {
   MIN_BASE_STAT,
   STAT_TOTAL_BANDS,
 } from '../../src/engine/progression/validators/statTotals';
+import { originalTotals } from './originalTotals';
 import { FORM_OVERRIDES, seedId } from './overrides';
 import { GENERATOR_PINS } from './pins';
 import { WILD_EVOLVED_FORMS } from './wildEvolved';
@@ -70,7 +78,9 @@ export interface CatalogPlan {
 /** Each slot form's field index (1..800): its position in the plan's form order. */
 export function slotIndexes(plan: CatalogPlan): Map<string, number> {
   const out = new Map<string, number>();
-  for (const f of plan.families) for (const form of f.forms) out.set(form.slot, out.size + 1);
+  let next = 1;
+  for (const f of plan.families)
+    for (const form of f.forms) out.set(form.slot, addedIndexes[form.slot] ?? next++);
   return out;
 }
 
@@ -267,6 +277,42 @@ export function spreadStats(total: number, w: Record<StatKey, number>, legendary
     }
   }
   return Object.fromEntries(STAT_KEYS.map((k, i) => [k, out[i] as number])) as BaseStats;
+}
+
+/** Make the off-role attack the sole minimum and keep the form's total and stat limits. */
+export function specialiseBase(
+  id: string,
+  base: BaseStats,
+  primary: 'atk' | 'spa',
+  total: number,
+  legendary: boolean,
+): BaseStats {
+  const weak = primary === 'atk' ? 'spa' : 'atk';
+  const ranked = STAT_KEYS.filter((k) => k !== weak).sort((a, b) => base[b] - base[a]);
+  const max = legendary ? MAX_LEGENDARY_BASE_STAT : MAX_BASE_STAT;
+  const out = { ...base };
+  // Preserve the dominant stat's lead while spreading the gain across the rest of the role.
+  const order = [ranked[0], ...ranked];
+  let next = 0;
+  while (out[weak] >= Math.min(...ranked.map((k) => out[k])) && out[weak] > MIN_BASE_STAT) {
+    out[weak]--;
+    for (let remaining = order.length; remaining > 0; remaining--) {
+      const k = order[next++ % order.length] as StatKey;
+      if (out[k] >= max) continue;
+      out[k]++;
+      break;
+    }
+  }
+  if (
+    STAT_KEYS.some((k) => !Number.isInteger(out[k]) || out[k] < MIN_BASE_STAT || out[k] > max) ||
+    ranked.some((k) => out[k] <= out[weak]) ||
+    sumStats(out) !== total
+  ) {
+    throw new FamilyDataError(
+      `${id}: specialisation needs a sole weaker attack within the stat limits and a total of ${total}`,
+    );
+  }
+  return out;
 }
 
 // ---- talents ---------------------------------------------------------------------------
@@ -667,6 +713,92 @@ export function learnPlan(
   throw new FamilyDataError(`${form.id}: learnset: ${last?.message}`);
 }
 
+/** Preserve utility moves and give each new catch a matching attack in its default loadout. */
+function alignLearnPlan(
+  form: Parameters<typeof generatePlan>[0],
+  generated: ReturnType<typeof generatePlan>,
+  moves: ReadonlyMap<string, MoveDef>,
+  primary: 'atk' | 'spa',
+): ReturnType<typeof generatePlan> {
+  const preferred = primary === 'atk' ? 'physical' : 'special';
+  const plan = generated.learnset.map(({ moveId }) => moves.get(moveId) as MoveDef);
+  const coverage = [...form.types, 'normal', ...generated.coverage];
+  const affinity = (m: MoveDef) => {
+    const index = coverage.indexOf(m.type);
+    return index === -1 ? coverage.length : index;
+  };
+  const candidates = [...moves.values()]
+    .filter((m) => m.category === preferred && canUse(form, m))
+    .sort((a, b) => affinity(a) - affinity(b) || a.id.localeCompare(b.id));
+  const schedule = generated.learnset.map(({ level }) => level);
+  const fits = (m: MoveDef, i: number) => inTierWindow(schedule[i] as number, m.learnTier);
+  const authored = FORM_OVERRIDES[form.id]?.learnAt;
+  if (authored) {
+    const [level, moveId] = authored;
+    const move = moves.get(moveId);
+    const slot = schedule.indexOf(level);
+    const previous = plan[slot];
+    const later = plan.findIndex((m) => m.id === moveId);
+    if (
+      !move ||
+      (move.category !== preferred && move.category !== 'status') ||
+      !canUse(form, move) ||
+      !previous ||
+      previous.category === 'status' ||
+      !fits(move, slot) ||
+      (later !== -1 && !fits(previous, later))
+    )
+      throw new FamilyDataError(`${form.id}: ${moveId} cannot take the attack slot at level ${level}`);
+    plan[slot] = move;
+    if (later !== -1 && later !== slot) plan[later] = previous;
+  }
+  for (const [end, level] of schedule.entries()) {
+    if (schedule[end + 1] === level) continue;
+    const start = Math.max(0, end + 1 - LOADOUT_SLOTS.moves);
+    const equipped = plan.slice(start, end + 1);
+    if (equipped.some((m) => m.category === preferred)) continue;
+    const slots = equipped.map((_, i) => start + i).reverse();
+    slots.sort((a, b) => Number(plan[a]?.category === 'status') - Number(plan[b]?.category === 'status'));
+    for (const i of slots) {
+      const previous = plan[i] as MoveDef;
+      const keepsEarlyTier = (m: MoveDef) =>
+        (schedule[i] as number) > HIGH_TIER_BY_LEVEL ||
+        previous.learnTier < HIGH_TIER ||
+        m.learnTier >= HIGH_TIER;
+      const later = plan.findIndex(
+        (m, j) => j > end && m.category === preferred && fits(m, i) && fits(previous, j) && keepsEarlyTier(m),
+      );
+      if (later !== -1) {
+        plan[i] = plan[later] as MoveDef;
+        plan[later] = previous;
+        break;
+      }
+      const replacement = candidates.find((m) => fits(m, i) && keepsEarlyTier(m) && !plan.includes(m));
+      const relocateUtility =
+        previous.category === 'status'
+          ? plan.findIndex(
+              (m, j) =>
+                j > end &&
+                m.category !== 'status' &&
+                fits(previous, j) &&
+                ((schedule[j] as number) > HIGH_TIER_BY_LEVEL ||
+                  m.learnTier < HIGH_TIER ||
+                  previous.learnTier >= HIGH_TIER),
+            )
+          : -1;
+      if (replacement && (previous.category !== 'status' || relocateUtility !== -1)) {
+        plan[i] = replacement;
+        if (relocateUtility !== -1) plan[relocateUtility] = previous;
+        break;
+      }
+    }
+    if (!plan.slice(start, end + 1).some((m) => m.category === preferred))
+      throw new FamilyDataError(`${form.id}: no matching ${preferred} attack in its level ${level} loadout`);
+  }
+  const ids = plan.map((m) => m.id);
+  return { ...generated, plan: ids, learnset: layPlan(ids, schedule) };
+}
+
 // ---- assembly --------------------------------------------------------------------------
 
 export interface BuildInput {
@@ -717,6 +849,7 @@ export function buildFamily(input: BuildInput): BuiltFamily {
   const gen = generatorBrief(brief);
   const genStage = (s: StageBrief): StageBrief => gen.stages.find((g) => g.formId === s.formId) ?? s;
   const moves = [...input.moves];
+  const movesById = new Map(moves.map((move) => [move.id as string, move]));
   const notes: string[] = [];
   const famId = brief.familyId as string;
   const stages = brief.stages;
@@ -735,7 +868,9 @@ export function buildFamily(input: BuildInput): BuiltFamily {
 
   // Stats: one weight shape per family (from the root), totals rising by stage within the bands.
   const weights = statWeights(gen, genStage(root));
+  const spreads = new Map<FormId, BaseStats>();
   const bases = new Map<FormId, BaseStats>();
+  const primaries = new Map<FormId, 'atk' | 'spa'>();
   for (const s of stages) {
     const kind = lineKind(s.stage, below(s.formId), legendary);
     const own = statWeights(gen, genStage(s));
@@ -746,12 +881,29 @@ export function buildFamily(input: BuildInput): BuiltFamily {
     >;
     const generated = targetTotal(seedId(famId), kind, s.stage);
     // v0.77: a final form other than a legendary totals 500–549.
-    const total = !legendary && below(s.formId) === 0 ? liftFinalTotal(generated) : generated;
+    const total =
+      originalTotals[s.formId] ??
+      (legendary && s.stage < 3
+        ? s.stage === 1
+          ? 320 + (hash(famId) % 41)
+          : 440 + (hash(famId) % 51)
+        : s.stage === 2 && children(s.formId).length
+          ? Math.min(
+              generated,
+              ...children(s.formId).map((child) => (originalTotals[child.formId] ?? 520) - 60),
+            )
+          : !legendary && below(s.formId) === 0
+            ? liftFinalTotal(generated)
+            : generated);
     const spread = spreadStats(total, w, legendary);
     const hand = FORM_OVERRIDES[s.formId as string]?.base;
     if (hand && sumStats(hand) !== sumStats(spread))
       throw new FamilyDataError(`${s.formId}: override total ${sumStats(hand)} is not ${sumStats(spread)}`);
-    bases.set(s.formId, hand ?? spread);
+    const base = hand ?? spread;
+    const primary = FORM_OVERRIDES[s.formId]?.primary ?? (base.atk >= base.spa ? 'atk' : 'spa');
+    spreads.set(s.formId, base);
+    primaries.set(s.formId, primary);
+    bases.set(s.formId, specialiseBase(s.formId, base, primary, total, legendary));
   }
   const rootBase = bases.get(root.formId) as BaseStats;
   const extras = familyNodes(gen, genStage(root), rootBase);
@@ -759,15 +911,16 @@ export function buildFamily(input: BuildInput): BuiltFamily {
   const forms: FormDef[] = stages.map((s) => {
     const base = bases.get(s.formId) as BaseStats;
     const kids = children(s.formId);
-    const role: keyof typeof XP_YIELD = legendary
-      ? 'legendary'
-      : lineLength === 1
-        ? 'single'
-        : kids.length === 0
-          ? 'final'
-          : s.stage === 1
-            ? 'stage1'
-            : 'middle';
+    const role: keyof typeof XP_YIELD =
+      legendary && !kids.length
+        ? 'legendary'
+        : lineLength === 1
+          ? 'single'
+          : kids.length === 0
+            ? 'final'
+            : s.stage === 1
+              ? 'stage1'
+              : 'middle';
 
     // Evolutions: the first branch is open; siblings need their type's climate or weather.
     const taken = new Set<string>();
@@ -784,25 +937,41 @@ export function buildFamily(input: BuildInput): BuiltFamily {
         }
       }
       const hand = FORM_OVERRIDES[k.formId as string]?.conditions;
-      return { to: k.formId, ep: edgeEp(s.stage, lineLength), conditions: hand ? [...hand] : conditions };
+      return {
+        to: k.formId,
+        ep: Math.round(edgeEp(s.stage, lineLength) * (legendary ? 1.25 : 1)),
+        conditions: hand ? [...hand] : conditions,
+      };
     });
 
     const pilot = PILOT_TALENTS[s.formId as string];
+    const primary = primaries.get(s.formId) as 'atk' | 'spa';
     const paths = pilot
       ? [...pilot.talentPaths]
       : (FORM_OVERRIDES[s.formId as string]?.talentPaths ?? talentPaths(s.types, base));
     const talentExtras = pilot ? (pilot.talentExtras as unknown as TalentNodeDef[]) : extras;
 
-    const sketch = { id: s.formId, types: s.types, anatomy: genStage(s).anatomy, base };
-    const plan = learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : gen);
+    const sketch = {
+      id: s.formId,
+      types: s.types,
+      anatomy: genStage(s).anatomy,
+      base: spreads.get(s.formId) as BaseStats,
+    };
+    const plan = alignLearnPlan(
+      sketch,
+      learnPlan(sketch, moves, input.chart, notes, pilot ? undefined : gen),
+      movesById,
+      primary,
+    );
 
-    const obtain: ObtainMethod[] = legendary
-      ? ['legendary']
-      : s.stage === 1
-        ? ['wild']
-        : WILD_EVOLVED_FORMS.has(s.formId as string)
-          ? ['evolution', 'wild']
-          : ['evolution'];
+    const obtain: ObtainMethod[] =
+      legendary && !kids.length
+        ? ['legendary', 'evolution']
+        : s.stage === 1
+          ? ['wild']
+          : legendary || WILD_EVOLVED_FORMS.has(s.formId as string)
+            ? ['evolution', 'wild']
+            : ['evolution'];
     const index = input.indexes.get(slotForms?.get(s.formId)?.slot ?? (s.formId as string));
     if (index === undefined) throw new FamilyDataError(`${s.formId}: no field index`);
 

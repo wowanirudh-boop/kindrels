@@ -1,34 +1,26 @@
-/** Healing jingle: a gentle turn and stepwise sigh on mallet and bell over a pad, in Eb major. */
 import type { SongDef } from '../../../src/contracts/audio';
-import { BASS, bars, MALLET, PAD } from '../voices';
+import { BASS, BELL, KEYS } from '../voices';
 
 export const HEAL: SongDef = {
   id: 'heal',
   title: 'Mended and Well',
-  bpm: 126,
+  bpm: 112,
   beatsPerBar: 3,
-  stepsPerBeat: 4,
-  voices: {
-    mallet: { ...MALLET, gain: 0.5, env: { a: 0.003, d: 0.45, s: 0, r: 0.15 } },
-    bell: { wave: 'sine', env: { a: 0.002, d: 0.7, s: 0, r: 0.4 }, gain: 0.12, pan: 0.25 },
-    pad: { ...PAD, gain: 0.14, env: { a: 0.15, d: 0.4, s: 0.7, r: 0.8 } },
-    bass: { ...BASS, gain: 0.4, env: { a: 0.01, d: 0.2, s: 0.6, r: 0.3 } },
-  },
+  stepsPerBeat: 2,
+  voices: { lead: BELL, harmony: { ...KEYS, gain: 0.1, pan: -0.18 }, bass: BASS },
   sections: {
-    jingle: {
-      mallet: bars('G5:2 Ab5 G5 F5:2 G5:2 Bb5:4', 'C6:2 Ab5:2 G5:2 F5:2 Eb5:4'),
-      bell: bars('r:8 Bb6:4', 'r:8 Eb7:4'),
-      pad: bars('Eb4+G4+Bb4:12', 'Eb4+Ab4+C5:4 D4+F4+Bb4:4 Eb4+G4+Bb4:4'),
-      bass: bars('Eb2:12', 'Ab2:4 Bb2:4 Eb2:4'),
+    a: {
+      lead: 'D4 F4 A4:3 r | G4 E4 C5:2 G4:2 | A4:2 F4:3 r',
+      harmony: 'r:2 D4+F4:2 Bb3:2 | r:2 C4+E4:2 G3:2 | A3+C4+F4:6',
+      bass: 'Bb2:3 F3:2 r | C3:3 G3:2 r | F2:3 r:3',
     },
   },
-  order: ['jingle'],
+  order: ['a'],
   loopFrom: null,
   meta: {
-    key: 'Eb major (I, then IV–V–I), 3/4',
-    motif:
-      'A soft turn around G (G–Ab–G–F–G) that lifts to Bb, then a stepwise sigh down C–Ab–G–F to rest on Eb.',
+    key: 'F major, 3/4',
+    motif: 'A gentle high turn answers the first three notes and settles back on F.',
     originality:
-      'Written from scratch in a lilting 3/4: a neighbour-note turn rising to the fifth, answered by a falling stepwise sigh over IV–V–I. It deliberately avoids the short ascending-arpeggio-and-resolution shape familiar from genre healing jingles. Not derived from existing music.',
+      'Original Kindrels score. The bell line was written over Bb – C – F, with a separate keys accompaniment.',
   },
 };

@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ci,
   claws,
@@ -268,5 +269,5 @@ const prongstorm = form({
 
 export default {
   provenance: provenance('content/families/prongstat/brief.ts', 'ART2-C', 1),
-  arts: [prongstat, prongstorm],
+  arts: growingStages([prongstat, prongstorm], ['prongcharge', 3, 0.9937, 3, 0, 'm']),
 } satisfies FormArtModule;

@@ -129,7 +129,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['fenstilt', 15, 'uncommon'],
     ['threnwhelp', 15, 'uncommon'],
     ['cymbolt', 8, 'rare'],
-    ['asterfist', 4, 'very-rare'],
+    ['asterbud', 4, 'very-rare'],
   ]),
   habitat('dawnstep-meadow', 'plains', 'flower meadow', 'walk', false, L.dawnstep, [
     ['ryefawn', 30],
@@ -140,41 +140,41 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['rungkin', 20],
     ['rakulit', 15, 'uncommon'],
     ['rivglim', 15, 'uncommon'],
-    ['hopleaf', 5, 'rare'],
-    ['tombcarp', 4, 'rare'],
+    ['hopseed', 5, 'rare'],
+    ['tombfry', 4, 'rare'],
   ]),
   // Primeval glacier (cold).
   habitat('rimewind-snowdrift', 'cold', 'snowdrifts', 'walk', false, L.rimewind, [
     ['firnfinch', 35],
     ['eiderpuff', 20, 'uncommon'],
     ['wynmote', 10, 'uncommon', night()],
-    ['zastrino', 5, 'rare'],
+    ['zasplet', 5, 'rare'],
   ]),
   habitat('glacier-icefield', 'cold', 'ice field', 'walk', false, L.glacier, [
     ['zirbud', 30],
     ['firnfinch', 25],
     ['wynmote', 15, 'uncommon', night()],
-    ['nivisnout', 6, 'rare'],
-    ['algiloth', 3, 'very-rare'],
+    ['nivipig', 6, 'rare'],
+    ['algispore', 3, 'very-rare'],
   ]),
   habitat('glacier-tarn', 'cold', 'glacial tarn', 'water', false, L.glacierWater, [
     ['eiderpuff', 30],
     ['tuskpup', 20],
     ['leadwart', 15, 'uncommon'],
-    ['zastrino', 5, 'rare'],
+    ['zasplet', 5, 'rare'],
   ]),
   habitat('mirror-lake-water', 'cold', 'still lake', 'water', false, L.mirrorLake, [
     ['ebbpinch', 30],
     ['tuskpup', 25],
     ['leadwart', 15, 'uncommon'],
-    ['algiloth', 3, 'very-rare'],
+    ['algispore', 3, 'very-rare'],
   ]),
   // Red-rock desert (arid).
   habitat('redrock-scrub', 'arid', 'red scrub', 'walk', false, L.redrock, [
     ['rubbun', 35],
     ['tuffcub', 25],
     ['jaspling', 8, 'rare'],
-    ['zenorbit', 4, 'very-rare'],
+    ['zenpip', 4, 'very-rare'],
   ]),
   habitat('redrock-dunes', 'arid', 'deep dunes', 'walk', false, L.dunes, [
     ['voidhatch', 30, 'common', night()],
@@ -192,7 +192,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['wardnub', 35],
     ['voidhatch', 25],
     ['jotquoll', 15, 'uncommon'],
-    ['zenorbit', 4, 'very-rare'],
+    ['zenpip', 4, 'very-rare'],
   ]),
   // Tidal estuary (coast).
   habitat('brackwater-reeds', 'coast', 'reed beds', 'walk', false, L.brackwater, [
@@ -211,8 +211,8 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['axomere', 15, 'uncommon'],
     ['ebbpinch', 15, 'uncommon'],
     ['rheokit', 15, 'uncommon'],
-    ['aurapuff', 5, 'rare'],
-    ['crinoplume', 4, 'very-rare'],
+    ['auraflit', 5, 'rare'],
+    ['crinlet', 4, 'very-rare'],
   ]),
   // Giant-tree forest (forest).
   habitat('greatroot-ferns', 'forest', 'root ferns', 'walk', false, L.greatroot, [
@@ -223,7 +223,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['nookfern', 25],
     ['wakefoal', 20, 'uncommon'],
     ['xylonip', 15, 'uncommon'],
-    ['fifecada', 5, 'rare'],
+    ['fifepip', 5, 'rare'],
     ['charlug', 20], // track WD-COUNTERS: from the Dawnstep long grass
   ]),
   habitat('heartwood-floor', 'forest', 'forest floor', 'walk', false, L.heartwood, [
@@ -231,7 +231,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['oakshoot', 25],
     ['noctkit', 20, 'uncommon', night()],
     ['urslow', 15, 'uncommon', night()],
-    ['eavehang', 5, 'rare'],
+    ['eaveling', 5, 'rare'],
   ]),
   habitat('heartwood-pools', 'forest', 'root pools', 'water', false, L.heartwoodPools, [
     ['oozeskip', 35],
@@ -243,7 +243,7 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['lampip', 30],
     ['xylonip', 25],
     ['wispaw', 20, 'uncommon', night()],
-    ['oldbrowse', 5, 'rare'],
+    ['twigcalf', 5, 'rare'],
   ]),
   // Primordial caverns (underground). No form of the catalog is both hot and underground, so the
   // magma chambers hold the region's hot forms; the hollows and glowroot follow the forms'
@@ -258,32 +258,32 @@ export const FIRST_WILDS_HABITATS: readonly HabitatDef[] = [
     ['jotquoll', 35],
     ['voidhatch', 25],
     ['hailcub', 20, 'uncommon'],
-    ['crinoplume', 4, 'very-rare'],
+    ['crinlet', 4, 'very-rare'],
   ]),
   habitat('magma-gallery', 'hot', 'lava galleries', 'walk', true, L.magma, [
     ['hexember', 25],
     ['wardnub', 20],
     ['oasthatch', 15],
-    ['roastork', 5, 'rare'],
+    ['roastpip', 5, 'rare'],
   ]),
   habitat('magma-dig', 'hot', 'magma dig chamber', 'dig', true, L.magma, [
     ['hailcub', 25],
     ['hexember', 20],
     ['wardnub', 15, 'uncommon'],
-    ['roastork', 4, 'rare'],
+    ['roastpip', 4, 'rare'],
   ]),
   habitat('glowroot-hollow', 'forest', 'glowing root galleries', 'walk', true, L.glowroot, [
     ['elmsprig', 30],
     ['oozeskip', 25],
-    ['asterfist', 5, 'rare'],
-    ['nivisnout', 5, 'rare'],
-    ['zoltpillar', 5, 'rare'],
+    ['asterbud', 5, 'rare'],
+    ['nivipig', 5, 'rare'],
+    ['zoltink', 5, 'rare'],
   ]),
   habitat('glowroot-pools', 'forest', 'root-lit pools', 'water', true, L.glowroot, [
     ['oozeskip', 30],
     ['elmsprig', 20],
     ['zincoil', 10, 'uncommon'],
-    ['nivisnout', 4, 'rare'],
+    ['nivipig', 4, 'rare'],
   ]),
 ];
 

@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -384,5 +385,5 @@ const revspool = form({
 
 export default {
   provenance: provenance('content/families/revclick/brief.ts', 'P12', 1),
-  arts: [revclick, revspool],
+  arts: growingStages([revclick, revspool], ['revsnap', 1, 1.0117, -7, 1, 'm']),
 } satisfies FormArtModule;

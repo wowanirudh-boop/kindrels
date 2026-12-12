@@ -35,6 +35,6 @@ export const TERRACE_HALL_ORDER = [
   { area: 'mistcloister-hall', storyPos: 280, ace: 290 },
   { area: 'icefall-hall', storyPos: 400, ace: 390 },
   { area: 'ropehang-hall', storyPos: 480, ace: 470 },
-  { area: 'cinder-hall', storyPos: 600, ace: 560 },
+  { area: 'cinder-hall', storyPos: 560, ace: 560 },
   { area: 'saltstair-hall', storyPos: 850, ace: 660 },
 ] as const;

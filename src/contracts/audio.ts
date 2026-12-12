@@ -42,6 +42,8 @@ export interface Vibrato {
 }
 
 export interface VoiceDef {
+  /** Optional sine partials, from the fundamental upward, for pitched instruments. */
+  harmonics?: readonly number[];
   wave: VoiceWave;
   /** Pulse only (default 0.5). */
   duty?: PulseDuty;

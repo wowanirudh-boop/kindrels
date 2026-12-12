@@ -1,5 +1,6 @@
 import type { ArtPiece, FormArtModule, Prim } from '../../../src/contracts/art';
 import { aLeg, type XY } from '../../art/plans/arachnid';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lw, mk, motion, pa, pc, provenance, px, sub, tuft } from '../../art/plans/kit';
 
 const family = 'itchspin';
@@ -512,5 +513,5 @@ const itchpounce = form({
 
 export default {
   provenance: provenance('content/families/itchspin/brief.ts', 'T23c', 2),
-  arts: [itchspin, itchweaver, itchpounce],
+  arts: growingStages([itchspin, itchweaver, itchpounce], ['itchwhirl', 3, 0.9706, -5, 0, 'm']),
 } satisfies FormArtModule;

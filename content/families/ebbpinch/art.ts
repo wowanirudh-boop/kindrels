@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   el,
@@ -396,5 +397,5 @@ const ebbcleaver = form({
 
 export default {
   provenance: provenance('content/families/ebbpinch/brief.ts', 'p16', 1),
-  arts: [ebbpinch, ebbcleaver],
+  arts: growingStages([ebbpinch, ebbcleaver], ['ebbclamp', 0, 1, -4, 0, 'm']),
 } satisfies FormArtModule;

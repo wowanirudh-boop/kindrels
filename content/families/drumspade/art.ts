@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, el, form, jointLeg, lf, lw, motion, po, provenance, px, sub } from '../../art/plans/kit';
 
 const family = 'drumspade';
@@ -353,5 +354,5 @@ const drumsward = form({
 
 export default {
   provenance: provenance('content/families/drumspade/brief.ts', 'T23d', 3),
-  arts: [drumspade, drumsward],
+  arts: growingStages([drumspade, drumsward], ['drumdig', 3, 1, -12, -1, 'm']),
 } satisfies FormArtModule;

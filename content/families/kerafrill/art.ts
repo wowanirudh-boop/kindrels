@@ -1,4 +1,5 @@
 import type { FormArtModule, Prim } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import { ca, ci, el, form, lf, lw, motion, pa, pc, provenance, px, sub, tube } from '../../art/plans/kit';
 
 const family = 'kerafrill';
@@ -245,5 +246,5 @@ const keraplume = form({
 
 export default {
   provenance: provenance('content/families/kerafrill/brief.ts', 'P07', 1),
-  arts: [kerafrill, keraplume],
+  arts: growingStages([kerafrill, keraplume], ['keracrest', 3, 1, -9, 0, 'm']),
 } satisfies FormArtModule;

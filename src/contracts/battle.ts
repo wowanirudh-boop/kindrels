@@ -396,6 +396,7 @@ export interface BattleAgent {
    * Agents without it are never offered a switch.
    */
   chooseSwitchOffer?(view: SideView, req: SwitchOfferRequest, rng: Rng): number | null;
+  /** Public observations from resolved actions, without the seed or exact HP and stamina. */
   observe?(events: readonly BattleEvent[]): void;
 }
 

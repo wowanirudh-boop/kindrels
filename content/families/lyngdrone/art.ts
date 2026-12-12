@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -198,5 +199,5 @@ const lyngdrone = form({
 
 export default {
   provenance: provenance('content/families/lyngdrone/brief.ts', 'ART2-C', 1),
-  arts: [lyngdrone],
+  arts: growingStages([lyngdrone], ['humdrift', 2, 1, 2, 25, 's'], ['lynglet', 18, 1, 3, 25, 'xs']),
 } satisfies FormArtModule;

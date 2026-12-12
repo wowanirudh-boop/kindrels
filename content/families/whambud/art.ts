@@ -1,4 +1,5 @@
 import type { FormArtModule } from '../../../src/contracts/art';
+import { growingStages } from '../../art/plans/growth';
 import {
   ca,
   ci,
@@ -282,5 +283,5 @@ const whamdome = form({
 
 export default {
   provenance: provenance('content/families/whambud/brief.ts', 'p15', 2),
-  arts: [whambud, whamdome],
+  arts: growingStages([whambud, whamdome], ['whamstem', 2, 1, -11, 0, 'm']),
 } satisfies FormArtModule;
