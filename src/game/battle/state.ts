@@ -18,6 +18,7 @@ import type { MajorStatusId, VolatileStatusId } from '../../contracts/statuses';
 
 export interface SlotDisplay {
   ability?: BattleKindrel['ability'];
+  abilityUsed?: boolean;
   uid: KindrelUid;
   formId: FormId;
   name: string;
@@ -155,6 +156,7 @@ export class BattleDisplay {
       this.status.set(k.uid, k.status);
       return {
         ...d,
+        abilityUsed: !!k.abilityUsed,
         hp: k.kindrel.hp,
         maxHp: k.kindrel.stats.hp,
         stamina: k.kindrel.stamina,
@@ -192,6 +194,7 @@ export class BattleDisplay {
     const own = view.own.active.find((o) => o && o.kindrel.hp > 0);
     return {
       ...d,
+      abilityUsed: !!k.abilityUsed,
       hp: k.hpPct > 0 ? Math.max(1, hp) : 0,
       stamina: Math.round((k.staminaPct / 100) * d.staminaMax),
       status: k.status,

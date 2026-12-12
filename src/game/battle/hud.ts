@@ -656,7 +656,16 @@ export class BattleHud {
       bar({ kind: 'stamina', value: d.stamina, max: d.staminaMax, numbers: own }),
     ];
     if (d.status) rows.push(h('p', {}, statusChip(d.status)));
-    if (d.ability) rows.push(h('p', {}, h('strong', {}, d.ability), ' · ', ABILITY_TEXT[d.ability]));
+    if (d.ability)
+      rows.push(
+        h(
+          'p',
+          {},
+          h('strong', {}, d.ability),
+          d.abilityUsed ? ' · Used this battle. ' : ' · ',
+          ABILITY_TEXT[d.ability],
+        ),
+      );
     const badges = badgesOf(d);
     if (badges.length)
       rows.push(h('ul', { class: 'kb-detail__badges' }, ...badges.map((b) => h('li', {}, b.text))));

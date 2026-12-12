@@ -155,7 +155,7 @@ const pyramidMaster = trainer({
   // (Regal Poise) and sweeps. Light takes no Dragon damage; Ice, Astra, Dragon hit it 2×.
   // Three (GDD v0.72, hall 2): the slowing wall, a dragon that roars, and the sweeper.
   team: [
-    m('marblenip', { moves: ['shard-scatter', 'crag-crash', 'granite-set', 'steady-breath'] }),
+    m('marblenip', { moves: ['shard-scatter', 'crag-crash', 'granite-set', 'cheap-shot'] }),
     m('moxidart', { difficulties: EASY, offset: -140 }),
     m('oldbrowse', { difficulties: HM }),
     m('threnwhelp', {

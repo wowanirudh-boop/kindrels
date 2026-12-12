@@ -114,7 +114,7 @@ td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height
   <section id="kindrels">
     <div class="filterbox">
       <div class="filters">
-        <input id="search" type="search" placeholder="Search name, move or habitat" aria-label="Search name, move or habitat">
+        <input id="search" type="search" placeholder="Search name, ability, move or habitat" aria-label="Search name, ability, move or habitat">
         <select id="region" aria-label="Region"><option value="">All regions</option></select>
         <select id="stage" aria-label="Stage">
           <option value="">All stages</option>
@@ -209,7 +209,7 @@ td small{display:block;color:#687c76;margin-top:2px;font-size:.74rem;line-height
     const sort = $('sort').value;
     $('typefilters').classList.toggle('has-filter', selected.size > 0);
     visible = forms.filter((f) => {
-      const text = [f.name, ...f.habitats.map((h) => h.habitat), ...f.learnset.map((l) => moves[l.moveId]?.name || '')].join(' ').toLowerCase();
+      const text = [f.name, f.ability, ...f.habitats.map((h) => h.habitat), ...f.learnset.map((l) => moves[l.moveId]?.name || '')].join(' ').toLowerCase();
       return (
         text.includes(q) &&
         (!region || f.catalogRegions.includes(region) || f.homeRegion === region) &&

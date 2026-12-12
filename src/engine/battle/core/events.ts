@@ -12,6 +12,7 @@ export interface Who {
 }
 
 export type CoreEvent =
+  | { kind: 'ability'; who: Who; ability: string }
   | { kind: 'battleStart'; seed: number; format: string; battleKind: string }
   | { kind: 'turnStart'; turn: number }
   | { kind: 'switchIn'; who: Who; rosterIndex: number; hp: number; stamina: number; reason: SwitchReason }

@@ -50,7 +50,7 @@ import { allAreas } from './allAreas';
  * The first partners and their level, as `src/game/slice/game.ts` sets them (`STARTER_FORMS`,
  * `STARTER_LEVEL`); the test pins these equal to the game's constants.
  */
-/** A region's own ten first partners (owner direction v0.90; `content/regions/<r>/starters.ts`). */
+/** A region's own ten first partners (owner direction v0.91; `content/regions/<r>/starters.ts`). */
 export function startersOf(region: RegionId | string): readonly FormId[] {
   return regionStarters(region).choices;
 }

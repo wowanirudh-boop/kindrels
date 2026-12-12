@@ -36,6 +36,9 @@ export interface KindrelState extends StaminaCounters {
   k: BattleKindrel;
   stages: Record<StageStat, number>;
   exhausted: boolean;
+  abilityEntry?: number;
+  lastHitTurn?: number;
+  shootTurn?: number;
   /** Moves seen by the other side, in first-use order. */
   revealedMoves: MoveId[];
   /** Has been on the field (revealed to the other side). */

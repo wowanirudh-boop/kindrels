@@ -1,5 +1,9 @@
+import { PASSIVES, REACTIONS, REWARDS, type Reaction, TRIGGERS } from '../../contracts/abilities';
 import type { Ability, FormDef } from '../../contracts/form';
 import type { TypeId } from '../../contracts/ids';
+import { familiesA } from './familiesA';
+import { familiesB } from './familiesB';
+import { familiesC } from './familiesC';
 
 export function levitates(form: Pick<FormDef, 'anatomy'> & Partial<Pick<FormDef, 'types'>>): boolean {
   return form.types?.includes('dragon') === true && form.anatomy.includes('wings');
@@ -16,38 +20,34 @@ export function dragonTerraCompatible(
   );
 }
 
-export function abilityOf(form: Pick<FormDef, 'types' | 'anatomy' | 'base'>): Ability {
-  const { anatomy: body, types } = form;
-  if (levitates(form)) return 'Levitate';
-  if (body.includes('shell')) return 'Shell Lock';
-  if (body.includes('roots')) return 'Deep Roots';
-  if (body.includes('stinger') || types.includes('poison')) return 'Venom Rush';
-  if (body.includes('fins') || body.includes('tentacles')) return 'Undertow Grip';
-  if (types.includes('rock') || types.includes('metal')) return 'Stonehide';
-  if (body.includes('wings') || body.includes('beak')) return 'Slipstream';
-  if (body.includes('floating') || types.includes('ghost')) return 'Veil';
-  if (body.includes('horns') && form.base.atk > form.base.spa) return 'Last Charge';
-  if (body.includes('claws') || body.includes('jaws')) return 'Cornered';
-  if (body.includes('hands')) return 'Riposte';
-  return 'Second Wind';
+const assigned: Readonly<Record<string, Ability>> = { ...familiesA, ...familiesB, ...familiesC };
+
+export function abilityOf(form: Pick<FormDef, 'id'>): Ability {
+  return assigned[form.id] as Ability;
 }
 
-export const ABILITY_TEXT: Record<Ability, string> = {
-  Levitate: 'Floats above terrain and takes no damage from Terra attacks. Cannot use Terra moves.',
-  'Shell Lock': 'Below one third HP, takes 10% less physical damage.',
-  'Deep Roots': 'Below one third HP, takes 10% less special damage.',
-  'Venom Rush': 'Deals 10% more damage to poisoned foes.',
-  'Undertow Grip': 'Deals 10% more damage to foes with no stamina.',
-  Stonehide: 'Takes 10% less damage from super-effective hits below one third HP.',
-  Slipstream: 'Below one third HP, deals 10% more damage to slower foes.',
-  Veil: 'Takes 10% less special damage while affected by a major status.',
-  'Last Charge': 'Below one third HP, physical attacks deal 10% more damage.',
-  Cornered: 'Deals 10% more damage while affected by a major status.',
-  Riposte: 'Below one third HP, deals 10% more damage to faster foes.',
-  'Second Wind': 'Below one third HP, attacks matching either of its types deal 10% more damage.',
-};
+export function reactionFor(name: Ability | undefined): Reaction | undefined {
+  return name && Object.hasOwn(REACTIONS, name) ? REACTIONS[name as keyof typeof REACTIONS] : undefined;
+}
 
-type PublicTraits = { ability?: Ability; status: string | null };
+function triggerText(key: Reaction[0]): string {
+  if (key.startsWith('take ')) return `when hit by ${key.slice(5)} damage`;
+  if (key.startsWith('deal ')) return `on dealing ${key.slice(5)} damage`;
+  if (key.startsWith('tag ')) return `on landing a ${key.slice(4)} attack`;
+  if (key.startsWith('sky ')) return `at turn end in ${key.slice(4)}`;
+  return TRIGGERS[key as keyof typeof TRIGGERS];
+}
+export const ABILITY_TEXT: Record<Ability, string> = {
+  ...PASSIVES,
+  ...Object.fromEntries(
+    Object.entries(REACTIONS).map(([name, [when, reward]]) => [
+      name,
+      `Once per battle, ${triggerText(when)}, ${REWARDS[reward]}.`,
+    ]),
+  ),
+} as Record<Ability, string>;
+
+type PublicTraits = { exhausted?: boolean; ability?: Ability; status: string | null };
 type Combatant = (PublicTraits | { view: PublicTraits }) & {
   types: readonly TypeId[];
   hp: number;
@@ -62,6 +62,8 @@ export function abilityMultiplier(
   type: TypeId | null,
   physical: boolean,
   eff: number,
+  exhausted = false,
+  onTrigger?: (side: 'user' | 'target') => void,
 ): number {
   const attacker = 'view' in user ? user.view : user;
   const defender = 'view' in target ? target.view : target;
@@ -73,7 +75,7 @@ export function abilityMultiplier(
       boost = defender.status === 'poison' || defender.status === 'venom';
       break;
     case 'Undertow Grip':
-      boost = target.stamina === 0;
+      boost = exhausted || defender.exhausted || target.stamina === 0;
       break;
     case 'Slipstream':
       boost = low && user.stats.spe > target.stats.spe;
@@ -87,14 +89,16 @@ export function abilityMultiplier(
     case 'Riposte':
       boost = low && user.stats.spe < target.stats.spe;
       break;
-    case 'Second Wind':
+    case 'True Colours':
       boost = low && type !== null && user.types.includes(type);
       break;
   }
   const guard =
     (defender.ability === 'Shell Lock' && physical && hurt) ||
-    (defender.ability === 'Deep Roots' && !physical && hurt) ||
+    (defender.ability === 'Root Shelter' && !physical && hurt) ||
     (defender.ability === 'Stonehide' && eff > 1 && hurt) ||
     (defender.ability === 'Veil' && !physical && defender.status !== null);
+  if (boost) onTrigger?.('user');
+  if (guard) onTrigger?.('target');
   return (boost ? 1.1 : 1) * (guard ? 0.9 : 1);
 }

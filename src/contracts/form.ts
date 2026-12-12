@@ -1,6 +1,6 @@
 /**
  * Forms and families (REVIEW.md C3, C7, C17, C21, O5, D10, D11; creatures-progression
- * draft §3.1, §3.5, §3.7). One `FormDef`; size belongs to art (`FormArt.size`), stamina is a
+ * draft Â§3.1, Â§3.5, Â§3.7). One `FormDef`; size belongs to art (`FormArt.size`), stamina is a
  * fixed pool owned by combat, and catalog membership belongs to `RegionCatalog`.
  * `FormDef.anatomy` is the single anatomy source: the art lint checks `FormArt.anatomy`
  * against it, and moves check `MoveDef.requires` against it.
@@ -26,19 +26,7 @@ export type StatKey = (typeof STAT_KEYS)[number];
 /** Base stats; identical for every Kindrel of a form (no per-individual variation, R04). */
 export type BaseStats = Readonly<Record<StatKey, number>>;
 
-export type Ability =
-  | 'Levitate'
-  | 'Shell Lock'
-  | 'Deep Roots'
-  | 'Venom Rush'
-  | 'Undertow Grip'
-  | 'Stonehide'
-  | 'Slipstream'
-  | 'Veil'
-  | 'Last Charge'
-  | 'Cornered'
-  | 'Riposte'
-  | 'Second Wind';
+export type { Ability } from './abilities';
 export type FormStage = 1 | 2 | 3;
 
 export const OBTAIN_METHODS = ['wild', 'evolution', 'gift', 'starter', 'excavation', 'legendary'] as const;
@@ -80,12 +68,12 @@ export interface FormDef {
   base: BaseStats;
   /** The single anatomy source (C21). */
   anatomy: AnatomyTag[];
-  /** 1..100, higher is harder to capture (§22). */
+  /** 1..100, higher is harder to capture (Â§22). */
   captureResistance: number;
   /** XP multiplier: 0.8 stage 1, 1.0 middle, 1.25 final, 1.5 legendary. */
   xpYield: number;
   talentPaths: readonly [ArchetypeId, ArchetypeId, ArchetypeId];
-  /** Family-specific nodes (2–4). */
+  /** Family-specific nodes (2â€“4). */
   talentExtras: TalentNodeDef[];
   learnset: LearnEntry[];
   /** Ordered authoring plan that the learnset generator lays onto the shared level schedule. */

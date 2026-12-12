@@ -141,7 +141,7 @@ export function fighters(view: SideView, priors?: ViewPriors): Fighter[] {
 export function viewSpeed(f: Fighter): number {
   let s = f.stats.spe * stageMul(f.stages.spe ?? 0);
   if (f.view.status === 'paralysis') s *= PARALYSIS_SPEED_MUL;
-  if (f.stamina <= 0) s *= EXHAUSTED_SPEED_MUL;
+  if (f.view.exhausted || f.stamina <= 0) s *= EXHAUSTED_SPEED_MUL;
   return s;
 }
 
@@ -236,7 +236,14 @@ function hitBase(
       isGrounded(target.types, target.view.ability === 'Levitate'),
     ),
     screens,
-    hook: abilityMultiplier(user, target, move.type, physical, eff),
+    hook:
+      abilityMultiplier(user, target, move.type, physical, eff) *
+      (target.view.ability === 'Glacial Vault' &&
+      !target.view.abilityUsed &&
+      target.hp === target.maxHp &&
+      eff > 1
+        ? 0.75
+        : 1),
   };
   return { base, p, c: cn / cd };
 }
