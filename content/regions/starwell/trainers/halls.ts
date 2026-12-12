@@ -385,8 +385,8 @@ export const EMBER_MASTER: TrainerDef = trainer({
   },
   team: [
     { family: 'charlug@chartusk', held: 'sight-lens' },
-    'jadebud@jadefrond',
     'gnawchick',
+    'jadebud@jadefrond',
     'gusherpup',
     'oasthatch@oastcrown',
     'lampip',

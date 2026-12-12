@@ -8,6 +8,7 @@ import type { ItemId } from '../../src/contracts/ids';
 
 export interface FormOverride {
   base?: BaseStats;
+  roleStats?: BaseStats;
   primary?: 'atk' | 'spa';
   /** An authored slot for utility or a matching attack, swapping with its current slot if present. */
   learnAt?: readonly [level: number, move: string];
@@ -24,6 +25,8 @@ const underground: EvoCondition[] = [{ kind: 'habitat', underground: true }];
 const catalyst = (itemId: string): EvoCondition[] => [{ kind: 'catalyst', itemId: itemId as ItemId }];
 
 export const FORM_OVERRIDES: Readonly<Record<string, FormOverride>> = {
+  // v0.85 physical bruiser, keeping its original 507 points.
+  xylodrake: { roleStats: { hp: 80, atk: 120, def: 105, spa: 45, spd: 75, spe: 82 } },
   // v0.83: resolve tied attacks from the line's moves, role trees and earlier forms.
   kerafrill: { primary: 'atk' },
   keraplume: { primary: 'atk' },

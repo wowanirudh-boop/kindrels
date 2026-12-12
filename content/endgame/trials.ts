@@ -110,7 +110,7 @@ export const TRIALS: readonly TrialDef[] = Object.freeze([
     brief: 'No combos, no Calls, no moves above power 60. Win with plain orders.',
     hint: 'Without big moves, type matchups and stat changes decide it. Set up before you strike.',
     format: 'singles',
-    player: [k('mesmeray', 320), k('exopummel', 320), k('croptusk', 320)],
+    player: [k('croptusk', 320), k('mesmeray', 320), k('exopummel', 320)],
     foe: [k('sigilink', 310), k('bellowmaw', 310), k('noxdread', 310)],
     foeName: 'Archivist Lune',
     foeTitle: 'Trial opponent',

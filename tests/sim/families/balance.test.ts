@@ -29,6 +29,23 @@ describe('family attack specialisation', () => {
     expect(specialiseBase('legendary', { ...base, atk: 200 }, 'atk', 509, true).atk).toBe(200);
   });
 
+  it('gives every form two or three strengths, average supporting stats and one low attack', () => {
+    for (const { id, base } of CONTENT.forms.values()) {
+      const total = baseTotal(base);
+      const strong = Object.values(base).filter((n) => 600 * n >= 115 * total);
+      expect([2, 3], id).toContain(strong.length);
+      expect(strong, id).toContain(Math.max(base.atk, base.spa));
+      const weak = Math.min(base.atk, base.spa);
+      expect(600 * weak, id).toBeGreaterThanOrEqual(45 * total);
+      expect(600 * weak, id).toBeLessThanOrEqual(70 * total);
+      for (const n of [base.hp, base.def, base.spd, base.spe]) {
+        if (strong.includes(n)) continue;
+        expect(600 * n, id).toBeGreaterThanOrEqual(80 * total);
+        expect(600 * n, id).toBeLessThanOrEqual(108 * total);
+      }
+    }
+  });
+
   it('keeps each established form and its approved total', () => {
     for (const [id, total] of Object.entries(originalTotals)) {
       const form = CONTENT.forms.get(id as never);

@@ -138,7 +138,7 @@ const pinecrest = {
     },
     members: [
       mk('lurewisp', {
-        moves: ['drowsy-pollen', 'leaf-dart', 'canopy-beam', 'sap-sip'],
+        moves: ['drowsy-pollen', 'leaf-dart', 'eerie-whisper', 'sap-sip'],
       }),
       {
         ...mk('threnwhelp', { moves: ['lingering-dread', 'stare-down', 'wisp-bolt', 'eerie-whisper'] }),

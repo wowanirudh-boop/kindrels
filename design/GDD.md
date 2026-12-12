@@ -1,6 +1,6 @@
 # Creature-Collecting RPG — Living Game Design Document
 
-**Version 0.84 — 12 December 2026 | Fair opponents and a new original score | Living source of truth**
+**Version 0.85 — 12 December 2026 | Distinct stat strengths | Living source of truth**
 
 This is the authoritative working design record for **Kindrels: Eight Horizons**, a creature-collecting RPG. It is separate from the medieval RTS project. It consolidates the owner's original sixteen ideas and the assistant's design refinements from 6 December 2026. It is not yet an implementation-ready specification. (History: the earlier working names "Lumari" and "Wildbound" are superseded by the title "Kindrels: Eight Horizons"; section 26, v0.52–v0.55.)
 
@@ -237,6 +237,8 @@ This is the authoritative working design record for **Kindrels: Eight Horizons**
 **REQUIREMENT — APPROVED (v0.51):** Species expertise is removed, in the full design and in the MVP. Expertise is type expertise only, up to +30% against a given opponent, on the same eligible stats (v0.16: attack and defence stats; not HP, speed, accuracy or critical-hit chance). Against a dual-type opponent the bonus is the arithmetic mean of the creature's expertise against each of the two types (v0.15 rule, without the species add-on). All other approved principles apply unchanged to type expertise: individual active-combat acquisition and level-relative gains (v0.14), retention through evolution (v0.17), zero on capture (v0.19), and NPC initial and dynamic rival expertise under the same cap (v0.20). Rationale: reduce the number of parallel progression tracks (section 24, "Too many progression chores"). The RISK note above still applies at the same 30% total cap.
 
 ## 12. Evolution points (R05, R16)
+
+**OWNER DECISION — APPROVED (v0.85, 2026-12-12).** Give every form two or three standout stats, including its established physical or special attack. Each strength reaches at least 115% of that form’s six-stat mean. Its weaker attack sits at 45–70% and the remaining stats at 80–108%. Keep every total, including legendary totals. Carry the family’s identity through evolution while allowing branch-specific strengths. This affects all difficulties.
 
 **OWNER DECISION — APPROVED (v0.83, 2026-12-12): three-stage progression, specialisation and illustrated startup.**
 
@@ -647,6 +649,7 @@ Working name Lumari was flagged because a previously announced creature game by 
 | 2026-12-09 | 0.78 | Twelve early wild slots of never-evolving finals accepted as rare early finds, each rare or very rare and at most 5% of its habitat (three lowered to fit). Reason: their climates have no later habitat in the region. | Approved (owner) |
 | 2026-12-09 | 0.79 | The 32 pilot families (74 forms) become catchable as rare finds in their home regions: 874 obtainable forms, the 800-form catalog rules unchanged. A caught old-save pilot form counts toward that save's national total. Reason: 74 designed forms were unobtainable, and three appeared on rival teams. | Approved (owner) |
 | 2026-12-12 | 0.83 | Approved illustrated startup, attack specialisation, three-stage progression and early legendary catches (§12). |
+| 2026-12-12 | 0.85 | Approved distinct strengths and a clear weak attack for all forms (§12). |
 | 2026-12-12 | 0.84 | Reaffirmed fair AI at every difficulty (§20) and requested a more melodic, less abrasive original score. |
 | 2026-12-11 | 0.82 | Enforced R09 light-beam capture in battle animations and dialogue: the capture orb remains on the player's side and projects a sustained beam + resonance rings onto the target (drawing a light mote back on catch), removing all orb-throwing animations and "throw" wording (section 22). | Owner decision |
 | 2026-12-11 | 0.81 | Currency renamed from marks to Coins and removed from the pause menu card (section 19); wild escape raised to `>=` speed or `75% + 25%/try` and capture odds softened (`HP_WEIGHT 0.55`, `STAMINA_WEIGHT 0.15`, `LOW_HP_MUL 1.6` at `<=30%`); live battles skip the post-run/post-win `Continue` summary card; Map redesigned in MVP style with WoW-style active quest markers; world Menu button restyled (section 22). | Owner decision |

@@ -62,6 +62,9 @@ test('the Loan Ladder: a loaned team wins its first battle, then swaps', async (
   await expect(team).toBeVisible();
   const team0 = await team.textContent();
   await page.locator('[data-endgame="loan-battle"]').click();
+  // v0.85: Bowreaper's physical Titan Press hits harder than its first, special move.
+  await page.locator('.kb-commands [data-opt="fight"]').click();
+  await page.locator('.kb-commands [data-opt="move:titan-press"]').click();
   await fightToEnd(page);
   await expect(page.locator('[data-endgame="hub"]')).toBeVisible(SLOW);
   const e = await page.evaluate(() => window.__kindrelsPlay?.endgame());
