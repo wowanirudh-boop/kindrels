@@ -44,7 +44,7 @@ async function press(page: Page, touch: boolean, sel: string): Promise<void> {
 const enabled = (prefix: string) => `.kb-commands [data-opt^="${prefix}"]:not([aria-disabled="true"])`;
 
 /**
- * Plays the battle on to its end: Continue, a replacement, the first enabled move (and target),
+ * Plays the battle on to its end: Continue, a replacement, a damaging move when available (and target),
  * and Commit in doubles.
  */
 async function finishBattle(page: Page): Promise<void> {
@@ -65,6 +65,8 @@ async function finishBattle(page: Page): Promise<void> {
     if (await first(enabled('bench:'))) continue;
     if (await first('.kb-commands [data-opt="commit"]')) continue;
     if (await first(enabled('target:'))) continue;
+    // Both starters can lead with status moves after the learnset changes.
+    if (await first(`${enabled('move:')}:has(.kb-opt__power)`)) continue;
     if (await first(enabled('move:'))) continue;
     if (await first('.kb-commands [data-opt="fight"]')) continue;
     if (await page.locator('.kr-textbox').count()) await page.keyboard.press('Enter');
